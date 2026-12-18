@@ -129,8 +129,9 @@ details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .portrait{display:block;width:100%;height:auto;align-self:end}
 .info{padding:24px clamp(14px,4vw,48px)}
 .info small{display:block;line-height:1.5}
-.info .heart{margin-top:4px}
-@media(max-width:600px){.info{padding:14px 12px}.hero .info h1{font-size:28px;margin:6px 0 8px}.info small{font-size:12px}.hero .info p{font-size:14px;margin-bottom:12px}.heart span{width:52px;height:52px;font-size:30px}.heart b{font-size:15px}.hero .info .hint{font-size:12px}}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:4px}
+.heart.star span{background:#ffd166;color:var(--deep)}
+@media(max-width:600px){.info{padding:14px 12px}.hero .info h1{font-size:28px;margin:6px 0 8px}.info small{font-size:12px}.hero .info p{font-size:14px;margin-bottom:12px}.hero-cta{gap:10px 14px}.heart span{width:52px;height:52px;font-size:30px}.heart b{font-size:15px}.hero .info .hint{font-size:12px}}
 .grp{padding-block:22px 4px!important}
 .gh{margin:0;font-size:14px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:10px}
 .gh::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -201,8 +202,11 @@ footer p{margin:4px 0}
       <small>신한라이프 신화지점<br>KB손해보험 교차모집설계사<br>변액보험판매자격</small>
       <h1>박상희 FC</h1>
       <p>제 고객만큼은 보험 때문에 손해 보는 일이 없도록, 끝까지 곁에서 챙기겠습니다.</p>
-      <a class="heart" href="https://open.kakao.com/o/s9xdq01i" aria-label="카카오톡 1:1 상담 연결"><span>♥</span><b>1:1 상담하기</b></a>
-      <p class="hint">하트를 누르시면 카카오톡 1:1 상담으로 바로 연결됩니다.</p>
+      <div class="hero-cta">
+        <a class="heart" href="https://open.kakao.com/o/s9xdq01i" aria-label="카카오톡 1:1 상담 연결"><span>♥</span><b>1:1 상담하기</b></a>
+        <a class="heart star" href="https://www.shinhanlife.co.kr//hp/cdhj0250.do?FC_ID=52055848" target="_blank" rel="noopener" aria-label="신한라이프 가입설계동의 페이지로 이동"><span>★</span><b>가입설계동의</b></a>
+      </div>
+      <p class="hint">하트는 카카오톡 1:1 상담, 별은 신한라이프 가입설계동의 페이지로 연결됩니다.</p>
     </div>
   </div>
 </header>

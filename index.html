@@ -125,13 +125,13 @@ details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .sec>summary{min-height:0}
 .sec>.in>.guide>details{background:light-dark(#f7fafd,#0f1d2b)}
 .hero:has(.split){background:linear-gradient(180deg,#0a1b33,#0c2240)}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1100px;margin:0 auto;align-items:center}
-.portrait{display:block;width:100%;height:auto;align-self:end}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1100px;margin:0 auto;align-items:stretch}
+.portrait{display:block;width:100%;height:100%;min-height:100%;object-fit:cover;object-position:center bottom}
 .info{padding:24px clamp(14px,4vw,48px)}
 .info small{display:block;line-height:1.5}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:4px}
 .heart.star span{background:#ffd166;color:var(--deep)}
-@media(max-width:600px){.info{padding:14px 12px}.hero .info h1{font-size:28px;margin:6px 0 8px}.info small{font-size:12px}.hero .info p{font-size:14px;margin-bottom:12px}.hero-cta{gap:10px 14px}.heart span{width:52px;height:52px;font-size:30px}.heart b{font-size:15px}.hero .info .hint{font-size:12px}}
+@media(max-width:600px){.split{grid-template-columns:minmax(0,1fr)}.portrait{height:auto;object-fit:contain}.info{padding:18px 18px 22px;text-align:center}.info small{font-size:12.5px}.hero .info h1{font-size:32px;margin:8px 0 8px}.hero .info p{font-size:15px;margin:0 auto 16px;word-break:keep-all}.hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}.heart{justify-content:center;gap:8px;padding:12px 6px;border-radius:16px;background:#ffffff14;border:1px solid #ffffff26}.heart span{width:40px;height:40px;font-size:24px;box-shadow:none}.heart b{font-size:15.5px;white-space:nowrap}.hero .info .hint{font-size:12px;margin-top:12px;word-break:keep-all}}
 .grp{padding-block:22px 4px!important}
 .gh{margin:0;font-size:14px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:10px}
 .gh::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -142,6 +142,16 @@ details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .sec>summary h2{font-size:clamp(18px,3vw,22px)}
 .sec>summary .kw{display:block;font-size:13px;color:var(--soft);margin-top:2px}
 .sec>summary .lead{grid-column:2}
+#health .sec{border:2px solid var(--accent);box-shadow:0 6px 22px light-dark(#ff6b4a22,#0006)}
+#health .sec>summary h2{font-size:clamp(20px,3.4vw,24px)}
+#health .sec>summary .ic{background:var(--accent);stroke:#fff}
+.why{background:light-dark(#fff4ef,#2a1a14);border:1px solid light-dark(#ffd3c7,#ff6b4a55);border-radius:16px;padding:16px;margin:0 0 14px}
+.why p{margin:0 0 10px}
+.why-t{font-size:clamp(17px,3vw,20px);font-weight:700;color:light-dark(var(--deep),#bfe0ff)}
+.why-l{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
+.why-l li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:10px 12px}
+.why-l span{font-size:22px;line-height:1.2}
+.why-s{font-weight:700;color:var(--accent);margin:0!important}
 .note{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);margin-top:16px;padding-top:10px}
 
 /* 범위 막대 */
@@ -204,7 +214,7 @@ footer p{margin:4px 0}
       <p>제 고객만큼은 보험 때문에 손해 보는 일이 없도록, 끝까지 곁에서 챙기겠습니다.</p>
       <div class="hero-cta">
         <a class="heart" href="https://open.kakao.com/o/s9xdq01i" aria-label="카카오톡 1:1 상담 연결"><span>♥</span><b>1:1 상담하기</b></a>
-        <a class="heart star" href="https://www.shinhanlife.co.kr//hp/cdhj0250.do?FC_ID=52055848" target="_blank" rel="noopener" aria-label="신한라이프 가입설계동의 페이지로 이동"><span>★</span><b>가입설계동의</b></a>
+        <a class="heart star" href="https://www.shinhanlife.co.kr//hp/cdhj0250.do?FC_ID=52055848" aria-label="신한라이프 가입설계동의 페이지로 이동"><span>★</span><b>가입설계동의</b></a>
       </div>
       <p class="hint">하트는 카카오톡 1:1 상담, 별은 신한라이프 가입설계동의 페이지로 연결됩니다.</p>
     </div>
@@ -228,64 +238,158 @@ footer p{margin:4px 0}
 <div class="grp band"><div class="wrap"><p class="gh">가입 전에</p></div></div>
 <section id="pick" class="band">
   <div class="wrap">
-    <details class="sec"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><h2>박상희 FC 추천 보험</h2><span class="kw">더블플랜 · 밸런스핏 · 종신보험</span><span class="lead">부모님과 나의 노후를 위해 미리 준비하기 좋은 신한라이프 상품입니다.</span></summary><div class="in">
+    <details class="sec"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><h2>박상희 FC 추천 보험</h2><span class="kw">밸런스핏 · Re바운드 · 더블플랜</span><span class="lead">부모님과 나의 노후를 위해 미리 준비하기 좋은 신한라이프 상품입니다.</span></summary><div class="in">
     <div class="guide">
 
       <details>
-        <summary><h3>신한(간편가입)종신보험 더블플랜</h3><span>무배당 · 보증비용 부과형 · 해약환급금 일부지급형</span></summary>
+        <summary><h3>밸런스핏(Fit)Plus 종신보험</h3><span>적금 대신 50만 원, 10년 뒤 낸 돈보다 더 받고 평생 보장까지</span></summary>
         <div class="body">
-          <h4>장점</h4>
+          <p class="why-t" style="margin-bottom:8px">매달 50만 원, 적금에 넣을까요? 밸런스핏에 넣을까요?</p>
+          <p>연 7% 적금을 10년 동안 매년 새로 들어도 이자는 <b>세후 약 192만 원</b>이에요. 그런데 그 10년 사이에 아프면 적금을 깨거나 멈춰야 하죠. 같은 50만 원을 밸런스핏에 넣으면 어떻게 될까요?</p>
+
+          <h4>한눈에 비교 (예시: 45세 여성, 월 500,375원, 10년납)</h4>
+          <table class="kt">
+            <colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup>
+            <tr><th>구분</th><th>적금<br>(1년 7% × 10년)</th><th>밸런스핏</th></tr>
+            <tr><td><b>10년간 낸 돈</b></td><td>6,000만 원</td><td>6,004만 원</td></tr>
+            <tr><td><b>10년 뒤 받는 돈</b></td><td>약 6,192만 원<br>(이자 약 192만 원)</td><td><b>6,761만 원</b><br>(환급률 112.6%, 약 757만 원 더)</td></tr>
+            <tr><td><b>내는 도중 사망하면</b></td><td>그때까지 넣은 돈 + 이자</td><td>첫 달부터 <b>6,577만 원</b></td></tr>
+            <tr><td><b>내는 도중 큰 병이면</b></td><td>깨거나 멈춰야 해요</td><td><b>남은 보험료 면제</b>, 보장은 그대로</td></tr>
+            <tr><td><b>10년 뒤 계속 두면</b></td><td>없음</td><td>암·뇌·심장 <b>주요치료비 평생</b></td></tr>
+          </table>
+
+          <h4>이 보험에 들면 받을 수 있는 것</h4>
+          <ol class="steps">
+            <li><b>가입한 날부터 사망보험금</b>: 첫 달 보험료만 내도 예시 기준 6,577만 원이 가족에게 가요</li>
+            <li><b>아프면 회사가 대신 내 줘요</b>: 내는 도중 암, 특정 뇌혈관·허혈심장질환 진단이나 장해 50% 이상이면 남은 보험료를 안 내도 되고 보장은 그대로예요</li>
+            <li><b>10년 채우면 낸 돈보다 더</b>: 예시 기준 10년 시점 해약환급금 6,761만 원 (낸 돈의 112.6%), 그 뒤에도 조금씩 늘어요</li>
+            <li><b>다 내고 나면 평생 치료비</b>: 상급종합병원에서 암 치료를 받으면 수술·항암약물·방사선·복합치료가 <b>각각 1,315만 원</b>씩, 치료마다 해마다 1번 나와요. 뇌혈관·허혈심장질환 주요치료도 같은 방식이에요 (예시 기준)</li>
+            <li><b>필요하면 빼서 쓰기</b>: 납입을 마친 뒤 가입금액 일부를 연금처럼 나눠 받을 수 있어요 (빼는 만큼 보장은 줄어요)</li>
+            </ol>
+
+          <h4>납입면제: 이럴 땐 남은 보험료를 안 내요</h4>
           <ul>
-            <li><b>간편가입</b>: 고혈압·당뇨 등 병력이 있어도 몇 가지 질문으로 가입을 검토할 수 있습니다. 부모님 세대도 준비하기 좋습니다</li>
-            <li><b>해약환급금 일부지급형</b>: 납입 중 해지 시 환급금을 줄인 대신 <b>보험료가 더 저렴</b>합니다</li>
-            <li>평생 보장하는 종신보험으로 <b>남은 가족을 위한 자금</b>을 준비할 수 있습니다</li>
+            <li><b>암</b> 또는 중증 갑상선암 진단 (가입 후 90일 지난 다음 날부터)</li>
+            <li><b>특정 뇌혈관질환</b> 또는 <b>특정 허혈심장질환</b> 진단</li>
+            <li>장해 <b>50% 이상</b></li>
           </ul>
-          <h4>꼭 알아야 할 점</h4>
+
+          <h4>헬스케어: 종합케어</h4>
+          <p>가입 30일 뒤부터 자동으로 시작돼요. 병원·명의 연결과 진료예약, 전문의료진 상담, 그리고 암·뇌출혈·급성심근경색 진단 시 간호사 병원 동행·간병인·가사도우미 지원, 상조 지원까지 받아요. 10년납이면 <b>보험료를 내는 10년 동안</b> 제공돼요 (아래 '헬스케어 서비스' 참고).</p>
+
+          <h4>꼭 알아두세요</h4>
           <ul>
-            <li>납입기간 중 해지하면 <b>환급금이 적거나 없을</b> 수 있습니다</li>
-            <li><b>보증비용</b>이 보험료에 포함됩니다</li>
-            <li>일반심사 상품보다 <b>보험료가 높을</b> 수 있어, 건강하면 일반심사부터 비교합니다</li>
+            <li><b>10년을 꼭 채울 수 있는 돈</b>으로 하세요. 중간에 깨면 1년 약 19%, 5년 약 39%, 9년 약 42%만 돌려받아요 (예시 기준)</li>
+            <li>암·뇌·심장 <b>주요치료비는 10년 납입을 마친 다음 날부터</b> 평생 보장돼요</li>
+            <li>연금으로 바꾸면 일반 연금보험보다 연금액이 적을 수 있어, 노후 연금만이 목적이라면 맞지 않아요</li>
+            <li>적금처럼 예금자보호를 전액 받는 상품이 아니에요</li>
           </ul>
-          <p class="note">판매개시 2026.07.01 (신한라이프 공시실). 상세 보장과 조건은 상품설명서를 확인하세요.</p>
+          <p class="note">예시는 2026.12.19 신한라이프 제안용 상품설명서(45세 여성, 1형, 10년납, 월 500,375원) 기준이에요. 나이·성별·가입 형태에 따라 금액이 달라지니, 내 나이로 계산해 보고 싶으시면 하트를 눌러 물어보세요. 적금은 연 7% 1년 적금에 매년 새로 가입하고 이자소득세 15.4%를 뗀 단순 계산이에요.</p>
         </div>
       </details>
 
       <details>
-        <summary><h3>신한(간편가입)종신보험 밸런스핏(Fit)Plus</h3><span>사망 보장 + 투병 중 치료비·간병비·생활비까지 한 번에</span></summary>
+        <summary><h3>Re바운드 종신보험</h3><span>암에 걸려도 끝이 아니에요. 진단금 먼저 받고, 사망보험금은 다시 채워져요</span></summary>
         <div class="body">
-          <p>신한라이프의 <b>주력 종신보험</b>입니다. 암 환자 10명 중 7명이 생존하는 시대에 맞춰, 사망 보장에 더해 <b>투병 기간에 드는 세 가지 비용</b>(치료비 · 간병비 · 생활비)을 함께 준비하도록 만든 상품입니다.</p>
-          <h4>장점</h4>
+          <p class="why-t" style="margin-bottom:8px">보통 종신보험은 암 진단금을 먼저 받으면 사망보험금이 그만큼 줄어요. Re바운드는 다시 채워져요.</p>
+          <p>암 진단을 받으면 <b>가입금액 100%를 살아 있을 때 먼저</b> 받아요. 그리고 나중에 사망하면 <b>가입금액 100%가 또 한 번</b> 가족에게 가요. 치료비와 가족 생활비를 둘 다 지킬 수 있어요.</p>
+
+          <h4>상황별로 받는 돈 (예시: 45세 여성, 주계약 월 50만 원, 10년납, 가입금액 3,631만 원)</h4>
+          <table class="kt">
+            <colgroup><col style="width:38%"><col></colgroup>
+            <tr><th>이럴 때</th><th>받는 돈</th></tr>
+            <tr><td><b>암 진단 없이 사망</b></td><td><b>5,447만 원</b> (가입금액의 150%)<br>10년 이후엔 보너스가 붙어 예시 기준 약 7,770만 원</td></tr>
+            <tr><td><b>암 진단 (살아 있을 때)</b></td><td><b>3,631만 원</b> 먼저 지급 + <b>남은 보험료 면제</b></td></tr>
+            <tr><td><b>암 진단 후 사망</b></td><td><b>3,631만 원</b>이 또 지급<br>(사망보험금 1,816만 + 리필사망보험금 1,816만)</td></tr>
+            <tr><td><b>합계 (암 진단 → 사망)</b></td><td><b>약 7,263만 원</b></td></tr>
+            <tr><td><b>10년 채우고 해지하면</b></td><td>낸 돈 6,000만 원 → <b>6,762만 원</b> (112.7%)<br>20년 120%, 100세 144.5% (예시)</td></tr>
+          </table>
+
+          <h4>이 보험이 좋은 이유</h4>
+          <ol class="steps">
+            <li><b>암 진단금을 살아서 크게</b>: 치료비, 쉬는 동안 생활비로 바로 쓸 수 있어요</li>
+            <li><b>사망보험금이 다시 채워져요</b>: 진단금을 먼저 받아도 가족에게 갈 돈이 사라지지 않아요</li>
+            <li><b>보험료 걱정 끝</b>: 암 진단이나 장해 50% 이상이면 남은 보험료를 안 내도 돼요</li>
+            <li><b>아프지 않으면 저축처럼</b>: 10년 채우면 낸 돈보다 더 돌려받고, 오래 둘수록 늘어나요</li>
+            </ol>
+
+          <h4>납입면제: 이럴 땐 남은 보험료를 안 내요</h4>
           <ul>
-            <li><b>3대질병</b>(암 · 뇌혈관질환 · 허혈성심장질환)을 중심으로 보장을 강화했습니다</li>
-            <li>납입기간 중 3대질병 진단이나 50% 이상 장해가 생기면 <b>남은 보험료를 내지 않습니다</b> (납입면제)</li>
-            <li>납입을 마친 뒤에도 <b>상급종합병원 3대질병 주요치료비</b>와 <b>간병인 사용 입원</b>을 보장받는 구성이 있습니다</li>
-            <li>노후에는 <b>연금으로 전환</b>해 생활비로 쓸 수 있고, 연금 전환 후 3대질병 진단 시 연금을 더 받는 특약도 있습니다</li>
-            <li><b>간편가입</b>이라 병력이 있는 부모님 세대도 가입을 검토할 수 있고, <b>해약환급금 일부지급형</b>으로 보험료 부담을 낮췄습니다</li>
+            <li><b>암 진단금(가입금액 100%)이 나오는 암</b>으로 진단 (가입 후 90일 지난 다음 날부터)</li>
+            <li>장해 <b>50% 이상</b></li>
           </ul>
-          <h4>꼭 알아야 할 점</h4>
+
+          <h4>헬스케어: 종합케어</h4>
+          <p>가입 30일 뒤부터 자동으로 시작돼요. 병원·명의 연결과 진료예약, 전문의료진 상담, 그리고 암·뇌출혈·급성심근경색 진단 시 간호사 병원 동행·간병인·가사도우미 지원, 상조 지원까지 받아요. 10년납이면 <b>보험료를 내는 10년 동안</b> 제공돼요 (아래 '헬스케어 서비스' 참고).</p>
+
+          <h4>꼭 알아두세요</h4>
           <ul>
-            <li>납입기간 중 해지하면 <b>환급금이 적거나 없을</b> 수 있습니다</li>
-            <li>일반심사 상품보다 <b>보험료가 높을</b> 수 있습니다</li>
+            <li>암 보장은 가입 후 <b>90일이 지난 다음 날</b>부터 시작돼요. <b>1년 안에</b> 진단되면 진단금은 절반이에요</li>
+            <li>진단금(가입금액 100%)이 나오는 암에서 <b>여성유방암·전립선암</b>, 일반 갑상선암, 기타피부암, 대장점막내암, 비침습방광암은 빠져요. 이런 암은 특약으로 따로 준비해요 (예시 설계: 유방암 500만 원, 소액암 100만 원)</li>
+            <li><b>10년을 꼭 채울 수 있는 돈</b>으로 하세요. 중간에 깨면 1년 약 19%, 5년 약 37%, 9년 약 41%만 돌려받아요</li>
+            <li>보장을 위한 상품이라 저축·연금만이 목적이라면 맞지 않아요</li>
           </ul>
-          <p class="note">판매개시 2026.09.02 (신한라이프 공시실). 보장 구성은 가입 형태(1형·2형)와 선택 특약에 따라 다릅니다. 상세 보장과 조건은 상품설명서를 확인하세요.</p>
+          <p class="note">예시는 2026.12.19 신한라이프 제안용 상품설명서(45세 여성, 기본납입형, 10년납, 주계약 월 50만 원·특약 포함 월 504,213원) 기준이에요. 나이·성별에 따라 금액이 달라지니, 내 나이로 계산해 보고 싶으시면 하트를 눌러 물어보세요.</p>
         </div>
       </details>
 
       <details>
-        <summary><h3>신한 원더풀라이프 종신보험</h3><span>가족 보장이 가장 필요한 40·50세대를 위한 종신보험</span></summary>
+        <summary><h3>더블플랜 종신보험</h3><span>가족에게 남길 돈이 시간이 갈수록 2배 가까이 자라요</span></summary>
         <div class="body">
-          <p>자녀 교육, 부모님 부양, 내 노후까지 책임이 가장 큰 <b>40·50세대</b>에 맞춘 종신보험입니다.</p>
-          <h4>장점</h4>
+          <p class="why-t" style="margin-bottom:8px">물가는 오르는데, 사망보험금은 그대로여도 될까요?</p>
+          <p>보통 종신보험은 20년 뒤에도 사망보험금이 처음 그대로예요. 더블플랜은 <b>다 내고 3년 뒤부터 사망보험금이 해마다 늘어</b>, 예시 기준 <b>1억 원대가 20년 뒤 약 2억 원</b>이 돼요. 그리고 일정 기간이 지나면 <b>낸 돈 100%는 돌려받도록 보증</b>돼요.</p>
+
+          <h4>시간이 지나면 이렇게 돼요 (예시: 45세, 월 100만 원, 10년납, 1종)</h4>
+          <table class="kt">
+            <colgroup><col style="width:22%"><col style="width:22%"><col style="width:28%"><col style="width:28%"></colgroup>
+            <tr><th>시점</th><th>낸 돈</th><th>사망하면</th><th>해지하면</th></tr>
+            <tr><td><b>가입 직후</b></td><td>100만 원</td><td><b>1억 483만 원</b></td><td>거의 없음</td></tr>
+            <tr><td><b>5년</b></td><td>6,000만 원</td><td>1억 483만 원</td><td>약 2,015만 원 (34%)</td></tr>
+            <tr><td><b>10년</b><br>(다 냄)</td><td>1억 2,000만 원</td><td>1억 2,000만 원</td><td>약 7,471만 원 (62%)</td></tr>
+            <tr><td><b>15년</b></td><td>1억 2,000만 원</td><td>1억 4,083만 원</td><td><b>1억 2,000만 원 (100%)</b></td></tr>
+            <tr><td><b>20년</b></td><td>1억 2,000만 원</td><td><b>약 2억 161만 원</b></td><td>1억 2,000만 원 (100%)</td></tr>
+            <tr><td><b>25년</b></td><td>1억 2,000만 원</td><td>약 2억 3,159만 원</td><td>약 1억 4,777만 원 (123%)</td></tr>
+          </table>
+          <p style="font-size:14px">사망하면·해지하면 금액은 현재 공시이율 연 2.15%가 계속된다고 가정한 예시예요. 15년·20년의 100%는 공시이율이 내려가도 보증되는 금액이에요.</p>
+
+          <h4>이 보험이 좋은 이유</h4>
+          <ol class="steps">
+            <li><b>사망보험금이 자라요</b>: 10년납이면 가입 13년째부터 5년 동안 해마다 낸 돈 총액의 10%씩 늘어나요</li>
+            <li><b>원금 지키는 안전장치</b>: 사망보험금 증가가 시작된 뒤에는 공시이율이 떨어져도 <b>낸 돈 100%</b>는 돌려받도록 보증돼요 (1종)</li>
+            <li><b>낸 돈 100%를 꺼내 쓰고도 사망보험금은 그대로</b>: 늘어난 사망보험금만큼 꺼내 쓰는 구조라, 다 꺼내 써도 처음 가입금액은 지켜져요 (아래 예시)</li>
+            <li><b>사망보험금 최저 보증</b>: 언제 사망하든 '그때까지 낸 보험료'보다 적게 받지 않아요</li>
+          </ol>
+
+          <h4>꺼내 써도 1억은 그대로 (예시: 40세 남성, 가입금액 1억 원, 월 92만 1,700원, 10년납)</h4>
+          <table class="kt">
+            <colgroup><col style="width:30%"><col></colgroup>
+            <tr><th>나이</th><th>이렇게 돼요</th></tr>
+            <tr><td><b>40~50세</b></td><td>10년 동안 보험료 냄 (총 약 1억 1,060만 원)</td></tr>
+            <tr><td><b>50~53세</b></td><td>3년 쉬는 기간 (보장은 계속)</td></tr>
+            <tr><td><b>53~58세</b></td><td>해마다 낸 돈의 10%씩 꺼낼 수 있는 한도가 늘어 <b>낸 돈의 50%</b>까지</td></tr>
+            <tr><td><b>58~63세</b></td><td>보너스 적립금에서 다시 해마다 10%씩, <b>또 50%</b></td></tr>
+            <tr><td><b>63세 이후</b></td><td>낸 돈 <b>100% (약 1억 1,060만 원)</b>를 꺼내 쓰고도 <b>사망보험금 1억 원 유지</b></td></tr>
+          </table>
+          <p style="font-size:14px">꺼낸 돈은 노후 생활비, 자녀 결혼·주택 자금으로 쓸 수 있어요. 1종(일정기간 경과 후 보증형) 기준이며, 한 해 최대 12번, 해약환급금 안에서 꺼낼 수 있어요. 한도보다 더 꺼내면 사망보험금이 줄어요.</p>
+
+          <h4>납입면제: 이럴 땐 남은 보험료를 안 내요</h4>
           <ul>
-            <li>책임이 큰 시기에 갑자기 떠나도 <b>남은 가족의 생활비</b>를 평생 보장으로 지킬 수 있습니다</li>
-            <li><b>해지환급금 일부지급형</b>으로 일반형보다 <b>보험료가 저렴</b>해, 같은 돈으로 더 큰 보장을 준비할 수 있습니다</li>
-            <li>40세부터 60세까지 가입할 수 있어 <b>늦었다고 생각할 때</b>도 시작할 수 있습니다</li>
+            <li><b>암</b> 또는 중증 갑상선암 진단 (가입 후 90일 지난 다음 날부터)</li>
+            <li><b>뇌출혈</b> 또는 <b>급성심근경색증</b> 진단</li>
+            <li>장해 <b>50% 이상</b></li>
           </ul>
-          <h4>꼭 알아야 할 점</h4>
+
+          <h4>헬스케어: 종합케어</h4>
+          <p>가입 30일 뒤부터 자동으로 시작돼요. 병원·명의 연결과 진료예약, 전문의료진 상담, 그리고 암·뇌출혈·급성심근경색 진단 시 간호사 병원 동행·간병인·가사도우미 지원, 상조 지원까지 받아요. 10년납이면 <b>보험료를 내는 10년 동안</b> 제공돼요 (아래 '헬스케어 서비스' 참고).</p>
+
+          <h4>꼭 알아두세요</h4>
           <ul>
-            <li>납입기간 중 해지하면 <b>환급금이 적거나 없을</b> 수 있습니다</li>
+            <li><b>10년 안에 깨면 손해가 커요</b>: 1년 약 22%, 5년 약 34%, 9년 약 34%만 돌려받아요</li>
+            <li>공시이율에 따라 금액이 바뀌는 상품이에요. 표의 15년 이후 해지 금액 중 100%를 넘는 부분은 보증이 아니에요</li>
+            <li>원금 보증을 위한 <b>보증비용</b>이 보험료에 들어 있어요</li>
+            <li>보장을 위한 상품이라 저축·연금만이 목적이라면 맞지 않아요</li>
           </ul>
-          <p class="note">상세 보장과 가입 조건은 상품설명서를 확인하세요.</p>
+          <p class="note">예시는 2026.12.19 신한라이프 제안용 상품설명서(45세, 1종, 10년납, 월 100만 원, 가입금액 1억 483만 원) 기준이에요. 나이·성별에 따라 금액이 달라지니, 내 나이로 계산해 보고 싶으시면 하트를 눌러 물어보세요.</p>
         </div>
       </details>
 
@@ -821,15 +925,53 @@ footer p{margin:4px 0}
             <li><b>미숙아·저체중아</b>: 일찍 태어나거나 몸무게가 적으면 인큐베이터 치료 등으로 큰 비용이 들 수 있습니다.</li>
             <li><b>평생 이어지는 보장</b>: 태아보험은 태어난 뒤 어린이보험으로 이어져 성인이 되어서도 보장받을 수 있습니다.</li>
           </ul>
-          <h4>언제 가입하나요?</h4>
-          <p>보험사마다 다르지만, 미숙아·선천이상 같은 태아 관련 특약은 <b>보통 임신 22주 전후까지</b>만 넣을 수 있는 경우가 많습니다. 임신을 확인하면 미리 상담받으세요.</p>
+          <h4>언제 가입하나요? 하루 차이로 달라져요</h4>
+          <table class="kt">
+            <colgroup><col style="width:34%"><col></colgroup>
+            <tr><td><b>임신 11~14주</b><br>1차 기형아검사</td><td><b>이 전에 가입을 추천해요</b></td></tr>
+            <tr><td><b>임신 15~20주</b><br>2차 기형아검사</td><td>늦어도 이 전에</td></tr>
+            <tr><td><b>임신 22주 6일</b></td><td>태아특약 <b>가입 마감</b> (9가지 가입 가능)</td></tr>
+            <tr><td><b>임신 23주부터</b></td><td>태아특약 <b>가입 불가 (0가지)</b></td></tr>
+          </table>
+          <p>검사에서 이상 소견이 나오면 <b>가입이 제한될 수 있어서</b> 검사 전 가입을 추천해요. 22주 6일까지만 넣을 수 있는 태아특약 9가지: 선천이상 수술비, 질병 1~6종 수술비, 선천장해 출생, 저체중아 출생, 저체중아 입원일당, 신생아 질병입원일당, 뇌성마비 진단, 8대장애 진단, 어린이 심장시술.</p>
+
+          <h4>먼저 챙길 필수 특약</h4>
+          <table class="kt">
+            <colgroup><col style="width:34%"><col></colgroup>
+            <tr><td><b>소아암</b></td><td>암진단(유사암 제외), 유사암, 특정암, 다발성소아암 진단</td></tr>
+            <tr><td><b>2대질병</b></td><td>뇌졸중, 뇌혈관질환, 허혈성심장질환 진단</td></tr>
+            <tr><td><b>입원일당</b></td><td>질병입원(1~30일, 1~180일), 종합·상급종합병원 1인실, 중환자실</td></tr>
+            <tr><td><b>신생아 입원</b></td><td>저체중아 입원일당(3~60일), 신생아 질병입원일당(1~120일)</td></tr>
+            <tr><td><b>선천성 보장</b></td><td>질병후유장해, 뇌성마비, 선천장해 출생, 8대장애 진단</td></tr>
+            <tr><td><b>수술·심장</b></td><td>질병수술비(선천 포함, <b>혀유착증 제외 여부 확인</b>), 질병 1~5종 수술, 다발성·특정 선천이상 수술, 어린이 개흉심장수술·심장시술</td></tr>
+          </table>
+          <p><b>빼도 되는 특약</b>: 발생 확률이 낮은 것, 보장 범위가 좁은 것(예: 5대골절·성장판골절 대신 범위가 넓은 골절진단비로), 보장은 적은데 보험료가 비싼 것(예: 아토피 진단 10만 원, 최초 1회만).</p>
+
+          <h4>태아 실손, 태어나기 전에 넣는 이유</h4>
+          <ul>
+            <li>태아 때 가입한 실손은 <b>선천성 질환도 보장</b>받을 수 있어요. 조산·선천성 질환을 가지고 태어나면 가입이 제한될 수 있어요</li>
+            <li>같은 5세대 실손이라도 <b>회사마다 보험료가 달라요</b>. 예시: A사 출생 후 28,330원 vs B사 19,623원. 아이가 자라면서 보험료가 내려가는 구조도 있어요 (예: 1년차 28,335원 → 6년차 5,977원)</li>
+          </ul>
+
+          <h4>엄마도 함께: 산모특약</h4>
+          <p>개인 실손이나 건강보험은 <b>임신·출산 질환을 보장하지 않을 수 있어요</b>. 제왕절개, 조기진통, 입덧, 맥도날드 수술 등으로 입원할 때를 대비해요. 예시: 임신·출산질환 입원일당 1일 1만 원, 수술비 10만 원, <b>태아 기간 동안 월 7,886원</b> (31세 산모, 사무직, 1년 만기). 임신중독증·태반조기박리 진단, 출산 전 특정 태아 이상 진단도 함께 볼 수 있어요.</p>
+
+          <h4>만기, 30세로 할까요 100세로 할까요?</h4>
+          <table class="kt">
+            <colgroup><col style="width:50%"><col></colgroup>
+            <tr><th>모든 특약 30세 만기</th><th>30세 + 100세 나누기</th></tr>
+            <tr><td>보험료 부담이 적어요. 요즘 많이 선택해요<br>출생 후 예시 <b>39,670원</b></td><td>어릴 때 필요한 건 30세, 평생 필요한 것만 100세로<br>출생 후 예시 <b>89,280원</b></td></tr>
+          </table>
+          <p style="font-size:14px">30세 만기 후 100세로 계약전환이 가능한 상품도 있어요.</p>
+
           <h4>이렇게 준비하세요</h4>
           <ol class="steps">
             <li>임신을 확인하면 <b>엄마·아빠의 보장</b>부터 점검합니다</li>
-            <li>태아 특약 가입 시기를 넘기지 않도록 <b>임신 초기에 상담</b>받습니다</li>
-            <li><b>미숙아·선천이상</b> 같은 태아 특약과 아이 실손을 함께 확인합니다</li>
+            <li><b>1차 기형아검사(11~14주) 전</b>에 상담받고 가입합니다</li>
+            <li>필수 특약과 태아 실손, 산모특약을 함께 확인합니다</li>
             <li>만기(30세·100세)와 보험료를 비교해 정합니다</li>
           </ol>
+
           <h4>태아보험보다 부모님 보험이 먼저인 이유</h4>
           <div class="range">
             <div>1순위 — 아빠·엄마의 사망·진단 보장</div>
@@ -915,21 +1057,53 @@ footer p{margin:4px 0}
       </details>
 
       <details>
-        <summary><h3>치매보험</h3><span>진단 후 오랜 돌봄, 미리 준비해야 할 것</span></summary>
+        <summary><h3>치매보험</h3><span>노인 10명 중 1명, 85세 이상은 3명 중 1명</span></summary>
         <div class="body">
-          <h4>왜 필요할까요?</h4>
-          <ul>
-            <li>치매는 진단 후 <b>오랜 기간 돌봄</b>이 필요해 가족의 시간과 비용 부담이 큽니다.</li>
-            <li>국가의 <b>노인장기요양보험</b>이 일부를 도와주지만, 본인이 내는 돈과 식비 등 보장되지 않는 비용이 남습니다.</li>
-          </ul>
-          <h4>이렇게 준비하세요</h4>
+          <p class="why-t" style="margin-bottom:8px">우리 부모님, 그리고 나는 괜찮을까요?</p>
+          <h4>숫자로 보는 치매</h4>
+          <table class="kt">
+            <colgroup><col style="width:42%"><col></colgroup>
+            <tr><td><b>치매 환자 수</b></td><td>2020년 84만 → 2025년 <b>약 100만 명</b></td></tr>
+            <tr><td><b>65세 이상</b></td><td>약 10명 중 1명 (유병률 10.2~10.4%)</td></tr>
+            <tr><td><b>85세 이상</b></td><td><b>3명 중 1명</b> (약 33.2%)</td></tr>
+            <tr><td><b>치매 전 단계</b><br>(경도인지장애)</td><td>약 298만 명, 해마다 10~15%가 치매로 넘어가요</td></tr>
+            <tr><td><b>여성 vs 남성</b></td><td>여성이 약 60%, 남성보다 1.4~1.5배 많아요</td></tr>
+          </table>
+
+          <h4>장기요양등급, 점수로 정해져요</h4>
+          <p>국민건강보험공단이 조사해서 점수를 매기고, 점수에 따라 등급이 나와요. 등급을 받아야 요양 서비스와 보험금을 받을 수 있어요.</p>
+          <table class="kt">
+            <colgroup><col style="width:28%"><col style="width:26%"><col></colgroup>
+            <tr><th>등급</th><th>점수</th><th>상태</th></tr>
+            <tr><td><b>1등급</b></td><td>95점 이상</td><td>모든 일에 남의 도움 필요</td></tr>
+            <tr><td><b>2등급</b></td><td>75~94점</td><td>상당한 도움 필요</td></tr>
+            <tr><td><b>3등급</b></td><td>60~74점</td><td>부분적으로 도움 필요</td></tr>
+            <tr><td><b>4등급</b></td><td>51~59점</td><td>기능이 조금 떨어짐</td></tr>
+            <tr><td><b>5등급</b></td><td>45~50점</td><td>치매 중심 지원</td></tr>
+            <tr><td><b>인지지원등급</b></td><td>45점 미만 + 치매</td><td>가벼운 치매 지원</td></tr>
+          </table>
+          <p style="font-size:14px">신청: 국민건강보험공단 <b>1577-1000</b>, 노인장기요양보험 누리집(longtermcare.or.kr)</p>
+
+          <h4>치료도 달라지고 있어요: 표적 치매 치료제</h4>
+          <p>예전 약은 증상을 늦추는 데 그쳤어요. 이제는 치매 원인 물질(아밀로이드 베타)을 직접 없애는 <b>표적 치매 치료제(예: 레켐비)</b>가 식약처 허가를 받아 국내에서도 쓰이고 있어요. <b>초기 알츠하이머</b>가 대상이고, 병이 진행되는 속도를 늦춰 줘요. 그만큼 <b>일찍 발견하고, 치료비를 준비해 두는 것</b>이 중요해졌어요.</p>
+
+          <h4>이렇게 준비할 수 있어요 (예: 신한 치매간병보험 ONE더케어)</h4>
+          <table class="kt">
+            <colgroup><col style="width:42%"><col></colgroup>
+            <tr><td><b>장기요양등급을 받으면</b></td><td>설계에 따라 <b>평생 매달 생활자금</b> (예시 설계 월 180만 원)</td></tr>
+            <tr><td><b>집에서 돌봄 받을 때</b></td><td>재가급여·방문요양·복지용구 <b>이용 1회당 각 10만 원</b>, 복합재가급여 100만 원</td></tr>
+            <tr><td><b>데이케어센터 다닐 때</b></td><td>주야간보호 50만 원 (1등급~인지지원등급)</td></tr>
+            <tr><td><b>표적 치매약 치료</b></td><td>1회 이상 200만 원, 7회 이상 1,000만 원, 18회 이상 1,000만 원 (최경증치매·경증알츠하이머, 5년 갱신형)</td></tr>
+            <tr><td><b>보험료 (예시)</b></td><td>50대 월 70,186원 / 60대 월 84,927원</td></tr>
+          </table>
+          <p class="note">예시 설계 기준이에요. 보험료와 금액은 나이·성별·설계에 따라 달라지고, 이용 1회당 조건은 약관에서 정해요. 내 나이로 계산해 보고 싶으시면 하트를 눌러 물어보세요.</p>
+
+          <h4>꼭 챙기세요</h4>
           <ol class="steps">
-            <li>치매 진단비가 <b>경도·중등도·중증</b> 단계별로 얼마씩 나오는지 확인합니다</li>
-            <li><b>재가급여·시설급여</b>를 받을 때 보험금이 나오는 특약이 있는지, 횟수·한도는 어떤지 확인합니다</li>
-            <li>진단 기준(전문의 진단, 치매 척도 등)을 <b>약관에서 확인</b>합니다</li>
-            <li><b>지정대리청구인</b>을 꼭 정해 둡니다. 치매에 걸리면 본인이 직접 보험금을 청구하기 어렵기 때문입니다</li>
+            <li><b>지정대리청구인</b>을 꼭 정해 두세요. 치매가 오면 본인이 직접 보험금을 청구하기 어려워요</li>
+            <li>가입 후 일정 기간은 보장되지 않는 <b>면책기간</b>이 있어요. 미리 준비할수록 좋아요</li>
+            <li>재가·시설급여 보장은 등급만 받아서는 안 나오고, <b>실제로 서비스를 이용해야</b> 나와요</li>
           </ol>
-          <p class="note">치매보험은 보장 내용이 자주 바뀌고 분쟁도 많은 상품입니다. 가입 전 약관과 상품설명서를 꼭 확인하세요.</p>
         </div>
       </details>
 
@@ -1177,17 +1351,17 @@ footer p{margin:4px 0}
       </details>
 
       <details>
-        <summary><h3>바로 찾아보는 공식 사이트</h3><span>본인인증 후 직접 조회할 수 있어요</span></summary>
+        <summary><h3>바로 찾아보는 공식 사이트</h3><span>밑줄 친 이름을 누르면 바로 연결돼요</span></summary>
         <div class="body">
           <div class="tbl"><table class="stack">
             <thead><tr><th>분야</th><th>어디서</th><th>무엇을</th></tr></thead>
             <tbody>
-              <tr><td>퇴직급여·IRP</td><td>고용노동부, 금융감독원 통합연금포털</td><td>퇴직금 계산, 내 연금 조회</td></tr>
-              <tr><td>건강보험</td><td>국민건강보험공단</td><td>자격·신청 확인, 보험료 모의계산</td></tr>
-              <tr><td>실업급여</td><td>고용24</td><td>수급자격 확인, 구직급여 신청, 실업인정</td></tr>
-              <tr><td>국민연금</td><td>국민연금공단</td><td>가입내역·예상연금 조회, 추납·반납</td></tr>
-              <tr><td>생활·금융·보험</td><td>계좌정보통합관리서비스, 내보험찾아줌</td><td>대출·카드 한눈에, 보험가입내역</td></tr>
-              <tr><td>세금</td><td>홈택스·손택스</td><td>퇴직소득 지급명세서, 퇴직소득세 모의계산</td></tr>
+              <tr><td>퇴직급여·IRP</td><td><a href="https://www.moel.go.kr/retirementpayCal.do">고용노동부 퇴직금 계산기</a>, <a href="https://100lifeplan.fss.or.kr">금융감독원 통합연금포털</a></td><td>퇴직금 계산, 내 연금 조회</td></tr>
+              <tr><td>건강보험</td><td><a href="https://www.nhis.or.kr">국민건강보험공단</a></td><td>자격·신청 확인, 보험료 모의계산</td></tr>
+              <tr><td>실업급여</td><td><a href="https://www.work24.go.kr">고용24</a></td><td>수급자격 확인, 구직급여 신청, 실업인정</td></tr>
+              <tr><td>국민연금</td><td><a href="https://www.nps.or.kr">국민연금공단</a></td><td>가입내역·예상연금 조회, 추납·반납</td></tr>
+              <tr><td>생활·금융·보험</td><td><a href="https://www.payinfo.or.kr">계좌정보통합관리서비스</a>, <a href="https://cont.insure.or.kr">내보험찾아줌</a></td><td>대출·카드 한눈에, 보험가입내역</td></tr>
+              <tr><td>세금</td><td><a href="https://www.hometax.go.kr">홈택스</a> (폰은 손택스 앱)</td><td>퇴직소득 지급명세서, 퇴직소득세 모의계산</td></tr>
             </tbody>
           </table></div>
           <p class="note">2026년 기준 제도와 세법으로 정리했습니다. 개인 상황에 따라 다르고 제도는 바뀔 수 있으니, 결정하기 전에 꼭 상담받으세요.</p>
@@ -1203,6 +1377,38 @@ footer p{margin:4px 0}
   <div class="wrap">
     <details class="sec"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><h2>보험금 청구</h2><span class="kw">실손 청구 · 청구 서류</span><span class="lead">병원 다녀오셨다면 여기부터 확인하세요.</span></summary><div class="in">
     <div class="guide">
+
+      <details>
+        <summary><h3>신한라이프 앱으로 직접 청구하기</h3><span>서류 없이, 병원 다시 안 가고 폰으로 끝</span></summary>
+        <div class="body">
+          <p class="why-t" style="margin-bottom:8px">영수증 챙기러 병원 다시 가지 마세요.</p>
+          <p><b>신한 SOL라이프 앱</b>에서 <b>서류 없는 보험금청구</b>를 쓰면, 건강보험심사평가원에 있는 내 진료 기록을 앱이 불러와서 <b>종이 서류 없이</b> 청구돼요. 최근 <b>3년</b> 진료 내역을 한 번에 골라 청구할 수 있어요.</p>
+
+          <h4>서류 없는 청구, 6단계</h4>
+          <ol class="steps">
+            <li>앱에서 <b>보험금청구 → 서류없는 보험금청구(입원/통원/실손)</b>를 누르고, 병원 간 이유를 짧게 적어요 (예: 독감에 걸렸어요)</li>
+            <li><b>치료받은 사람</b>과 <b>보험금 받을 사람</b>을 골라요</li>
+            <li>진행 상황 받을 연락처와 <b>보험금 받을 계좌</b>를 정해요</li>
+            <li><b>본인 인증</b>을 해요 (신한·휴대폰·카카오·네이버·토스·패스 인증 중 편한 것)</li>
+            <li>불러온 진료 내역 중 청구할 <b>통원·입원 항목을 체크</b>하고 [신청하기]</li>
+            <li>접수 끝! 바로 지급 대상이면 <b>사람 심사 없이 빠르게 입금</b>돼요</li>
+          </ol>
+
+          <h4>이럴 땐 '일반 보험금 청구'로 하세요</h4>
+          <table class="kt">
+            <colgroup><col style="width:46%"><col></colgroup>
+            <tr><td><b>진료 기록이 안 보여요</b></td><td>병원 기록이 심평원에 올라가기까지 <b>1~3개월</b> 걸려요. 급하면 영수증을 <b>사진 찍어</b> 일반 청구로 바로 접수해요</td></tr>
+            <tr><td><b>수술비·골절·치아·장해·사망</b></td><td>서류 없는 청구 대상이 아니에요. 일반 청구에서 <b>서류를 첨부</b>해요</td></tr>
+            <tr><td><b>암 입원·암 통원 특약</b></td><td>의사 소견 확인이 필요해서 일반 청구로 해요</td></tr>
+            <tr><td><b>약국 영수증만</b></td><td>혼자서는 안 되고, 처방을 받은 <b>병원 진료와 함께</b> 체크해요</td></tr>
+          </table>
+          <p style="font-size:14px">사진 찍을 땐 빛 반사 없이, 글자가 또렷하게 나오게 찍어야 서류를 다시 내라는 연락이 안 와요. 앱의 <b>'필요 서류 확인하기'</b>에서 청구 종류별 서류와 예시를 볼 수 있어요.</p>
+
+          <h4>부모님(65세 이상)은 카톡으로도 돼요</h4>
+          <p>신한라이프 <b>알림톡</b> 아래 <b>'보험금' → '보험금 청구 시작하기'</b>를 누르고, 서류 사진만 올리면 담당자가 전화로 확인해 접수해 줘요. 앱 설치도 로그인도 필요 없어요. (치료받은 분과 보험금 받는 분이 같을 때)</p>
+          <p class="note">앱 청구는 3,000만 원 이하 보험금이 대상이에요. 헷갈리시면 하트를 눌러 물어보세요. 같이 해 드릴게요.</p>
+        </div>
+      </details>
 
       <details>
         <summary><h3>실비(실손보험) 청구, 이렇게 하세요</h3><span>병원 다녀오면 챙길 것과 청구 방법</span></summary>
@@ -1253,7 +1459,72 @@ footer p{margin:4px 0}
   <div class="wrap">
     <details class="sec"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg><h2>자주 묻는 질문</h2><span class="kw">갱신형 · 해지 · 지난 병원비</span><span class="lead">고객분들이 가장 많이 물어보시는 질문입니다.</span></summary><div class="in">
     <div class="guide">
-      <details><summary><h3>갱신형과 비갱신형, 뭐가 다른가요?</h3></summary><div class="body"><p><b>갱신형</b>은 처음 보험료가 저렴하지만 정해진 기간마다 보험료가 다시 계산되어 오를 수 있습니다. <b>비갱신형</b>은 처음 보험료가 조금 비싸도 납입 기간 동안 보험료가 그대로입니다. 오래 유지할 보험이라면 두 방식을 꼭 비교해 보세요.</p></div></details>
+      <details><summary><h3>갱신형과 비갱신형, 뭐가 다른가요?</h3></summary><div class="body"><p class="why-t" style="margin-bottom:8px">정답은 없어요. 내 나이와 상황에 맞는 게 정답이에요.</p>
+<table class="kt"><colgroup><col style="width:24%"><col><col></colgroup>
+<tr><th>구분</th><th>갱신형</th><th>비갱신형</th></tr>
+<tr><td><b>처음 보험료</b></td><td>싸요</td><td>조금 비싸요</td></tr>
+<tr><td><b>나중 보험료</b></td><td><b>갱신 때마다 다시 계산</b>되어 나이가 들수록 오를 수 있어요</td><td>정해진 기간 동안 <b>그대로</b></td></tr>
+<tr><td><b>언제까지 내나요</b></td><td><b>보장받는 동안 계속</b> (100세 보장이면 100세까지)</td><td>정한 기간만 (예: 20년) 내면 끝</td></tr>
+<tr><td><b>총 내는 돈</b></td><td>오래 유지할수록 <b>훨씬 커질 수 있어요</b></td><td>처음부터 정해져 있어요</td></tr>
+</table>
+<h4>기간으로 보면 이래요 (예: 30세 남성, 10년 갱신형, 100세 보장)</h4>
+<p>30세에 가입하면 40·50·60·70·80·90세에 다시 계산돼요. <b>100세까지 6번 갱신</b>되고, 70년 동안 보험료를 계속 내야 해요.</p>
+<table class="kt"><colgroup><col style="width:26%"><col><col></colgroup>
+<tr><th>나이</th><th>보험료</th><th>내 상황</th></tr>
+<tr><td><b>30세</b> 가입</td><td><b>가장 싸요</b></td><td>사회생활 시작, 결혼 준비</td></tr>
+<tr><td><b>40세</b> 1번째 갱신</td><td>다시 계산돼 <b>올라요</b></td><td>내 집 마련, 육아</td></tr>
+<tr><td><b>50세</b> 2번째 갱신</td><td><b>또 올라요</b></td><td>자녀 교육비가 가장 큰 시기</td></tr>
+<tr><td><b>60세</b> 3번째 갱신</td><td><b>크게 올라요</b></td><td>은퇴, 소득이 줄어요</td></tr>
+<tr><td><b>70세</b> 4번째 갱신</td><td><b>더 크게 올라요</b></td><td>연금으로 생활, 병원 갈 일은 늘어요</td></tr>
+<tr><td><b>80·90세</b> 5·6번째 갱신</td><td><b>가장 비싸요</b></td><td>보장이 가장 필요할 때</td></tr>
+</table>
+<p>10년마다 <b>그 나이 기준으로 다시 계산</b>되기 때문에, 갱신할 때마다 보험료가 오르는 구조예요. 같은 보장을 비갱신형 20년납으로 하면 <b>50세에 납입이 끝나고</b> 그 뒤로는 보험료 없이 100세까지 보장받아요.</p>
+<p style="font-size:14px">오르는 폭은 상품과 손해율에 따라 달라요. 내 보험의 갱신 예상 보험료는 상품설명서의 '갱신 시 보험료 예시'에서 확인할 수 있어요.</p>
+<h4>장단점 한눈에 보기</h4>
+<table class="kt"><colgroup><col style="width:22%"><col><col></colgroup>
+<tr><th></th><th>갱신형</th><th>비갱신형</th></tr>
+<tr><td><b>장점</b></td><td>· 처음 보험료가 싸요<br>· 적은 돈으로 큰 보장을 바로 준비할 수 있어요<br>· 의료 환경이 바뀌면 보장도 새로 맞춰지기도 해요</td><td>· 보험료가 <b>끝까지 그대로</b>예요<br>· 납입이 끝나면 <b>보험료 없이</b> 평생 보장<br>· 노후에 보험료 걱정이 없어요</td></tr>
+<tr><td><b>단점</b></td><td>· 갱신 때마다 <b>보험료가 올라요</b><br>· 보장받는 동안 <b>계속 내야</b> 해요<br>· 노후에 부담돼 <b>해지</b>하기 쉬워요<br>· 총 내는 돈이 더 커질 수 있어요</td><td>· 처음 보험료가 비싸요<br>· 중간에 해지하면 손해가 커요<br>· 오래 유지할 자신이 있어야 해요</td></tr>
+<tr><td><b>잘 맞는 경우</b></td><td>짧게 필요한 보장, 갱신형으로만 있는 보장(실손 등), 당장 보험료가 부담될 때</td><td>평생 필요한 보장(암·뇌·심장 진단비 등), 노후 보험료가 걱정될 때</td></tr>
+</table>
+<h4>그런데 나이에 따라 답이 달라요</h4>
+<table class="kt"><colgroup><col style="width:30%"><col><col></colgroup>
+<tr><th>가입 나이</th><th>비갱신형 (20년납, 100세 보장)</th><th>이럴 땐</th></tr>
+<tr><td><b>30세</b></td><td>50세에 다 내고 <b>50년</b>을 보험료 없이 보장</td><td><b>비갱신형</b>이 유리해요</td></tr>
+<tr><td><b>50세</b></td><td>70세에 다 내고 30년을 보험료 없이 보장</td><td>꼼꼼히 비교해요</td></tr>
+<tr><td><b>70세 부모님</b></td><td>비싼 보험료를 <b>90세까지</b> 내고, 보험료 없이 보장받는 건 <b>10년뿐</b></td><td><b>갱신형</b>이 나을 수 있어요</td></tr>
+</table>
+<p>나이가 많을수록 비갱신형 보험료는 처음부터 비싸고, 다 낸 뒤 누리는 기간은 짧아져요. 70세 부모님이라면 <b>지금 적은 보험료로 바로 보장을 받는 갱신형</b>이 더 현실적일 수 있어요. 반대로 젊을수록 비갱신형으로 <b>일할 때 다 내고 노후엔 보험료 없이</b> 가는 게 유리해요.</p>
+
+<h4>내 상황엔 뭐가 맞을까요? 콕 집어 볼게요</h4>
+<table class="kt"><colgroup><col style="width:50%"><col></colgroup>
+<tr><th>이런 분이라면</th><th>추천</th></tr>
+<tr><td>20~40대, 일하는 동안 다 내고 <b>노후엔 보험료 없이</b> 가고 싶어요</td><td><b>비갱신형</b></td></tr>
+<tr><td>암·뇌·심장처럼 <b>평생 필요한 보장</b>을 오래 유지할 거예요</td><td><b>비갱신형</b></td></tr>
+<tr><td>은퇴 후 <b>보험료가 오르면 못 버틸 것 같아요</b></td><td><b>비갱신형</b></td></tr>
+<tr><td><b>60~70대</b>, 비갱신형은 보험료가 너무 비싸고 납입이 90세까지 가요</td><td><b>갱신형</b></td></tr>
+<tr><td>사회초년생·육아기라 <b>지금 당장 보험료가 부담</b>돼요</td><td><b>갱신형</b>으로 시작, 여유 생기면 비갱신형 추가</td></tr>
+<tr><td>대출 기간, 자녀 어릴 때처럼 <b>일정 기간만</b> 크게 필요해요</td><td><b>갱신형</b> (또는 정기형)</td></tr>
+<tr><td>실손처럼 <b>갱신형으로만 나오는</b> 보장이에요</td><td><b>갱신형</b> (선택 없음)</td></tr>
+<tr><td>새 치료법이 계속 나오는 보장(표적항암·치매약 등)을 <b>최신으로</b> 받고 싶어요</td><td><b>갱신형</b>도 좋아요</td></tr>
+</table>
+<p>한 가지만 고를 필요는 없어요. <b>기본 보장은 비갱신형으로 단단하게, 부족한 부분은 갱신형으로 저렴하게</b> 섞는 분이 많아요.</p>
+
+<h4>갱신형, 이 점을 꼭 알아두세요</h4>
+<ul>
+<li><b>병이 가장 많이 생기는 60~80대</b>에 보험료가 가장 비싸져요</li>
+<li>그때는 <b>은퇴해서 소득이 줄어드는 시기</b>예요. 보험료가 부담돼 해지하면, 정작 필요할 때 보장이 사라져요</li>
+<li>보험료가 얼마나 오를지는 <b>가입할 때 알 수 없어요</b> (나이, 의료비, 손해율에 따라 바뀌어요)</li>
+<li>실손보험처럼 <b>갱신형으로만 나오는 보장</b>도 있어요. 이런 건 어쩔 수 없지만, 고를 수 있다면 따져 봐야 해요</li>
+</ul>
+<h4>이렇게 고르세요</h4>
+<ol class="steps">
+<li><b>젊을 때</b> 준비하는 평생 보장(암·뇌·심장 진단비 등)은 <b>비갱신형</b>을 먼저 봐요</li>
+<li><b>나이가 많을 때</b>는 비갱신형 총 보험료와 갱신형 보험료를 <b>나란히 놓고</b> 비교해요</li>
+<li>갱신형은 <b>짧게 필요한 보장</b>이나 갱신형으로만 있는 보장에 써요</li>
+<li>갱신형이 있다면 <b>갱신 때 예상 보험료</b>를 상품설명서에서 꼭 확인해요</li>
+</ol>
+<p class="note">지금 가진 보험 중 갱신형이 몇 개인지, 나중에 보험료가 얼마나 될지 궁금하시면 하트를 눌러 보장분석을 받아 보세요.</p></div></details>
       <details><summary><h3>지금 보험을 해지하고 새로 가입해도 되나요?</h3></summary><div class="body"><p>신중해야 합니다. 기존 보험을 해지하면 환급금이 낸 보험료보다 적을 수 있고, 나이·건강 상태 때문에 새 보험 가입이 거절되거나 보험료가 오를 수 있습니다. 해지 전에 먼저 보장분석을 받아 보세요.</p></div></details>
       <details><summary><h3>예전 병원비도 지금 청구할 수 있나요?</h3><span>3년 안이면 가능합니다. 영수증을 잃어버렸어도 괜찮아요</span></summary><div class="body">
         <p>진료받은 날로부터 <b>3년 안</b>이면 지금이라도 청구할 수 있습니다. 영수증을 버렸어도 병원에서 다시 떼면 됩니다.</p>
@@ -1301,6 +1572,160 @@ footer p{margin:4px 0}
   </div></details>
   </div>
 </section>
+
+<div class="grp band"><div class="wrap"><p class="gh">가입 고객 혜택</p></div></div>
+<section id="health" class="band">
+  <div class="wrap">
+    <details class="sec"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 11h2l1-2 2 4 1-2h2"/></svg><h2>헬스케어 서비스</h2><span class="kw">건강상담 · 병원예약 · 간병인 · 상조</span><span class="lead">내 보험에 이미 담긴 무료 서비스 · 제목을 누르면 내용이 펼쳐집니다.</span></summary><div class="in">
+    <div class="guide">
+
+      <details>
+        <summary><h3>보험에 가입하면, 건강관리가 함께 따라와요</h3><span>병원·명의 연결부터 간병인까지, 왜 든든할까요?</span></summary>
+        <div class="body">
+          <div class="why">
+            <p>아플 때 보험금만 나오는 게 아니라, <b>평소 건강관리부터 치료 후 회복까지</b> 사람이 직접 챙겨 드려요. 따로 돈을 더 내지 않아도 돼요.</p>
+      <ul class="why-l">
+        <li><span>🏥</span><div><b>병원·명의 연결과 진료예약</b>: 내 병에 맞는 전문 병원과 의료진을 안내하고 예약까지 도와 드려요</div></li>
+        <li><span>👩‍⚕️</span><div><b>전문의료진 건강상담</b>: 궁금한 증상, 간호사가 먼저 듣고 필요하면 전문의와 연결해 드려요</div></li>
+        <li><span>🩺</span><div><b>건강검진 컨설팅·우대예약</b>: 나에게 필요한 검사 항목을 골라 주고 결과까지 설명해 드려요</div></li>
+        <li><span>🤝</span><div><b>암·뇌·심장 진단 시</b>: 간호사 병원 동행, 간병인, 가사도우미, 방문 재활까지 합산 12회</div></li>
+      </ul>
+      <p class="why-s">"보험이 돈만 주는 게 아니라, 막막할 때 옆에서 길을 안내해 줘서 든든해요."</p>
+    </div>
+        </div>
+      </details>
+
+
+      <details>
+        <summary><h3>내 보험은 어느 등급일까요?</h3><span>가입한 상품에 따라 받는 서비스가 달라요</span></summary>
+        <div class="body">
+          <table class="kt">
+            <colgroup><col style="width:26%"><col style="width:34%"><col style="width:40%"></colgroup>
+            <tr><th>등급</th><th>대상 상품</th><th>받는 서비스</th></tr>
+            <tr><td><b>A 필수케어</b></td><td>일부 건강상품 · 연금상품</td><td>베이직케어</td></tr>
+            <tr><td><b>B 건강케어</b></td><td>암 · 상해 · 뇌심 등 건강상품</td><td>베이직 + 스페셜케어</td></tr>
+            <tr><td><b>C 종합케어</b></td><td>종신 · 정기보험</td><td>베이직 + 스페셜 + 상조지원 + 생애주기 옵션</td></tr>
+            <tr><td><b>D 특화케어</b></td><td>여성 · 치매 특화상품</td><td>특정 질병·상황 맞춤 케어</td></tr>
+          </table>
+          <p class="note">상품별 서비스는 가입 당시 상품설명서로 꼭 확인하세요.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><h3>평상시 건강관리, 베이직케어</h3><span>10가지 서비스 · 횟수 제한 없이 이용</span></summary>
+        <div class="body">
+          <p>필수 · 건강 · 종합케어 공통으로 받을 수 있어요.</p>
+          <ol class="steps">
+            <li>건강정보 제공 (월 1회 카카오 알림톡)</li>
+            <li>병원·의료진 안내 및 <b>진료예약 지원</b></li>
+            <li><b>전문의료진 건강상담</b></li>
+            <li>운동 · 영양 상담</li>
+            <li><b>건강검진</b> 컨설팅 · 우대예약 · 결과상담</li>
+            <li>전화 심리상담</li>
+            <li>개인 맞춤 건강기능식품 추천</li>
+            <li>라이프케어몰 임직원 할인가 우대</li>
+            <li>제휴병원 비급여 치료 우대</li>
+            <li>셀뱅킹(면역세포·줄기세포) 우대</li>
+          </ol>
+          <p class="note">병원 예약은 병원 사정에 따라 일정이 달라질 수 있어요.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><h3>진단 시 치료지원, 스페셜케어</h3><span>암 · 뇌출혈 · 급성심근경색 진단 시</span></summary>
+        <div class="body">
+          <p>건강케어 · 종합케어 대상이에요. 아래 10가지 중 필요한 서비스를 골라 <b>합산 12회</b> 이용해요.</p>
+          <ol class="steps">
+            <li>간호사 <b>병원 동행</b> · 질병관리 교육</li>
+            <li>차량 에스코트 (상급종합병원 입·퇴원 시)</li>
+            <li><b>간병인 지원</b> (입원 시)</li>
+            <li><b>가사도우미</b> 지원</li>
+            <li>질병 회복 건강식 딜리버리</li>
+            <li>정리수납 서비스</li>
+            <li>화상 심리상담</li>
+            <li>방문 재활운동</li>
+            <li>치료 숙박 지원</li>
+            <li>8주 집중 회복 프로그램 (암·뇌·심 대상자별, 2026.1.1 이후 계약분부터)</li>
+          </ol>
+          <h4>횟수 제한 없이 이용</h4>
+          <ul>
+            <li>전담 간호사 정기 안부 · 상담콜</li>
+            <li>해외 중입자선 암치료 중개 우대</li>
+            <li>항암 가발 우대</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary><h3>종신 · 정기보험만의 추가 혜택</h3><span>종합케어: 혈당 측정기 · 상조지원 · 생애주기 옵션</span></summary>
+        <div class="body">
+          <h4>스페셜케어 + 추가 1가지</h4>
+          <p>건강케어의 스페셜케어를 그대로 이용하고, <b>연속 혈당 측정기 제공(2주 착용)</b>이 더해져요. 합산 12회 사용할 수 있어요.</p>
+          <h4>상조지원 서비스</h4>
+          <p>피보험자 사망 시 장례기간 중 <b>1회</b> 이용해요.</p>
+          <ul>
+            <li>상조 우대 서비스 (제휴 상조회사 일시납 상품 특별 우대)</li>
+            <li>상조 물품 지원 (신한라이프 명의 3단 화환 및 200인분 용품 제공)</li>
+          </ul>
+          <h4>생애주기 옵션 서비스 (3가지 중 1가지 선택)</h4>
+          <table class="kt">
+            <colgroup><col style="width:28%"><col></colgroup>
+            <tr><th>옵션</th><th>내용</th></tr>
+            <tr><td><b>1. 웰빙</b></td><td>대면 심리상담센터 우대 예약 · 백신접종 우대 예약 · 다이어트·마음·건강관리 콘텐츠 · 건강식 콘텐츠 정기 제공</td></tr>
+            <tr><td><b>2. 임신 / 육아</b></td><td>아동 상담센터 우대 예약 · 난임센터 안내 및 예약 · 난자 동결·제대혈 우대 · 임신·출산·이른둥이 맞춤관리 콘텐츠</td></tr>
+            <tr><td><b>3. 시니어 건강</b></td><td>시니어 심리상담센터 우대 예약 · 대사질환 관리 프로그램 · 요양 상담 및 요양보호사 연결 지원 · 요양시설 및 복지용구 안내</td></tr>
+          </table>
+          <p class="note">처음 가입하면 '웰빙'으로 자동 선택되고, 서비스 시작 후 3년 주기로 바꿀 수 있어요.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><h3>2건 이상 가입 시, 프리미엄 서비스</h3><span>가족서비스 + 집중치료지원</span></summary>
+        <div class="body">
+          <table class="kt">
+            <tr><th>종신 + 종신</th><th>건강 + 건강</th><th>종신 + 건강</th></tr>
+            <tr><td style="text-align:center"><b>O</b></td><td style="text-align:center"><b>O</b></td><td style="text-align:center"><b>X</b></td></tr>
+          </table>
+          <p>건강케어 대상 2건 이상, 또는 종합케어 대상 2건 이상일 때 받을 수 있어요.</p>
+          <h4>가족서비스 · 횟수 제한 없음</h4>
+          <ul>
+            <li>전문의료진 건강상담</li>
+            <li>병원·의료진 안내 및 진료예약 지원</li>
+            <li>건강검진 컨설팅 · 우대예약 · 결과상담</li>
+            <li>요양병원 시설 안내</li>
+          </ul>
+          <p>대상: 피보험자의 <b>배우자</b>, 피보험자와 배우자의 <b>직계 존비속</b></p>
+          <h4>집중치료지원 · 합산 8회</h4>
+          <p>대상 질환 진단 확정일부터 <b>5년 이내</b> 이용해요. 간호사 병원 동행·질병관리 교육, 차량 에스코트, 간병인 지원, 가사도우미 지원, 방문 재활운동, 정리수납 서비스, 화상 심리상담, 치료 숙박 지원, 8주 집중 회복 프로그램</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><h3>이용 방법과 꼭 알아둘 점</h3><span>헬스케어센터 1588-9738</span></summary>
+        <div class="body">
+          <p style="font-size:18px">헬스케어센터 <b>1588-9738</b><br><span style="font-size:15px">평일 09:00 ~ 19:00 / 토 09:00 ~ 13:00</span></p>
+          <ol class="steps">
+            <li><b>서비스 신청</b>: 전용 헬스케어센터에서 회원 인증 후 신청</li>
+            <li><b>간호사 1차 건강상담</b>: 전화로 증상을 살펴보고, 필요하면 전문의 · 심리상담사 · 운동관리사 · 영양사 연결</li>
+            <li><b>서비스 제공</b>: 베이직케어 · 스페셜케어 제공 (스페셜케어는 진단 여부 확인이 필요해요)</li>
+          </ol>
+          <h4>이것만은 꼭 알아두세요</h4>
+          <table class="kt">
+            <colgroup><col style="width:28%"><col></colgroup>
+            <tr><td><b>대상 계약</b></td><td>2024.9.3 이후 계약분부터 (이전 계약은 기존 뉴라이프 케어서비스)</td></tr>
+            <tr><td><b>제공 기간</b></td><td>베이직 · 상조: 최초계약일+30일부터 20년 (납입기간이 20년보다 짧으면 납입기간 이내)<br>스페셜: 진단 확정일부터 5년 이내</td></tr>
+            <tr><td><b>스페셜케어 제외 질환</b></td><td>암: 기타피부암 · 갑상선암 · 제자리암 · 경계성종양 · 대장점막내암 · 비침습방광암 제외<br>뇌출혈: 외상성 제외</td></tr>
+            <tr><td><b>중복 · 신규 서비스</b></td><td>스페셜케어는 계약 건별 중복 지급 불가. 8주 집중 회복(2026.1.1~), 안심 동행(2026.7.1~)은 계약 시점에 따라 대상이 달라요</td></tr>
+          </table>
+          <p class="note">서비스 내용 · 횟수 · 이용 가능 시점은 상품과 가입 시기에 따라 달라요. 정확한 내용은 상품설명서로 확인하세요. 내 보험이 대상인지 궁금하시면 하트를 눌러 편하게 물어보세요.</p>
+        </div>
+      </details>
+
+    </div>
+  </div></details>
+  </div>
+</section>
+
 
 <footer class="band">
   <div class="wrap">

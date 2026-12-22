@@ -133,6 +133,20 @@ details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .info{padding:24px clamp(14px,4vw,48px)}
 .info small{display:block;line-height:1.5}
 .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;max-width:420px}
+/* 보험 신문고 */
+.horn{margin-top:18px;max-width:520px;border:2px solid var(--accent);border-radius:16px;background:#17375c;padding:14px 14px 12px;text-align:left}
+.horn h2{font-size:21px;color:#fff}.horn h2 span{display:inline-block;font-size:26px;animation:horn 2.4s ease-in-out infinite;transform-origin:20% 60%}
+@keyframes horn{0%,30%,100%{transform:rotate(0)}6%,18%{transform:rotate(-14deg)}12%,24%{transform:rotate(10deg)}}
+.hero .info .horn p{margin:6px 0 10px;font-size:14.5px;line-height:1.6;color:#dbe9f7;max-width:none;word-break:keep-all}
+.horn details{border:0;border-top:1px solid #34557c;border-radius:0;background:none;box-shadow:none}
+.horn summary{display:flex;align-items:center;gap:8px;min-height:46px;padding:9px 28px 9px 0}
+.horn summary::after{right:6px;width:9px;height:9px}
+.horn em{flex:none;font-style:normal;font-weight:700;font-size:12.5px;border-radius:7px;padding:3px 7px;background:#ffd166;color:#0c2240}
+.horn em.gone{background:#ff6b6b}.horn em.sure{background:#7be08f}
+.horn strong{font-size:15.5px;line-height:1.4;color:#fff;word-break:keep-all}
+.horn p b{color:#ffd166}
+.hero .info .horn .tip{margin:0;padding-top:10px;border-top:1px solid #34557c}
+@media(prefers-reduced-motion:reduce){.horn h2 span{animation:none}}
 /* 크리스마스: 12월 1~25일에만 보임 */
 .xmas,.snow{display:none}
 .is-xmas .xmas{display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 14px 10px;background:#a8202b;color:#fff;position:relative;text-align:left}
@@ -233,6 +247,16 @@ footer p{margin:4px 0}
         <a class="heart" href="https://open.kakao.com/o/s9xdq01i" aria-label="카카오톡 1:1 상담 연결"><span>♥</span><b>1:1 상담하기</b><i>카카오톡으로 연결</i></a>
         <a class="heart star" href="https://www.shinhanlife.co.kr//hp/cdhj0250.do?FC_ID=52055848" target="_blank" rel="noopener" aria-label="신한라이프 가입설계동의 페이지로 이동"><span>★</span><b>가입설계동의</b><i>신한라이프로 연결</i></a>
       </div>
+      <section class="horn" aria-label="보험 신문고">
+        <h2><span aria-hidden="true">📢</span> 보험 신문고</h2>
+        <p>내년에 바뀌는 보험 소식, 먼저 알려드려요 <small>(2026.12.22 확인 · 전체 보험사)</small></p>
+        <details><summary><em class="gone">사라짐</em><strong>7년 만에 100% 돌려받던 종신보험</strong></summary><p>20년 동안 내는 종신보험인데 7년만 채우면 낸 돈만큼 돌려받던 상품이에요. 금융감독원이 기준을 강화하면서 <b>2026년 9월 21일부터 새 가입이 갑자기 막혔어요</b>.</p></details>
+        <details><summary><em class="soon">1월 예상</em><strong>종신보험 환급률이 낮아질 수 있어요</strong></summary><p>보험사들이 참고하는 기준 이율(평균공시이율)이 내년 <b>2.50% → 2.25%</b>로 내려가요. 그래서 새로 가입하는 종신·저축성 보험은 환급률이 낮아지거나 보험료가 오를 수 있어요. 폭은 보험사마다 달라요.</p></details>
+        <details><summary><em class="soon">4월 예상</em><strong>수술비·간병인 보장 한도가 줄 수 있어요</strong></summary><p>보장 한도 기준이 내년 4월 바뀔 거라는 보도가 나왔어요. <b>질병수술비, 간병인 사용일당, 뇌·심장 수술·치료비</b>의 새 가입 한도가 줄어들 수 있어요. 금액은 아직 정해지지 않았고, 1월에 먼저 바꾸는 보험사도 있을 수 있어요.</p></details>
+        <details><summary><em class="soon">발표 전</em><strong>실손보험료, 평균 8~9% 오를 전망</strong></summary><p>올해는 평균 7.8% 올랐어요. 내년 인상률은 <b>아직 최종 발표 전</b>이고, 몇 세대 실손인지에 따라 달라요.</p></details>
+        <details><summary><em class="sure">4월 확정</em><strong>보험 설명서 첫 장이 쉬워져요</strong></summary><p>상품설명서 첫 장에 <b>보험료, 보장 내용, 예상 해약환급금</b>이 표로 정리돼요. 실손·자동차보험은 빠져요.</p></details>
+        <p class="tip">주로 <b>새로 가입하는 보험</b> 이야기예요. 지금 있는 보험을 급하게 해지하지 마시고, <b>하트</b>를 눌러 먼저 물어보세요.</p>
+      </section>
     </div>
   </div>
 </header>

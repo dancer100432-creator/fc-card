@@ -138,6 +138,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22230%22%20height%3D%22170%22%3E%3Ctext%20x%3D%2220%22%20y%3D%22110%22%20transform%3D%22rotate%28-24%20115%2085%29%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.055%22%20font-size%3D%2219%22%20font-weight%3D%22700%22%20font-family%3D%22sans-serif%22%3E%C2%A9%20%EB%B0%95%EC%83%81%ED%9D%AC%20FC%3C/text%3E%3C/svg%3E")}
 #cp{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:10000;background:#ffd166;color:#0c2240;font-weight:700;padding:10px 18px;border-radius:99px;white-space:nowrap}
 @media print{body>*{display:none!important}body::before{content:"박상희 FC의 인터넷 명함은 링크로 봐 주세요"}}
+.plz{margin:14px auto 4px!important;width:calc(100% - 32px);max-width:620px!important;box-sizing:border-box;padding:12px 14px;border:2px dashed #ffd166;border-radius:16px;text-align:center;font-size:14px;line-height:1.6;color:#dbe9f7;word-break:keep-all}.plz b{display:block;color:#ffd166;font-size:16px}.plz u{text-decoration:none;font-weight:700;color:#fff}
 /* 보험금 청구 */
 details.sec.clm{border-color:#22d3ff!important;box-shadow:0 0 14px #22d3ff59}.clm>summary .ic{background:#22d3ff!important;stroke:#0c2240!important}.clm>summary::after{border-color:#22d3ff}
 /* 가족 사망 후 챙길 일 */
@@ -293,6 +294,7 @@ footer p{margin:4px 0}
       </div>
     </div>
   </div>
+  <p class="plz"><b>🤫 쉿! 우리끼리만 보는 자료예요</b>저를 믿고 연락 주시는 소중한 고객님을 위해 한 줄 한 줄 직접 만들었어요. 퍼가거나 다른 곳에 올리실 때는 <u>꼭 저에게 먼저 물어봐 주세요</u> 🙏💛</p>
   <div class="hornw">
       <section class="horn" aria-label="보험 신문고">
         <h2><span aria-hidden="true">📢</span> 보험 신문고</h2>
@@ -2137,7 +2139,7 @@ footer p{margin:4px 0}
     <p><b>박상희 FC</b> · 신한라이프 신화지점 · KB손해보험 교차모집설계사 · 변액보험판매자격</p>
     <p>이 페이지는 보험을 이해하는 데 도움을 드리기 위한 일반적인 안내예요. 실제 보장 내용과 지급 조건은 가입한 상품의 약관과 상품설명서를 따라요.</p>
   </div>
-  <p style="text-align:center;font-size:13px;color:var(--soft);margin:14px 20px 0">© 2026 박상희 FC. 직접 정리한 내용이에요. 허락 없이 복사하거나 바꿔 쓰지 말아 주세요. 링크 공유는 언제나 환영해요 😊</p>
+  <p style="text-align:center;font-size:13px;color:var(--soft);margin:14px 20px 0">© 2026 박상희 FC. 제 고객님을 위해 직접 정리한 자료예요. 제 허락 없이 복사하거나 퍼뜨리거나 바꿔 쓰지 말아 주세요 🙏</p>
 </footer>
 
 <script>
@@ -2165,7 +2167,7 @@ fetch('https://raw.githubusercontent.com/dancer100432-creator/fc-card/main/marke
   var home='https://dancer100432-creator.github.io/fc-card/',h=location.hostname;
   if(/^http/.test(location.protocol)&&!/(^|\.)(dancer100432-creator\.github\.io|claudeusercontent\.com|claude\.ai|translate\.goog|localhost)$/.test(h)){
     document.body.innerHTML='<p style="padding:60px 24px;text-align:center;font-size:20px">이 내용의 원본은 박상희 FC의 인터넷 명함이에요.<br><br><a style="color:#ffd166" href="'+home+'">원본 보러 가기</a></p>';return}
-  var t;function say(){var e=document.getElementById('cp');if(!e){e=document.createElement('div');e.id='cp';e.setAttribute('role','status');document.body.append(e)}e.textContent='복사 대신 링크로 공유해 주세요 😊';e.hidden=false;clearTimeout(t);t=setTimeout(function(){e.hidden=true},1800)}
+  var t;function say(){var e=document.getElementById('cp');if(!e){e=document.createElement('div');e.id='cp';e.setAttribute('role','status');document.body.append(e)}e.textContent='쉿! 복사는 안 돼요 🤫';e.hidden=false;clearTimeout(t);t=setTimeout(function(){e.hidden=true},1800)}
   ['copy','cut','contextmenu','dragstart'].forEach(function(n){document.addEventListener(n,function(e){if(n=='contextmenu'&&e.target.closest&&e.target.closest('a'))return;e.preventDefault();if(n!='dragstart')say()})});
 })();
 </script>

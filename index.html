@@ -135,6 +135,8 @@ details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
 .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;max-width:420px}
 /* 가족 사망 후 챙길 일 */
 details.sec.fam{border-color:#ffd166!important}.fam>summary .ic{background:#ffd166!important;stroke:#0c2240!important}.fam>summary::after{border-color:#ffd166}
+/* 공식 사이트 */
+details.lnk{border:2px dashed #7fd6c2!important;background:#0f3a44!important}.lnk>summary .lk{display:inline-block;margin-bottom:8px;padding:4px 11px;border-radius:99px;background:#7fd6c2;color:#0c2240;font-style:normal;font-weight:700;font-size:13.5px}.lnk>summary h3{color:#a8f0df}.lnk>summary::after{border-color:#7fd6c2}
 /* 꼭 챙기는 보장 */
 details.pkc{border:2px solid var(--accent)!important;background:#17375c!important;box-shadow:0 0 0 4px rgba(255,122,61,.18)}
 .pkc>summary .pk{display:inline-block;margin-bottom:8px;padding:4px 11px;border-radius:99px;background:#ffd166;color:#0c2240;font-style:normal;font-weight:700;font-size:13.5px}
@@ -1575,8 +1577,8 @@ footer p{margin:4px 0}
         </div>
       </details>
 
-      <details>
-        <summary><h3>바로 찾아보는 공식 사이트</h3><span>밑줄 친 이름을 누르면 바로 연결돼요</span></summary>
+      <details class="lnk">
+        <summary><em class="lk">🔗 누르면 바로 연결</em><h3>바로 찾아보는 공식 사이트</h3><span>밑줄 친 이름을 누르면 바로 연결돼요</span></summary>
         <div class="body">
           <div class="tbl"><table class="stack">
             <thead><tr><th>분야</th><th>어디서</th><th>무엇을</th></tr></thead>

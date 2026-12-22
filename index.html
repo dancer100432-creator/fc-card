@@ -275,6 +275,11 @@ footer p{margin:4px 0}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:420px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:700}.stack td:first-child{padding-inline-start:0;font-size:19px;padding-bottom:6px}.stack td:first-child::before{display:none}}
 @media(prefers-reduced-motion:reduce){summary::after{transition:none}}
+  .guide summary span.hk{display:block;margin-top:10px;word-break:keep-all}
+  .hk b{display:block;font-size:21px;line-height:1.4;font-weight:800;color:#ffd166}
+  .hk b u{text-decoration:none;color:#ff9a66}
+  .hk i{display:block;font-style:normal;font-size:15.5px;line-height:1.5;font-weight:700;color:#fff;margin-top:8px;padding:8px 10px 8px 32px;position:relative;background:#1f4a7c;border-radius:10px}
+  .hk i::before{content:"✔";position:absolute;left:11px;color:#ffd166}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -491,7 +496,7 @@ footer p{margin:4px 0}
     <div class="guide">
 
       <details>
-        <summary><h3>밸런스핏(Fit)Plus 종신보험</h3><span>매달 50만 원으로 첫 달부터 사망보장, 10년 채우면 낸 돈보다 더</span></summary>
+        <summary><h3>밸런스핏(Fit)Plus 종신보험</h3><span class="hk"><b>10년만 내세요.<br><u>치료비는 평생, 돈은 골라 써요!</u></b><i>다 내면 암·뇌·심장 주요치료비가 평생! 추가 보험료 0원</i><i>10년 뒤 연금으로 전환! 3대질병 진단이면 10년간 2배</i><i>연금 대신 생활자금으로! 45세부터 해마다 꺼내 써요</i><i>10년 채우면 낸 돈의 112.6% (예시)</i></span></summary>
         <div class="body">
           <p class="why-t" style="margin-bottom:8px">매달 50만 원, 적금과 밸런스핏은 무엇이 다를까요?</p>
           <p>적금은 <b>돈을 모으는 통장</b>, 밸런스핏은 <b>가족과 나를 지키는 보장</b>이에요. 돈만 모으는 게 목적이면 적금이 나을 수 있어요. 대신 적금에는 사망보장도, 아플 때 보험료를 면제해 주는 기능도 없어요.</p>
@@ -541,7 +546,7 @@ footer p{margin:4px 0}
       </details>
 
       <details>
-        <summary><h3>Re바운드 종신보험</h3><span>암에 걸려도 끝이 아니에요. 진단금 먼저 받고, 가족에게 갈 사망보험금도 남아요</span></summary>
+        <summary><h3>Re바운드 종신보험</h3><span class="hk"><b>100% 선입금해 주는 보험 보셨어요?<br><u>받아도 다시 100%로 리필!</u></b><i>암 진단이면 가입금액 100%를 살아서 먼저</i><i>절반으로 줄어든 가족 몫, 다시 100%로 리필</i><i>암 진단이면 남은 보험료는 0원</i><i>안 아프면? 10년 뒤 낸 돈의 112.7% (예시)</i></span></summary>
         <div class="body">
           <p class="why-t" style="margin-bottom:8px">살아서 한 번, 그리고 가족에게 또 한 번. 줄어든 사망보험금의 일부를 다시 채워 주는 보험이에요.</p>
           <p>암 진단을 받으면 <b>가입금액 100%를 살아 있을 때 먼저</b> 받아요. 그리고 나중에 사망하면 <b>가입금액 100%가 또 한 번</b> 가족에게 가요. 치료비와 가족 생활비를 둘 다 지킬 수 있어요.</p>
@@ -587,7 +592,7 @@ footer p{margin:4px 0}
       </details>
 
       <details>
-        <summary><h3>더블플랜 종신보험</h3><span>가족에게 남길 돈이 시간이 갈수록 2배 가까이 자라요</span></summary>
+        <summary><h3>더블플랜 종신보험</h3><span class="hk"><b>1억 넣고, 1억 뺐는데<br><u>가족 몫 1억이 또 남아요!</u></b><i>40세 가입, 63세까지 낸 돈 100%를 꺼내 써도 사망보험금 1억 그대로 (예시)</i><i>안 꺼내면? 1억이 20년 뒤 약 2억으로 (현재 이율 예시)</i><i>15년부터 낸 돈 100%는 회사가 보증 (10년납·1종)</i></span></summary>
         <div class="body">
           <p class="why-t" style="margin-bottom:8px">물가는 오르는데, 사망보험금은 그대로여도 될까요?</p>
           <p>보통 종신보험은 20년 뒤에도 사망보험금이 처음 그대로예요. 더블플랜은 <b>다 내고 3년 뒤부터 사망보험금이 해마다 늘어</b>, 예시 기준 <b>1억 원대가 20년 뒤 약 2억 원</b>이 돼요. 그리고 일정 기간이 지나면 <b>낸 돈 100%는 돌려받도록 보증</b>돼요.</p>
@@ -647,6 +652,7 @@ footer p{margin:4px 0}
         </div>
       </details>
 
+      <p class="note">숫자는 10년납 상품설명서 예시예요. 치료비는 다 내기 전에 그 병을 진단받지 않았을 때 보장되고, 3대질병 2배 연금은 진단받기 전에 바꿔 두어야 해요. 연금으로 바꾼 만큼 원래 보장은 끝나요. 유방암·전립선암·일반 갑상선암 등은 Re바운드 선입금 대상이 아니에요(특약으로 준비). 다 내기 전에 해지하면 낸 돈보다 적게 받아요.</p>
     </div>
   </div></details>
   </div>

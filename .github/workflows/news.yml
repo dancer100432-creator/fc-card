@@ -1,0 +1,27 @@
+name: 신문고 새 소식 확인
+on:
+  schedule:
+    - cron: "20 23 * * *"  # 한국시간 아침 8:20
+    - cron: "20 9 * * *"   # 저녁 6:20, 그날 나온 발표 반영
+  push:
+    branches: [main]
+    paths: [".github/scripts/news.py", ".github/workflows/news.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: news
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/news.py
+      - run: |
+          git add news.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update news picks"
+          git pull --rebase
+          git push

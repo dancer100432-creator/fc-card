@@ -188,6 +188,9 @@ ul.pts li b{display:block;background:none;font-size:19px;color:#ffd166}ul.pts li
 .horn em.gone{background:#ff6b6b}.horn em.sure{background:#7be08f}
 .horn strong{font-size:15.5px;line-height:1.4;color:#fff;word-break:keep-all}
 .horn p b{color:#ffd166}
+.horn .qt{margin:14px 0 6px;padding:7px 11px;border-radius:9px;background:#0c2240;color:#ffd166;font-size:16px}
+.horn .qt small{margin-left:7px;font-size:13px;font-weight:400;color:#dbe9f7}
+.horn .txt{white-space:pre-line}.horn .src{font-size:13.5px}.horn .src a{color:#ffd166;font-weight:700}
 .nar{display:grid;gap:7px;margin:4px 0 12px;justify-items:center;text-align:center}
 .nar div{border-radius:10px;padding:9px 8px;color:#fff;word-break:keep-all}
 .nar div:nth-child(1){width:100%;background:#1d6fb8}.nar div:nth-child(2){width:86%;background:#a85a12}.nar div:nth-child(3){width:72%;background:#b3303a}
@@ -305,7 +308,21 @@ footer p{margin:4px 0}
   <div class="hornw">
       <section class="horn" aria-label="보험 신문고">
         <h2><span aria-hidden="true">📢</span> 보험 신문고</h2>
-        <p>내년에 바뀌는 보험 소식, 먼저 알려드려요 <small>(2026.12.22 확인 · 전체 보험사)</small></p>
+        <p>새로 나온 소식과 내년에 바뀌는 것, 먼저 알려드려요 <small>(내년 소식은 2026.12.22 확인 · 전체 보험사)</small></p>
+        <div id="hornnews" hidden>
+          <h3 class="qt">🆕 방금 나온 소식<small>공식 기관 발표</small></h3>
+        </div>
+        <h3 class="qt">2027년 1분기<small>1~3월</small></h3>
+        <details><summary><em class="sure">1월 확정</em><strong>해외에 오래 나가면 실손보험료를 쉴 수 있어요</strong></summary><p>2027년 1월 1일부터는 해외에 <b>3개월 이상</b> 머물 때 <b>미리 신청하면</b> 그동안 실손보험료를 안 내도 돼요. 유학이나 해외 근무를 앞둔 가족이 있다면 꼭 챙기세요.</p></details>
+        <details><summary><em class="soon">1월 예상</em><strong>종신보험 환급률이 낮아질 수 있어요</strong></summary><p>보험사들이 참고하는 기준 이율(평균공시이율)이 내년 <b>2.50% → 2.25%</b>로 내려가요. 그래서 새로 가입하는 종신·저축성 보험은 환급률이 낮아지거나 보험료가 오를 수 있어요. 폭은 보험사마다 달라요.</p></details>
+        <details><summary><em class="soon">발표 전</em><strong>실손보험료, 평균 8~9% 오를 전망</strong></summary><p>올해는 평균 7.8% 올랐어요. 내년 인상률은 <b>아직 최종 발표 전</b>이고, 몇 세대 실손인지에 따라 달라요.</p></details>
+        <h3 class="qt">2027년 2분기<small>4~6월</small></h3>
+        <details><summary><em class="sure">4월 확정</em><strong>보험 설명서 첫 장이 쉬워져요</strong></summary><p>상품설명서 첫 장에 <b>보험료, 보장 내용, 예상 해약환급금</b>이 표로 정리돼요. 실손·자동차보험은 빠져요.</p></details>
+        <details><summary><em class="soon">4월 예상</em><strong>수술비·간병인 보장 한도가 줄 수 있어요</strong></summary><p>보장 한도 기준이 내년 4월 바뀔 거라는 보도가 나왔어요. <b>질병수술비, 간병인 사용일당, 뇌·심장 수술·치료비</b>의 새 가입 한도가 줄어들 수 있어요. 금액은 아직 정해지지 않았고, 1월에 먼저 바꾸는 보험사도 있을 수 있어요.</p></details>
+        <details><summary><em class="soon">5월 22일 마감</em><strong>5세대 실손으로 바꾸면 3년간 50% 할인</strong></summary><p>2013년 3월 이전에 실손보험에 가입한 분이 대상이에요. <b>2027년 5월 22일까지</b> 신청해야 할인을 받아요. 병원을 자주 가는 분은 바꾸지 않는 게 나을 수도 있으니, 먼저 진료 이력부터 같이 봐요.</p></details>
+        <h3 class="qt">2027년 3분기<small>7~9월</small></h3>
+        <details><summary><em class="soon">3분기까지</em><strong>보험약관이 1,611쪽에서 190쪽쯤으로 얇아져요</strong></summary><p>두꺼워서 못 읽던 약관, 이제 <b>내가 가입한 특약만</b> 담아서 받게 돼요. 보험사마다 준비되는 대로 3분기까지 차례로 바뀔 예정이에요. 쪽수는 생명보험사 대표 상품 3종의 평균이에요.</p></details>
+        <h3 class="qt">이미 바뀌고 있어요<small>지금</small></h3>
         <details><summary><em class="gone">줄어요</em><strong>뇌·심장 보장, 늦을수록 좁아질 수 있어요</strong></summary>
           <p>똑같이 "뇌·심장 보험"이라고 해도 보장하는 넓이가 달라요. 요즘 나오는 상품 중에는 <b>처음부터 좁게</b> 나오는 것도 있어요.</p>
           <div class="nar">
@@ -316,10 +333,6 @@ footer p{margin:4px 0}
           <p>이미 가입한 보험은 가입할 때 약속한 범위 그대로예요. 내 보험은 어디에 있는지 <b>하트</b>를 눌러 물어보세요.</p>
         </details>
         <details><summary><em class="gone">사라짐</em><strong>7년 만에 100% 돌려받던 종신보험</strong></summary><p>20년 동안 내는 종신보험인데 7년만 채우면 낸 돈만큼 돌려받던 상품이에요. 금융감독원이 기준을 강화하면서 <b>2026년 9월 21일부터 새 가입이 갑자기 막혔어요</b>.</p></details>
-        <details><summary><em class="soon">1월 예상</em><strong>종신보험 환급률이 낮아질 수 있어요</strong></summary><p>보험사들이 참고하는 기준 이율(평균공시이율)이 내년 <b>2.50% → 2.25%</b>로 내려가요. 그래서 새로 가입하는 종신·저축성 보험은 환급률이 낮아지거나 보험료가 오를 수 있어요. 폭은 보험사마다 달라요.</p></details>
-        <details><summary><em class="soon">4월 예상</em><strong>수술비·간병인 보장 한도가 줄 수 있어요</strong></summary><p>보장 한도 기준이 내년 4월 바뀔 거라는 보도가 나왔어요. <b>질병수술비, 간병인 사용일당, 뇌·심장 수술·치료비</b>의 새 가입 한도가 줄어들 수 있어요. 금액은 아직 정해지지 않았고, 1월에 먼저 바꾸는 보험사도 있을 수 있어요.</p></details>
-        <details><summary><em class="soon">발표 전</em><strong>실손보험료, 평균 8~9% 오를 전망</strong></summary><p>올해는 평균 7.8% 올랐어요. 내년 인상률은 <b>아직 최종 발표 전</b>이고, 몇 세대 실손인지에 따라 달라요.</p></details>
-        <details><summary><em class="sure">4월 확정</em><strong>보험 설명서 첫 장이 쉬워져요</strong></summary><p>상품설명서 첫 장에 <b>보험료, 보장 내용, 예상 해약환급금</b>이 표로 정리돼요. 실손·자동차보험은 빠져요.</p></details>
         <p class="tip">주로 <b>새로 가입하는 보험</b> 이야기예요. 지금 있는 보험을 급하게 해지하지 마시고, <b>하트</b>를 눌러 먼저 물어보세요.</p>
       </section>
   </div>
@@ -484,9 +497,9 @@ footer p{margin:4px 0}
     <h2>오늘의 소식</h2>
     <p class="lead">내 돈에 바로 영향을 주는 소식만 골라 전해 드려요. <b>2026년 12월 22일</b> 기준</p>
     <div class="news">
-      <div class="card"><span class="tag">📅 이번 달 꼭 챙길 날짜</span><h3>연금저축·IRP 납입, 12월 31일까지</h3><p>올해 넣은 금액만 올해 연말정산에서 세금을 돌려받아요. 1년 최대 900만 원까지, 총급여 5,500만 원 이하는 최대 <b>약 148만 원</b>, 넘으면 <b>약 119만 원</b> 환급.</p><a class="more" href="https://www.fss.or.kr/fss/lifeplan/lifeplanIndex/index.do?menuNo=201101">통합연금포털에서 내 연금 보기 →</a></div>
+      <div class="card" data-until="2026-12-31"><span class="tag">📅 이번 달 꼭 챙길 날짜</span><h3>연금저축·IRP 납입, 12월 31일까지</h3><p>올해 넣은 금액만 올해 연말정산에서 세금을 돌려받아요. 1년 최대 900만 원까지, 총급여 5,500만 원 이하는 최대 <b>약 148만 원</b>, 넘으면 <b>약 119만 원</b> 환급.</p><a class="more" href="https://www.fss.or.kr/fss/lifeplan/lifeplanIndex/index.do?menuNo=201101">통합연금포털에서 내 연금 보기 →</a></div>
       <div class="card" id="market"><span class="tag">📈 오늘의 시장</span><h3>코스피 5,290 · 2.72% 상승</h3><p class="big">코스피 <b>5,290.34</b> (+2.72%)<br>코스닥 <b>759.19</b> (+1.64%)<br>원·달러 <b>1,332.4원</b> (5.7원 하락)</p><p><small>12월 21일 마감 · 한국은행</small></p><p>변액보험이 있다면 시장이 크게 움직일 때 내 펀드 비중을 점검해 보세요. 펀드변경은 <b>1년에 12번</b>까지 가능해요.</p></div>
-      <div class="card"><span class="tag">🩺 실손 갈아탈 기회</span><h3>1·2세대 실손 계약전환 할인</h3><p>2026.11.23 ~ 2027.5.22, 5세대 실손으로 바꾸면 <b>3년간 보험료 50% 할인</b>. 병원을 자주 안 가는 분이라면 따져볼 만해요. 무조건 바꾸기보다 내 진료 이력부터 같이 봐요.</p><a class="more" href="#nonlife">실손 비교 자세히 보기 →</a></div>
+      <div class="card" data-until="2027-05-22"><span class="tag">🩺 실손 갈아탈 기회</span><h3>1·2세대 실손 계약전환 할인</h3><p>2026.11.23 ~ 2027.5.22, 5세대 실손으로 바꾸면 <b>3년간 보험료 50% 할인</b>. 병원을 자주 안 가는 분이라면 따져볼 만해요. 무조건 바꾸기보다 내 진료 이력부터 같이 봐요.</p><a class="more" href="#nonlife">실손 비교 자세히 보기 →</a></div>
       <div class="card"><span class="tag">💰 숨은 내 돈 찾기</span><h3>잊고 있던 보험금, 1분이면 찾아요</h3><p>만기가 지났거나 깜빡한 보험금이 있을 수 있어요. <b>내보험찾아줌</b>에서 본인인증만 하면 모든 보험사 내역을 한 번에 볼 수 있어요. 연말에 한 번씩 확인해 보세요.<br><small>공식 주소: cont.insure.or.kr</small></p><a class="more" href="https://m.search.naver.com/search.naver?query=%EB%82%B4%EB%B3%B4%ED%97%98%EC%B0%BE%EC%95%84%EC%A4%8C">네이버에서 내보험찾아줌 찾기 →</a></div>
     </div>
   
@@ -2584,6 +2597,21 @@ fetch('https://raw.githubusercontent.com/dancer100432-creator/fc-card/main/marke
   var t=(+k.date.slice(4,6))+'월 '+(+k.date.slice(6))+'일 마감 · 한국은행';
   c.querySelector('h3').textContent=h;c.querySelector('.big').innerHTML=b;c.querySelector('small').textContent=t;
 }).catch(function(){});
+</script>
+<script>
+/* 신문고: 기관 발표 중 중요한 것만. 없으면 칸이 안 보임 */
+fetch('https://raw.githubusercontent.com/dancer100432-creator/fc-card/main/news.json').then(function(r){return r.json()}).then(function(a){
+  var box=document.getElementById('hornnews');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+  a.forEach(function(n){
+    if(!/^https:\/\//.test(n.url))return;
+    var d=el('details'),s=el('summary'),m=n.date.split('-'),p=el('p','src',n.org+' · '+(+m[1])+'월 '+(+m[2])+'일 발표 · '),l=el('a','','원문 보기 →');
+    s.append(el('em','sure',(+m[1])+'/'+(+m[2])),el('strong','',n.head||n.title));l.href=n.url;p.append(l);
+    d.append(s,el('p','txt',n.text),p);box.append(d);box.hidden=false;
+  });
+}).catch(function(){});
+/* 기한이 지난 소식 카드는 내림 */
+document.querySelectorAll('[data-until]').forEach(function(e){if(new Date()>new Date(e.dataset.until+'T23:59:59+09:00'))e.remove()});
 </script>
 <script>
 /* 베껴 가기 어렵게. 완전히 막는 장치는 아님 */

@@ -134,10 +134,11 @@ details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .info small{display:block;line-height:1.5}
 .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;max-width:420px}
 /* 보험 신문고 */
-.horn{margin-top:18px;max-width:520px;border:2px solid var(--accent);border-radius:16px;background:#17375c;padding:14px 14px 12px;text-align:left}
+.hornw{max-width:1100px;margin:0 auto;padding:16px clamp(14px,4vw,24px) 8px}
+.horn{border:2px solid var(--accent);border-radius:16px;background:#17375c;padding:14px 14px 12px;text-align:left}
 .horn h2{font-size:21px;color:#fff}.horn h2 span{display:inline-block;font-size:26px;animation:horn 2.4s ease-in-out infinite;transform-origin:20% 60%}
 @keyframes horn{0%,30%,100%{transform:rotate(0)}6%,18%{transform:rotate(-14deg)}12%,24%{transform:rotate(10deg)}}
-.hero .info .horn p{margin:6px 0 10px;font-size:14.5px;line-height:1.6;color:#dbe9f7;max-width:none;word-break:keep-all}
+.hero .horn p{margin:6px 0 10px;font-size:14.5px;line-height:1.6;color:#dbe9f7;max-width:none;word-break:keep-all}
 .horn details{border:0;border-top:1px solid #34557c;border-radius:0;background:none;box-shadow:none}
 .horn summary{display:flex;align-items:center;gap:8px;min-height:46px;padding:9px 28px 9px 0}
 .horn summary::after{right:6px;width:9px;height:9px}
@@ -149,7 +150,7 @@ details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .nar div{border-radius:10px;padding:9px 8px;color:#fff;word-break:keep-all}
 .nar div:nth-child(1){width:100%;background:#1d6fb8}.nar div:nth-child(2){width:86%;background:#a85a12}.nar div:nth-child(3){width:72%;background:#b3303a}
 .nar b,.nar span,.nar i{display:block;font-style:normal;line-height:1.45}.nar b{font-size:13px}.nar span{font-size:15.5px;font-weight:700}.nar i{font-size:13px}
-.hero .info .horn .tip{margin:0;padding-top:10px;border-top:1px solid #34557c}
+.hero .horn .tip{margin:0;padding-top:10px;border-top:1px solid #34557c}
 @media(prefers-reduced-motion:reduce){.horn h2 span{animation:none}}
 /* 크리스마스: 12월 1~25일에만 보임 */
 .xmas,.snow{display:none}
@@ -251,10 +252,13 @@ footer p{margin:4px 0}
         <a class="heart" href="https://open.kakao.com/o/s9xdq01i" aria-label="카카오톡 1:1 상담 연결"><span>♥</span><b>1:1 상담하기</b><i>카카오톡으로 연결</i></a>
         <a class="heart star" href="https://www.shinhanlife.co.kr//hp/cdhj0250.do?FC_ID=52055848" target="_blank" rel="noopener" aria-label="신한라이프 가입설계동의 페이지로 이동"><span>★</span><b>가입설계동의</b><i>신한라이프로 연결</i></a>
       </div>
+    </div>
+  </div>
+  <div class="hornw">
       <section class="horn" aria-label="보험 신문고">
         <h2><span aria-hidden="true">📢</span> 보험 신문고</h2>
         <p>내년에 바뀌는 보험 소식, 먼저 알려드려요 <small>(2026.12.22 확인 · 전체 보험사)</small></p>
-        <details open><summary><em class="gone">줄어요</em><strong>뇌·심장 보장, 늦을수록 좁아질 수 있어요</strong></summary>
+        <details><summary><em class="gone">줄어요</em><strong>뇌·심장 보장, 늦을수록 좁아질 수 있어요</strong></summary>
           <p>똑같이 "뇌·심장 보험"이라고 해도 보장하는 넓이가 달라요. 요즘 나오는 상품 중에는 <b>처음부터 좁게</b> 나오는 것도 있어요.</p>
           <div class="nar">
             <div><b>넓은 보장</b><span>뇌혈관질환 · 허혈성심장질환</span><i>뇌출혈, 뇌경색, 협심증, 심근경색까지 폭넓게</i></div>
@@ -270,7 +274,6 @@ footer p{margin:4px 0}
         <details><summary><em class="sure">4월 확정</em><strong>보험 설명서 첫 장이 쉬워져요</strong></summary><p>상품설명서 첫 장에 <b>보험료, 보장 내용, 예상 해약환급금</b>이 표로 정리돼요. 실손·자동차보험은 빠져요.</p></details>
         <p class="tip">주로 <b>새로 가입하는 보험</b> 이야기예요. 지금 있는 보험을 급하게 해지하지 마시고, <b>하트</b>를 눌러 먼저 물어보세요.</p>
       </section>
-    </div>
   </div>
 </header>
 

@@ -74,7 +74,7 @@ summary::-webkit-details-marker{display:none}
 summary h3{font-size:clamp(18px,2.6vw,22px)}
 summary span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
 summary::after{content:"";position:absolute;right:22px;top:50%;width:12px;height:12px;border-right:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
-details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
 .body{padding:0 22px 22px}
 .body h4{font-size:17px;margin:18px 0 6px;color:light-dark(var(--deep),#8fc2f2);border-left:4px solid var(--accent);padding-left:8px}
 /* 강조: 남색 글자 + 주황 형광펜 */
@@ -133,6 +133,14 @@ details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .info{padding:24px clamp(14px,4vw,48px)}
 .info small{display:block;line-height:1.5}
 .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;max-width:420px}
+/* 가족 사망 후 챙길 일 */
+details.sec.fam{border-color:#ffd166!important}.fam>summary .ic{background:#ffd166!important;stroke:#0c2240!important}.fam>summary::after{border-color:#ffd166}
+/* 꼭 챙기는 보장 */
+details.pkc{border:2px solid var(--accent)!important;background:#17375c!important;box-shadow:0 0 0 4px rgba(255,122,61,.18)}
+.pkc>summary .pk{display:inline-block;margin-bottom:8px;padding:4px 11px;border-radius:99px;background:#ffd166;color:#0c2240;font-style:normal;font-weight:700;font-size:13.5px}
+.pkc>summary h3{color:#fff}.pkc>summary .vs{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin:12px 0 8px;font-style:normal;max-width:430px}
+.pkc .vs b{padding:9px 6px;border-radius:12px;background:#0c2240;color:#b9cbe0;font-size:13.5px;font-weight:600;text-align:center}
+.pkc .vs strong{display:block;font-size:19px;line-height:1.35}.pkc .vs .on{background:#ff7a3d;color:#0c2240}.pkc .vs .on strong{font-size:23px}
 /* 핵심 포인트 */
 .key{margin:14px 0;padding:18px 14px;border:2px solid var(--accent);border-radius:16px;background:#0a1b33;text-align:center;word-break:keep-all}
 .key p.kq{margin:0 0 12px;font-size:19px;font-weight:700;color:#fff}
@@ -141,7 +149,7 @@ details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .key .kr i{font-style:normal;font-size:13px;padding:9px 0;border-radius:8px;background:#17375c;color:#b9cbe0}
 .key .kr i.on{background:#7fb2e5;color:#0c2240;font-weight:700}.key .big i.on{background:#ff7a3d}
 .key .kr em{font-style:normal;font-weight:700;font-size:16px;color:#b9cbe0}.key .big em{font-size:20px;color:#ffd166}
-.key p.ks{margin:14px 0 8px;font-size:17px;color:#fff}.key p b{background:none;color:#ffd166}.key p.ks b{display:block;font-size:24px;line-height:1.4}
+.key p.ks{margin:14px 0 8px;font-size:17px;color:#fff}.key p b{background:none;color:#ffd166}.key p.ks b{display:block;font-size:22px;line-height:1.4}
 .key small{display:block;font-size:13px;line-height:1.5;color:#b9cbe0}
 .k2{display:grid;gap:8px}.k2>div{padding:13px 10px;border-radius:12px;background:#17375c}.k2>.big{background:#ff7a3d}
 .k2 span,.k2 em{display:block;font-style:normal;font-size:14.5px;line-height:1.45;color:#dbe7f5}.k2 strong{display:block;font-size:22px;line-height:1.45;color:#ffd166}.key .k2 .big *{color:#0c2240}.key .k2 .big em{font-size:15px;font-weight:700}.key .k2 .big strong{font-size:20px}
@@ -541,8 +549,51 @@ footer p{margin:4px 0}
 <div class="grp band"><div class="wrap"><p class="gh">보험 알아보기</p></div></div>
 <section id="life" class="band">
   <div class="wrap">
-    <details class="sec"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h2>생명보험 가이드</h2><span class="kw">암 · 뇌·심장 · 신의료기술 · 종신</span><span class="lead">신한라이프 · 제목을 누르면 내용이 펼쳐져요.</span></summary><div class="in">
+    <details class="sec"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h2>생명보험 가이드</h2><span class="kw">주요치료비 · 암 · 뇌·심장 · 종신</span><span class="lead">신한라이프 · 제목을 누르면 내용이 펼쳐져요.</span></summary><div class="in">
     <div class="guide">
+
+      <details class="pkc">
+        <summary><em class="pk">⭐ 박상희 FC가 꼭 챙기는 보장</em><h3>주요치료비, 치료받는 해마다 또 받아요</h3>
+          <i class="vs"><b>진단비<strong>보통 1번</strong></b><b class="on">주요치료비<strong>해마다!</strong></b></i>
+          <span>눌러서 3년 치료하면 얼마나 차이 나는지 보세요</span></summary>
+        <div class="body">
+          <p class="why-t" style="margin-bottom:8px">진단비는 출발할 때 받는 돈, 주요치료비는 달리는 동안 받는 돈이에요.</p>
+          <div class="key">
+            <p class="kq">암 치료가 <b>3년</b> 걸린다면?</p>
+            <div class="kr"><span>진단비</span><i class="on">1년</i><i>2년</i><i>3년</i><em>1번</em></div>
+            <div class="kr big"><span>주요치료비</span><i class="on">1년</i><i class="on">2년</i><i class="on">3년</i><em>3번!</em></div>
+            <p class="ks">1년에 1,000만 원 보장이라면 <b>3년 동안 3,000만 원</b></p>
+            <small>이해를 돕기 위한 예시예요. 해마다 보장하는 치료를 받았을 때이고, 금액과 기간은 상품마다 달라요.</small>
+          </div>
+          <ul class="pts">
+            <li><b>해마다</b><span>한 번 받고 끝이 아니에요. 정해진 치료를 받은 해마다 또 받아요</span></li>
+            <li><b>재발·전이도</b><span>다시 치료를 시작해도, 치료받은 해에 다시 힘이 돼요</span></li>
+            <li><b>비싼 새 치료도</b><span>표적·면역항암제, 양성자·중입자도 해당 치료에 포함되면 받아요</span></li>
+            <li><b>암만이 아니에요</b><span>뇌·심장 수술, 혈전용해치료, 중환자실 치료까지 준비할 수 있어요</span></li>
+          </ul>
+          <h4>암주요치료비</h4>
+          <ul>
+            <li>암으로 <b>수술, 항암약물치료, 항암방사선치료</b>를 받은 해에 보험금을 받아요.</li>
+            <li>표적·면역항암제, 양성자·중입자 치료처럼 <b>비싼 신의료기술 치료</b>도 해당 치료에 포함되면 보장받을 수 있어요.</li>
+            <li>치료가 몇 년 이어지거나 <b>재발·전이</b>로 다시 치료받아도, 받은 해마다 보장돼요.</li>
+          </ul>
+          <h4>특정순환계주요치료비</h4>
+          <ul>
+            <li>뇌·심장 같은 <b>순환계 질환</b>으로 <b>수술, 혈전용해치료, 중환자실 입원</b> 등 주요 치료를 받은 해에 보험금을 받아요.</li>
+            <li>심장 스텐트 시술처럼 <b>다시 시술받는 경우</b>가 많은 질환에 든든해요.</li>
+            <li>뇌출혈·급성심근경색처럼 좁은 진단비만으로는 빠지는 <b>다양한 뇌·심장 질환</b>까지 넓게 대비할 수 있어요.</li>
+          </ul>
+          <h4>이렇게 준비하세요</h4>
+          <ol class="steps">
+            <li>지금 가진 보험의 <b>암·뇌·심 진단비</b>가 얼마인지 확인해요</li>
+            <li><b>주요치료비</b>가 있는지, 1년에 얼마씩 몇 년 동안 받을 수 있는지 확인해요</li>
+            <li>어떤 치료(수술·약물·방사선·중환자실 등)가 <b>인정되는지</b> 약관으로 확인해요</li>
+            <li>진단비와 주요치료비를 <b>함께</b> 갖춰 한 번의 진단과 긴 치료를 모두 대비해요</li>
+          </ol>
+          <div class="memo"><b>📌 박상희 FC의 쪽지</b><strong>"진단비 받으면 됐지, 또 필요해요?"</strong><p>치료가 한 번에 끝나면 정말 좋겠죠. 그런데 3년이 걸리면 어떨까요?<br><br>진단비는 한 번, 주요치료비는 <u>정해진 치료를 받은 해마다.</u> 둘이 같이 있어야 끝까지 버틸 수 있어요.</p></div>
+          <p class="note">보장하는 치료의 범위, 지급 횟수·기간, 지급 조건은 보험사·상품마다 달라요. 가입 전 약관과 상품설명서를 꼭 확인하세요.</p>
+        </div>
+      </details>
 
       <details>
         <summary><h3>암보험, 왜 필요할까요?</h3><span>치료에만 집중할 수 있는 시간을 사는 보험</span></summary>
@@ -570,7 +621,7 @@ footer p{margin:4px 0}
           <ol class="steps">
             <li><b>일반암 진단비</b>가 충분한지 확인해요</li>
             <li>갑상선암 등 <b>소액암</b>으로 분류되어 적게 나오는 암이 무엇인지 확인해요</li>
-            <li>재발·전이까지 대비해 <b>여러 번 받을 수 있는 보장</b>과, 아래의 <b>신의료기술·주요치료비</b> 보장을 함께 봐요</li>
+            <li>재발·전이까지 대비해 <b>여러 번 받을 수 있는 보장</b>과, <b>신의료기술·주요치료비</b> 보장을 함께 봐요</li>
           </ol>
         <div class="memo"><b>📌 박상희 FC의 쪽지</b><strong>"실비 있는데 암보험이 또 필요해요?"</strong><p>실비는 병원비를 챙겨줘요. 그런데 <u>쉬는 동안의 월급은 누가 챙겨줄까요?</u><br><br>암은 이제 오래 치료하며 사는 병이에요. 그 시간을 버티게 해 주는 돈이 진단비예요.<br><br>아플 땐 낫는 일만 생각하세요. 나머지는 지금 저와 준비해 두고요.</p></div>
           </div>
@@ -683,51 +734,11 @@ footer p{margin:4px 0}
             <li><b>재발이나 전이</b>가 되면 치료를 처음부터 다시 시작해야 해요.</li>
             <li>실손보험은 비급여 보장에 <b>한도와 자기부담금</b>이 있어 고가 치료를 모두 감당하기 어려워요.</li>
           </ul>
-          <p>그래서 진단받을 때 <b>한 번 받는 진단비</b>와 함께, 치료를 받는 <b>해마다 받을 수 있는 주요치료비</b>를 준비해야 해요. 바로 아래 '주요치료비' 항목에서 자세히 알려 드려요.</p>
+          <p>그래서 진단받을 때 <b>한 번 받는 진단비</b>와 함께, 치료를 받는 <b>해마다 받을 수 있는 주요치료비</b>를 준비해야 해요. 맨 위 '주요치료비' 항목에서 자세히 알려 드려요.</p>
         <div class="memo"><b>📌 박상희 FC의 쪽지</b><strong>"그렇게 비싼 치료를 제가 받을까요?"</strong><p>의사 선생님이 "더 좋은 약이 있어요" 하셨을 때, <u>가격부터 묻고 싶은 사람은 없어요.</u><br><br>그 순간 "그걸로 해주세요"라고 말할 수 있는 힘. 그걸 미리 준비하는 거예요.</p></div>
           </div>
       </details>
 
-      <details>
-        <summary><h3>주요치료비, 왜 매년 받는 보장이 필요할까요?</h3><span>치료가 길어져도 흔들리지 않게</span></summary>
-        <div class="body">
-          <p class="why-t" style="margin-bottom:8px">진단비는 출발할 때 받는 돈, 주요치료비는 달리는 동안 받는 돈이에요.</p>
-          <div class="key">
-            <p class="kq">암 치료가 <b>3년</b> 걸린다면?</p>
-            <div class="kr"><span>진단비</span><i class="on">1년</i><i>2년</i><i>3년</i><em>1번</em></div>
-            <div class="kr big"><span>주요치료비</span><i class="on">1년</i><i class="on">2년</i><i class="on">3년</i><em>3번!</em></div>
-            <p class="ks">1년에 1,000만 원 보장이라면 <b>3년 동안 3,000만 원</b></p>
-            <small>이해를 돕기 위한 예시예요. 해마다 보장하는 치료를 받았을 때이고, 금액과 기간은 상품마다 달라요.</small>
-          </div>
-          <ul class="pts">
-            <li><b>해마다</b><span>한 번 받고 끝이 아니에요. 정해진 치료를 받은 해마다 또 받아요</span></li>
-            <li><b>재발·전이도</b><span>다시 치료를 시작해도, 치료받은 해에 다시 힘이 돼요</span></li>
-            <li><b>비싼 새 치료도</b><span>표적·면역항암제, 양성자·중입자도 해당 치료에 포함되면 받아요</span></li>
-            <li><b>암만이 아니에요</b><span>뇌·심장 수술, 혈전용해치료, 중환자실 치료까지 준비할 수 있어요</span></li>
-          </ul>
-          <h4>암주요치료비</h4>
-          <ul>
-            <li>암으로 <b>수술, 항암약물치료, 항암방사선치료</b>를 받은 해에 보험금을 받아요.</li>
-            <li>표적·면역항암제, 양성자·중입자 치료처럼 <b>비싼 신의료기술 치료</b>도 해당 치료에 포함되면 보장받을 수 있어요.</li>
-            <li>치료가 몇 년 이어지거나 <b>재발·전이</b>로 다시 치료받아도, 받은 해마다 보장돼요.</li>
-          </ul>
-          <h4>특정순환계주요치료비</h4>
-          <ul>
-            <li>뇌·심장 같은 <b>순환계 질환</b>으로 <b>수술, 혈전용해치료, 중환자실 입원</b> 등 주요 치료를 받은 해에 보험금을 받아요.</li>
-            <li>심장 스텐트 시술처럼 <b>다시 시술받는 경우</b>가 많은 질환에 든든해요.</li>
-            <li>뇌출혈·급성심근경색처럼 좁은 진단비만으로는 빠지는 <b>다양한 뇌·심장 질환</b>까지 넓게 대비할 수 있어요.</li>
-          </ul>
-          <h4>이렇게 준비하세요</h4>
-          <ol class="steps">
-            <li>지금 가진 보험의 <b>암·뇌·심 진단비</b>가 얼마인지 확인해요</li>
-            <li><b>주요치료비</b>가 있는지, 1년에 얼마씩 몇 년 동안 받을 수 있는지 확인해요</li>
-            <li>어떤 치료(수술·약물·방사선·중환자실 등)가 <b>인정되는지</b> 약관으로 확인해요</li>
-            <li>진단비와 주요치료비를 <b>함께</b> 갖춰 한 번의 진단과 긴 치료를 모두 대비해요</li>
-          </ol>
-          <div class="memo"><b>📌 박상희 FC의 쪽지</b><strong>"진단비 받으면 됐지, 또 필요해요?"</strong><p>치료가 한 번에 끝나면 정말 좋겠죠. 그런데 3년이 걸리면 어떨까요?<br><br>진단비는 한 번, 주요치료비는 <u>정해진 치료를 받은 해마다.</u> 둘이 같이 있어야 끝까지 버틸 수 있어요.</p></div>
-          <p class="note">보장하는 치료의 범위, 지급 횟수·기간, 지급 조건은 보험사·상품마다 달라요. 가입 전 약관과 상품설명서를 꼭 확인하세요.</p>
-        </div>
-      </details>
 
       <details>
         <summary><h3>종신보험, 살아서도 쓰는 보험이에요</h3><span>연금으로, 생활비로, 큰 병에 걸렸을 때도</span></summary>
@@ -770,39 +781,6 @@ footer p{margin:4px 0}
           <p class="note">상품마다 보장 내용과 환급금이 다르므로 가입 전 약관과 상품설명서를 꼭 확인하세요.</p>
         </div>
       </details>
-      <details>
-        <summary><h3>가족이 세상을 떠났을 때, 기한별로 챙길 일</h3><span>부모님·배우자 사망 후 남은 가족이 해야 할 법적 절차</span></summary>
-        <div class="body">
-          <p>경황이 없을 때일수록 <b>기한이 있는 일</b>부터 챙겨야 손해가 없어요. 기한의 시작일이 항목마다 다르니 꼭 확인하세요.</p>
-          <div class="stats">
-            <div><b>1개월</b><span>사망신고</span></div>
-            <div><b>3개월</b><span>상속포기 · 한정승인</span></div>
-            <div><b>6개월</b><span>상속세 · 취득세 신고</span></div>
-            <div><b>3년</b><span>사망보험금 청구</span></div>
-          </div>
-          <table class="kt"><colgroup><col style="width:27%"><col><col style="width:22%"></colgroup><thead><tr><th>언제까지</th><th>할 일</th><th>어디서</th></tr></thead><tbody><tr><td>바로</td><td><b>사망진단서</b>(시체검안서) 여러 장 받기</td><td class="c">병원</td></tr><tr class="hl"><td><b>1개월</b><br>사망을 안 날부터</td><td><b>사망신고</b> · 늦으면 과태료 최대 5만 원</td><td class="c">주민센터</td></tr><tr><td>사망신고 때<br>(최대 1년)</td><td><b>안심상속 원스톱</b> · 예금·보험·빚·부동산·연금 한 번에 조회</td><td class="c">주민센터<br>정부24</td></tr><tr class="hl"><td><b>3개월</b><br>상속을 안 날부터</td><td>빚이 많으면 <b>상속포기·한정승인</b> · 놓치면 빚도 상속</td><td class="c">가정법원</td></tr><tr class="hl"><td><b>6개월</b><br>사망한 달 말일부터</td><td><b>상속세</b> 신고(3% 공제) · 부동산 <b>취득세</b>·등기 · 자동차 이전</td><td class="c">세무서<br>시·군·구청</td></tr><tr><td>빨리<br>(권리 5년)</td><td><b>유족연금 · 사망일시금</b> 청구</td><td class="c">국민연금<br>공단</td></tr><tr class="hl"><td><b>3년</b><br>사망일부터</td><td><b>사망보험금 청구</b> · 지나면 권리 소멸</td><td class="c">보험회사</td></tr></tbody></table>
-          <h4>사망보험금 청구 서류</h4>
-          <table class="kt"><colgroup><col style="width:40%"><col></colgroup><thead><tr><th>서류</th><th>어디서 받나요</th></tr></thead><tbody>
-          <tr><td>사망진단서<br>(시체검안서)</td><td>병원</td></tr>
-          <tr><td>기본증명서<br>(사망 기재)</td><td>주민센터 · 정부24 · 대법원 전자가족관계등록시스템</td></tr>
-          <tr><td>가족관계증명서</td><td>주민센터 · 정부24</td></tr>
-          <tr><td>신분증 · 통장 사본</td><td>청구하는 분 본인 것</td></tr>
-          <tr><td>상속인 확인 서류</td><td>수익자를 정하지 않았을 때 <b>법정상속인 모두</b> 필요</td></tr>
-          </tbody></table>
-          <h4>종신보험, 꼭 알아두세요</h4>
-          <table class="kt"><colgroup><col style="width:32%"><col></colgroup><thead><tr><th>궁금한 점</th><th>답</th></tr></thead><tbody>
-          <tr><td>상속포기 하면<br>보험금은?</td><td>수익자를 지정해 두었다면 <b>받는 사람의 고유재산</b>이라 그대로 받을 수 있어요</td></tr>
-          <tr><td>상속세는?</td><td>고인이 보험료를 냈다면 <b>상속세 계산에 포함</b>돼요</td></tr>
-          <tr><td>세금 줄이는 법</td><td><b>계약자를 자녀로</b> 하고 자녀가 보험료를 내는 설계</td></tr>
-          <tr><td>왜 필요한가요?</td><td>상속세 낼 <b>현금</b>이 돼서 집을 급하게 팔지 않아도 돼요</td></tr>
-          <tr><td>미리 할 일</td><td><b>수익자 지정</b>과 <b>보험 목록</b>을 가족과 공유</td></tr>
-          </tbody></table>
-          
-<p class="note">일반적인 절차를 정리한 것이에요. 재산·빚 상황에 따라 다르니 상속포기·상속세는 법무사·세무사와 꼭 상담하세요. 보험금 청구는 박상희 FC가 서류부터 함께 챙겨 드려요.</p>
-        </div>
-      </details>
-
-
     </div>
   </div></details>
   </div>
@@ -1699,6 +1677,43 @@ footer p{margin:4px 0}
 
     </div>
   </div></details>
+  </div>
+</section>
+
+<section id="family" class="band">
+  <div class="wrap">
+    <details class="sec fam"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><h2>가족이 세상을 떠났을 때</h2><span class="kw">기한별로 챙길 일 · 보험금 · 상속</span><span class="lead">경황이 없으실 거예요. 날짜 순서대로만 하나씩 따라오세요.</span></summary><div class="in">
+    <div class="guide"><div class="fbox">
+        <div class="body">
+          <p>경황이 없을 때일수록 <b>기한이 있는 일</b>부터 챙겨야 손해가 없어요. 기한의 시작일이 항목마다 다르니 꼭 확인하세요.</p>
+          <div class="stats">
+            <div><b>1개월</b><span>사망신고</span></div>
+            <div><b>3개월</b><span>상속포기 · 한정승인</span></div>
+            <div><b>6개월</b><span>상속세 · 취득세 신고</span></div>
+            <div><b>3년</b><span>사망보험금 청구</span></div>
+          </div>
+          <table class="kt"><colgroup><col style="width:27%"><col><col style="width:22%"></colgroup><thead><tr><th>언제까지</th><th>할 일</th><th>어디서</th></tr></thead><tbody><tr><td>바로</td><td><b>사망진단서</b>(시체검안서) 여러 장 받기</td><td class="c">병원</td></tr><tr class="hl"><td><b>1개월</b><br>사망을 안 날부터</td><td><b>사망신고</b> · 늦으면 과태료 최대 5만 원</td><td class="c">주민센터</td></tr><tr><td>사망신고 때<br>(최대 1년)</td><td><b>안심상속 원스톱</b> · 예금·보험·빚·부동산·연금 한 번에 조회</td><td class="c">주민센터<br>정부24</td></tr><tr class="hl"><td><b>3개월</b><br>상속을 안 날부터</td><td>빚이 많으면 <b>상속포기·한정승인</b> · 놓치면 빚도 상속</td><td class="c">가정법원</td></tr><tr class="hl"><td><b>6개월</b><br>사망한 달 말일부터</td><td><b>상속세</b> 신고(3% 공제) · 부동산 <b>취득세</b>·등기 · 자동차 이전</td><td class="c">세무서<br>시·군·구청</td></tr><tr><td>빨리<br>(권리 5년)</td><td><b>유족연금 · 사망일시금</b> 청구</td><td class="c">국민연금<br>공단</td></tr><tr class="hl"><td><b>3년</b><br>사망일부터</td><td><b>사망보험금 청구</b> · 지나면 권리 소멸</td><td class="c">보험회사</td></tr></tbody></table>
+          <h4>사망보험금 청구 서류</h4>
+          <table class="kt"><colgroup><col style="width:40%"><col></colgroup><thead><tr><th>서류</th><th>어디서 받나요</th></tr></thead><tbody>
+          <tr><td>사망진단서<br>(시체검안서)</td><td>병원</td></tr>
+          <tr><td>기본증명서<br>(사망 기재)</td><td>주민센터 · 정부24 · 대법원 전자가족관계등록시스템</td></tr>
+          <tr><td>가족관계증명서</td><td>주민센터 · 정부24</td></tr>
+          <tr><td>신분증 · 통장 사본</td><td>청구하는 분 본인 것</td></tr>
+          <tr><td>상속인 확인 서류</td><td>수익자를 정하지 않았을 때 <b>법정상속인 모두</b> 필요</td></tr>
+          </tbody></table>
+          <h4>종신보험, 꼭 알아두세요</h4>
+          <table class="kt"><colgroup><col style="width:32%"><col></colgroup><thead><tr><th>궁금한 점</th><th>답</th></tr></thead><tbody>
+          <tr><td>상속포기 하면<br>보험금은?</td><td>수익자를 지정해 두었다면 <b>받는 사람의 고유재산</b>이라 그대로 받을 수 있어요</td></tr>
+          <tr><td>상속세는?</td><td>고인이 보험료를 냈다면 <b>상속세 계산에 포함</b>돼요</td></tr>
+          <tr><td>세금 줄이는 법</td><td><b>계약자를 자녀로</b> 하고 자녀가 보험료를 내는 설계</td></tr>
+          <tr><td>왜 필요한가요?</td><td>상속세 낼 <b>현금</b>이 돼서 집을 급하게 팔지 않아도 돼요</td></tr>
+          <tr><td>미리 할 일</td><td><b>수익자 지정</b>과 <b>보험 목록</b>을 가족과 공유</td></tr>
+          </tbody></table>
+          
+<p class="note">일반적인 절차를 정리한 것이에요. 재산·빚 상황에 따라 다르니 상속포기·상속세는 법무사·세무사와 꼭 상담하세요. 보험금 청구는 박상희 FC가 서류부터 함께 챙겨 드려요.</p>
+        </div>
+      </div></div>
+    </div></details>
   </div>
 </section>
 

@@ -2815,5 +2815,27 @@ document.querySelectorAll('[data-until]').forEach(function(e){if(new Date()>new 
   ['copy','cut','contextmenu','dragstart'].forEach(function(n){document.addEventListener(n,function(e){if(n=='contextmenu'&&e.target.closest&&e.target.closest('a'))return;e.preventDefault();if(n!='dragstart')say()})});
 })();
 </script>
+<style>
+#shut{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:8px;max-width:min(92vw,460px);min-height:50px;padding:0 20px;border:2px solid #fff;border-radius:99px;background:#ff7a3d;color:#0c2240;font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;box-shadow:0 6px 20px #0009;cursor:pointer}
+#shut[hidden]{display:none}#shut span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#shut b{flex:none}
+#shut:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+@media print{#shut{display:none}}
+/* 펴진 목록의 제목칸 표시 */
+details[open]>summary{background:#ff7a3d2e;border-bottom:3px solid #ff7a3d}
+details[open]>summary::before{content:"접기";position:absolute;right:13px;top:calc(50% + 9px);font-size:13px;font-weight:700;color:#ffd166}
+details[open]>summary::after{top:calc(50% - 6px)}
+.horn details[open]>summary{border-bottom-width:2px}.horn details[open]>summary::before{content:none}.horn details[open]>summary::after{top:50%}
+</style>
+<button id="shut" type="button" hidden><span></span><b>접기 ▲</b></button>
+<script>
+{const b=document.getElementById('shut');let cur,t;
+const look=()=>{t=0;cur=null;
+  // 제목이 화면 위로 사라진 목록 중 가장 안쪽 것
+  for(const d of document.querySelectorAll('details[open]')){const r=d.getBoundingClientRect();if(r.height&&d.firstElementChild.getBoundingClientRect().bottom<60&&r.bottom>140)cur=d}
+  b.hidden=!cur;if(cur){const h=cur.firstElementChild.querySelector('h2,h3,b')||cur.firstElementChild;b.firstElementChild.textContent=h.textContent.trim()}};
+const ask=()=>{t=t||requestAnimationFrame(look)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('toggle',ask,true);
+b.onclick=()=>{const d=cur;if(!d)return;d.open=false;const s=d.firstElementChild;s.scrollIntoView({block:'start',behavior:'instant'});s.focus({preventScroll:true});ask()}}
+</script>
 </body>
 </html>

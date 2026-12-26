@@ -2285,7 +2285,7 @@ footer p{margin:4px 0}
 
 <section id="claim" class="band">
   <div class="wrap">
-    <details class="sec clm"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><h2>보험금 청구</h2><span class="kw">실손 청구 · 청구 서류</span><span class="lead">병원 다녀오셨다면 여기부터 확인하세요.</span></summary><div class="in">
+    <details class="sec clm"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><h2>보험금 청구</h2><span class="kw">실손 청구 · 청구 서류 · 바뀐 것 알리기</span><span class="lead">병원 다녀오셨다면 여기부터 확인하세요.</span></summary><div class="in">
     <div class="guide">
 
       <details>
@@ -2383,6 +2383,41 @@ footer p{margin:4px 0}
       </tbody>
     </table></div>
           <p class="note">보험사·상품에 따라 다른 서류를 요청할 수 있어요.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><h3>보험금 제대로 받으려면, 바뀐 건 꼭 알려주세요</h3><span>하는 일, 이사, 전화번호</span></summary>
+        <div class="body">
+          <p class="why-t" style="margin-bottom:8px">전화 한 통이면 돼요. 그 한 통이 나중에 받을 보험금을 지켜줘요.</p>
+          <ul class="pts">
+            <li><b>👷 하는 일이 바뀌었나요?</b><span>사무직에서 현장직으로, 배달이나 운전 일을 시작했을 때예요. 회사는 그대로인데 맡은 일만 바뀌어도, 새 일을 함께 맡아도 알려야 해요</span></li>
+            <li><b>🛵 오토바이를 타기 시작했나요?</b><span>출퇴근이나 일하면서 계속 탄다면 알려주세요. 전동킥보드도 마찬가지예요</span></li>
+            <li><b>🚚 이사했거나 번호가 바뀌었나요?</b><span>안 알리면 옛 주소로 간 중요한 우편도 받은 것으로 처리될 수 있어요</span></li>
+          </ul>
+          <div class="key">
+            <p class="kq">담당자에게만 말하면<br><b>안 돼요!</b></p>
+            <div class="k2">
+              <div><span>담당 설계사에게만</span><strong>인정 안 돼요</strong><em>친한 사이여도 마찬가지예요</em></div>
+              <div class="big"><span>보험회사에 직접</span><strong>이게 진짜예요</strong><em>고객센터 전화, 우편 등</em></div>
+            </div>
+            <small>금융감독원이 안내하는 내용이에요.</small>
+          </div>
+          <h4>이렇게 하면 끝나요</h4>
+          <ol class="steps">
+            <li><b>가입한 보험회사마다</b> 고객센터에 전화해요</li>
+            <li>"<b>직업이 바뀌었어요</b>", "<b>주소가 바뀌었어요</b>"라고 말해요</li>
+            <li>접수된 <b>날짜를 적어두거나 문자로</b> 받아둬요</li>
+            <li>저에게도 하트로 한마디 남겨주세요. <b>보장이 그대로 맞는지</b> 같이 볼게요</li>
+          </ol>
+          <h4>어떤 보험이 중요해요?</h4>
+          <table class="kt"><colgroup><col style="width:42%"><col></colgroup><tr><th>내 보험</th><th>하는 일이 바뀌면</th></tr>
+            <tr class="hl"><td><b>상해보험 · 실손보험</b></td><td><b>꼭 알려요.</b> 안 알리면 보험금이 깎이거나 계약이 해지될 수 있어요</td></tr>
+            <tr><td><b>생명보험</b></td><td>보통은 알리지 않아도 돼요. 예전에 든 재해보장 상품은 알려야 할 수도 있으니 물어보세요</td></tr>
+            <tr><td><b>모든 보험</b></td><td>주소와 연락처는 <b>꼭 알려요</b></td></tr>
+          </table>
+          <div class="memo"><b>📌 박상희 FC의 쪽지</b><strong>"알리면 보험료만 오르는 거 아니에요?"</strong><p>오를 수도 있어요. 그런데 <u>덜 위험한 일로 바뀌면 줄어들 수도 있어요.</u><br><br>몇천 원 아끼려다 정작 다쳤을 때 보험금이 깎이면 너무 속상하잖아요. <u>보험은 가입보다 관리예요.</u></p></div>
+          <p class="note">금융감독원 안내(2022.9)와 보험 약관을 쉽게 풀었어요. 보험마다 알려야 하는 내용이 조금씩 다르니, 헷갈리면 보험회사에 먼저 물어보세요.</p>
         </div>
       </details>
 
@@ -2830,8 +2865,8 @@ details[open]>summary::after{top:calc(50% - 6px)}
 <script>
 {const b=document.getElementById('shut');let cur,t;
 const look=()=>{t=0;cur=null;
-  // 제목이 화면 위로 사라진 목록 중 가장 안쪽 것
-  for(const d of document.querySelectorAll('details[open]')){const r=d.getBoundingClientRect();if(r.height&&d.firstElementChild.getBoundingClientRect().bottom<60&&r.bottom>140)cur=d}
+  // 제목이 화면 위로 사라진 목록. 지금 읽는 가장 안쪽 목록의 제목이 보이면 버튼은 숨김
+  for(const d of document.querySelectorAll('details[open]')){const r=d.getBoundingClientRect();if(r.height&&r.top<innerHeight*.6&&r.bottom>140)cur=d.firstElementChild.getBoundingClientRect().bottom<60?d:null}
   b.hidden=!cur;if(cur){const h=cur.firstElementChild.querySelector('h2,h3,b')||cur.firstElementChild;b.firstElementChild.textContent=h.textContent.trim()}};
 const ask=()=>{t=t||requestAnimationFrame(look)};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('toggle',ask,true);

@@ -984,6 +984,19 @@ footer p{margin:4px 0}
       <small>이 5가지만 떠올려 오시면 상담이 훨씬 빠르고 정확해져요.</small>
     </div>
     <div class="guide">
+      <details id="bage"><summary><h3>🎂 보험 나이, 언제 오를까?</h3><span>생일이 아니에요! 생년월일만 넣어보세요</span></summary><div class="body" style="word-break:keep-all">
+        <p>보험 나이는 생일이 아니라 <b>생일 6개월 뒤</b>에 한 살 올라요. 이날을 <b>상령일</b>이라고 해요. 이날이 지나면 새로 드는 보험은 보통 보험료가 올라요.</p>
+        <style>#bage label{display:block;margin:0 0 8px;font-size:17px;font-weight:700;color:#fff}#bage input{display:block;width:100%;box-sizing:border-box;min-height:54px;padding:0 14px;border:2px solid #8fc2f2;border-radius:12px;background:#fff;color:#0c2240;font-size:22px;font-weight:700;font-family:inherit;text-align:center;letter-spacing:.06em}#bage input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}#bage input::placeholder{color:#5b6b80;font-weight:400;letter-spacing:0;font-size:17px}#bage button{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:12px;background:#ff7a3d;color:#0c2240;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}#bage button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}#bage output{display:block;margin-top:14px}#bage output:empty{display:none}</style>
+        <form class="key" autocomplete="off" novalidate>
+          <label for="birth">생년월일 8자리</label>
+          <input id="birth" type="text" inputmode="numeric" maxlength="10" placeholder="예: 19800315" autocomplete="off">
+          <button type="submit">내 보험 나이 보기</button>
+          <output for="birth" aria-live="polite"></output>
+          <small style="margin-top:12px">넣은 날짜는 저장되지도, 어디로 보내지지도 않아요.</small>
+        </form>
+        <p style="text-align:center"><a href="https://open.kakao.com/o/s9xdq01i"><b>오르기 전에 카톡으로 물어보기 →</b></a></p>
+        <p class="note">참고용 계산이에요. 나이 기준과 보험료는 상품마다 다를 수 있어요. 자동차보험처럼 만 나이를 쓰는 보험도 있어요.</p>
+      </div></details>
       <details><summary><h3>1. 내 보험부터 한눈에 보기</h3><span>가입설계동의 한 번이면 흩어진 보험이 한 장으로</span></summary><div class="body">
         <p>고객님이 여러 보험사에 가입한 보험 내역은 소중한 개인정보라서, <b>고객님의 동의 없이는 누구도 조회할 수 없어요.</b> 가입설계동의는 보장분석과 보험 설계를 위해 고객님의 보험 가입 내역을 확인해도 된다고 허락하시는 절차예요.</p>
         <h4>동의해 주시면 이렇게 정리해 드려요</h4>
@@ -3016,6 +3029,21 @@ fetch('https://raw.githubusercontent.com/dancer100432-creator/fc-card/main/news.
 }).catch(function(){});
 /* 기한이 지난 소식 카드는 내림 */
 document.querySelectorAll('[data-until]').forEach(function(e){if(new Date()>new Date(e.dataset.until+'T23:59:59+09:00'))e.remove()});
+</script>
+<script>
+/* 보험 나이: 만 나이에서 6개월 이상 지났으면 한 살 더함. 상령일은 생일 + 6개월 (그 달에 날짜가 없으면 말일) */
+function bohumAge(t,now){
+  var m=/^(\d{4})(\d\d)(\d\d)$/.exec(t.replace(/\D/g,''));if(!m)return null;
+  var y=+m[1],mo=m[2]-1,d=+m[3],b=new Date(y,mo,d),n=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(b.getMonth()!=mo||b.getDate()!=d||b>n||n.getFullYear()-y>120)return null;
+  function up(k){var e=new Date(y+k,mo+7,0).getDate();return new Date(y+k,mo+6,Math.min(d,e))}
+  var a=0;while(up(a)<=n)a++;
+  var u=up(a);return {age:a,up:u,left:Math.round((Date.UTC(u.getFullYear(),u.getMonth(),u.getDate())-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+}
+document.querySelector('#bage form').addEventListener('submit',function(e){
+  e.preventDefault();var r=bohumAge(this.querySelector('input').value,new Date()),o=this.querySelector('output');
+  o.innerHTML=r?'<div class="k2"><div><span>지금 내 보험 나이</span><strong>'+r.age+'세</strong></div><div class="big"><span>한 살 오르는 날</span><strong>'+r.up.getFullYear()+'년 '+(r.up.getMonth()+1)+'월 '+r.up.getDate()+'일</strong><em>'+r.left+'일 남았어요!</em></div></div>':'<b>생년월일 8자리를 다시 확인해 주세요. 예: 19800315</b>';
+});
 </script>
 <script>
 /* 베껴 가기 어렵게. 완전히 막는 장치는 아님 */

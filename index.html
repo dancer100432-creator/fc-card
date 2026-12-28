@@ -318,7 +318,7 @@ footer p{margin:4px 0}
           <h3 class="qt">방금 나온 소식<small>공식 기관 발표</small></h3>
         </div>
         <h3 class="qt">앞으로 3개월<small>곧 바뀌는 것</small></h3>
-        <details><summary><em class="soon">1월 중 예고</em><strong>신한ONE더라이프 연금이 더 좋아져요!</strong></summary><p><b>① 20세 이하는 월 10만 원 아래로도 시작</b><br>지금은 35세 이하도 월 20만 원부터예요(7년납 이상). 우리 아이 첫 연금, 문턱이 확 낮아져요.</p><p><b>② 해약환급률이 더 높아져요</b><br>중간에 사정이 생겨도 돌려받는 비율이 지금보다 올라가요.</p><p>연금은 <b>일찍 시작할수록 덤이 커져요.</b> 정확한 날짜와 숫자는 나오는 대로 여기에 알려드릴게요. 확정 전이라 달라질 수 있어요.</p></details>
+        <details class="burst"><summary><em class="soon">1월 중 예고</em><strong>신한ONE더라이프 연금이 더 좋아져요!</strong></summary><p><b>① 20세 이하는 월 10만 원 아래로도 시작</b><br>지금은 35세 이하도 월 20만 원부터예요(7년납 이상). 우리 아이 첫 연금, 문턱이 확 낮아져요.</p><p><b>② 해약환급률이 더 높아져요</b><br>중간에 사정이 생겨도 돌려받는 비율이 지금보다 올라가요.</p><p>연금은 <b>일찍 시작할수록 덤이 커져요.</b> 정확한 날짜와 숫자는 나오는 대로 여기에 알려드릴게요. 확정 전이라 달라질 수 있어요.</p></details>
         <details><summary><em class="sure">1월 확정</em><strong>해외에 오래 나가면 실손보험료를 쉴 수 있어요</strong></summary><p>2027년 1월 1일부터는 해외에 <b>3개월 이상</b> 머물 때 <b>미리 신청하면</b> 그동안 실손보험료를 안 내도 돼요. 유학이나 해외 근무를 앞둔 가족이 있다면 꼭 챙기세요.</p></details>
         <details><summary><em class="soon">1월 예상</em><strong>종신보험 환급률이 낮아질 수 있어요</strong></summary><p>보험사들이 참고하는 기준 이율(평균공시이율)이 내년 <b>2.50% → 2.25%</b>로 내려가요. 그래서 새로 가입하는 종신·저축성 보험은 환급률이 낮아지거나 보험료가 오를 수 있어요. 폭은 보험사마다 달라요.</p></details>
         <details><summary><em class="sure">새해 확정</em><strong>실손보험료, 평균 9.2% 올라요</strong></summary><p>12월 23일에 발표됐어요. 올해(평균 7.8%)보다 조금 더 올라요. <b>1세대는 8%대, 2~4세대는 9%대</b>예요. 평균이라서 내 보험료는 나이, 보험사, 갱신 시기에 따라 달라요.</p></details>
@@ -327,7 +327,7 @@ footer p{margin:4px 0}
         <details data-from="2027-01-01"><summary><em class="soon">4월 예상</em><strong>수술비·간병인 보장 한도가 줄 수 있어요</strong></summary><p>보장 한도 기준이 내년 4월 바뀔 거라는 보도가 나왔어요. <b>질병수술비, 간병인 사용일당, 뇌·심장 수술·치료비</b>의 새 가입 한도가 줄어들 수 있어요. 금액은 아직 정해지지 않았고, 1월에 먼저 바꾸는 보험사도 있을 수 있어요.</p></details>
         <details data-from="2027-06-30"><summary><em class="soon">3분기까지</em><strong>보험약관이 1,611쪽에서 190쪽쯤으로 얇아져요</strong></summary><p>두꺼워서 못 읽던 약관, 이제 <b>내가 가입한 특약만</b> 담아서 받게 돼요. 보험사마다 준비되는 대로 3분기까지 차례로 바뀔 예정이에요. 쪽수는 생명보험사 대표 상품 3종의 평균이에요.</p></details>
         <h3 class="qt">이미 바뀌고 있어요<small>지금</small></h3>
-        <details><summary><em class="gone">줄어요</em><strong>뇌·심장 보장, 늦을수록 좁아질 수 있어요</strong></summary>
+        <details class="fade"><summary><em class="gone">줄어요</em><strong>뇌·심장 보장, 늦을수록 좁아질 수 있어요</strong></summary>
           <p>똑같이 "뇌·심장 보험"이라고 해도 보장하는 넓이가 달라요. 요즘 나오는 상품 중에는 <b>처음부터 좁게</b> 나오는 것도 있어요.</p>
           <div class="nar">
             <div><b>넓은 보장</b><span>뇌혈관질환 · 허혈성심장질환</span><i>뇌출혈, 뇌경색, 협심증, 심근경색까지 폭넓게</i></div>
@@ -3186,6 +3186,20 @@ details.sec>.in{padding-top:16px!important}
 @keyframes boing{0%,100%{transform:none}22%{transform:scale(1.28)}42%{transform:scale(.9)}62%{transform:scale(1.13)}80%{transform:scale(.97)}}}
 @media(max-width:699px){.guide .body .kt:not(.raw),.guide .body .duel{width:auto;margin-inline:-15px}.kt:not(.raw) tr{padding:16px 10px}.duel{padding-inline:10px}}
 @media(min-width:700px){.duel{padding:28px 24px}}
+/* 신문고에서 딱 한 줄만: 퉁! 하고 튀어나온 뒤 두근두근 */
+.horn details.burst{position:relative;z-index:3;margin:16px -22px 20px;padding:0 16px;border:0;border-radius:20px;background:var(--ivory);box-shadow:0 14px 34px #0009}
+.horn .burst summary{flex-wrap:wrap;gap:4px 8px;padding:16px 26px 16px 0}.horn .burst em{background:#d4574a;border-color:#d4574a;color:#fff;font-size:13.5px}
+.horn .burst strong{flex-basis:100%;font-size:21px;font-weight:700;color:#0c2240}.horn .burst summary::after{border-color:#0c2240!important}
+.hero .horn .burst p{color:#23364d;font-size:15.5px}.horn .burst p b{color:#0c2240}
+@media(prefers-reduced-motion:no-preference){.horn .burst.go{animation:burst 1.9s cubic-bezier(.3,.7,.4,1) backwards,thud 2.8s 2.3s ease-in-out infinite}.horn .burst.go[open]{animation:none}
+@keyframes burst{0%{transform:scale(.55)}28%{transform:scale(1.3)}46%{transform:scale(.93)}64%{transform:scale(1.14)}82%{transform:scale(.98)}100%{transform:none}}
+@keyframes thud{0%{transform:none;box-shadow:0 14px 34px #0009,0 0 0 0 #e6cd96b0}13%{transform:scale(1.07)}27%{transform:scale(1)}40%{transform:scale(1.045)}62%,100%{transform:none;box-shadow:0 14px 34px #0009,0 0 0 22px #e6cd9600}}}
+/* 뇌·심장 줄: 커졌다가 흔들리고 흐려지며 사라졌다 다시 또렷하게 */
+.horn details.fade{overflow:visible}.horn .fade summary{min-height:74px}.horn .fade strong{font-size:18px;font-weight:700;transform-origin:left center}
+@media(prefers-reduced-motion:no-preference){.horn .fade.go:not([open]) strong{animation:vanish 8s .3s ease-in-out infinite}
+@keyframes vanish{0%,6%{transform:none;filter:none;opacity:1}16%,20%{transform:scale(1.2);filter:none;opacity:1}
+22%,28%,34%{transform:scale(1.2) translateX(-5px) rotate(-1.2deg)}25%,31%,37%{transform:scale(1.2) translateX(5px) rotate(1.2deg)}40%{transform:scale(1.2);filter:blur(0);opacity:1}
+56%{transform:scale(1.28);filter:blur(12px);opacity:0}60%{transform:none;filter:blur(8px);opacity:0}72%,100%{transform:none;filter:blur(0);opacity:1}}}
 /* 맨 위 버튼: 상담은 두근두근, 나머지 글자는 천천히 반짝 */
 .heart:first-child span{color:#d4574a!important}.heart:first-child span svg{fill:#d4574a;width:32px;height:32px}
 .heart.star span svg{width:40px;height:40px;overflow:visible}.heart.star,.heart:first-child{padding-block:12px}.door{transform-box:fill-box;transform-origin:left center;fill:#0c2240}.ok,.tap{opacity:0}.tap{fill:var(--ivory);stroke:#0c2240;stroke-width:1;transform-box:fill-box;transform-origin:center}
@@ -3228,6 +3242,6 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const up=(e,d)=>{const o=e.textContent,m=o.match(/[\d,]+/);if(!m)return;const v=+m[0].replace(/,/g,''),a=+(e.dataset.n||0),s=performance.now()+d;
   const f=n=>{const k=Math.min(1,Math.max(0,(n-s)/2400));e.textContent=k<1?o.replace(m[0],Math.round(a+(v-a)*(1-(1-k)**2)).toLocaleString('ko-KR')):o;if(k<1)requestAnimationFrame(f)};f(performance.now())};
 if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{let i=0;/* 손으로 내려서 화면 가운데쯤 왔을 때 그 칸만 */for(const e of es)if(e.isIntersecting){io.unobserve(e.target);const d=.7*i++;e.target.style.setProperty('--d',d+'s');e.target.classList.add('go');e.target.querySelectorAll('.up').forEach(u=>{u.classList.remove('wait');up(u,d*1000+700)})}},{rootMargin:'0px 0px -42% 0px'});
-  document.querySelectorAll('.kt:not(.raw) tr,.dr,.dc').forEach(e=>{io.observe(e);e.querySelectorAll('.up').forEach(u=>u.classList.add('wait'))})}}
+  document.querySelectorAll('.kt:not(.raw) tr,.dr,.dc,.burst,.fade').forEach(e=>{io.observe(e);e.querySelectorAll('.up').forEach(u=>u.classList.add('wait'))})}}
 </script></body>
 </html>

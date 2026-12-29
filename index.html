@@ -169,6 +169,10 @@ ul.pts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
 ul.pts li{margin:0;padding:12px 14px;border-left:5px solid #ff7a3d;border-radius:0 12px 12px 0;background:#1f4a7c;word-break:keep-all}
 ul.pts li b{display:block;background:none;font-size:19px;color:#ffd166}ul.pts li span{font-size:15.5px;line-height:1.55;color:#fff}
 /* FC 쪽지 */
+.duew label{display:block;margin-bottom:8px;font-size:15px;color:#dbe7f5}.duew input{width:100%;max-width:260px;height:52px;padding:0 12px;border:2px solid var(--accent);border-radius:12px;background:#fff;color:#0c2240;font:700 18px/1 inherit;font-family:inherit;color-scheme:light}
+#dueR{margin:14px 0}#dueR:empty{margin:6px 0}#dueR b{display:block;background:none;color:#ffd166;font-size:26px;line-height:1.35}#dueR p{margin:6px 0 0;font-size:16px;color:#fff}
+.gl li{padding-top:12px;padding-bottom:12px}.gl em{display:block;font-style:normal;font-weight:700;font-size:13.5px;color:var(--gold,#ffd166)}.gl li>b:first-of-type{display:block;margin:2px 0 4px;font-size:17px;line-height:1.4;background:none}.gl .hot{border:2px solid var(--accent)}.gl .hot::before{background:var(--accent)!important;color:#0c2240!important}.gl .hot{border-radius:12px!important}.gl li,.tb,.duew{word-break:keep-all}
+details.tb{margin:10px 0;border-radius:14px}.tb summary{padding:14px 48px 14px 14px}.tb summary strong{display:block;font-size:16px;line-height:1.4}.tb summary span{font-size:13.5px}.tb>div{padding:6px 14px 12px}
 .memo{position:relative;margin:22px 4px 20px;padding:20px 16px 14px;background:#ffe98a;color:#2b2410;border-radius:3px 3px 18px 3px;transform:rotate(-.8deg);box-shadow:0 8px 18px rgba(0,0,0,.35);word-break:keep-all}
 .memo::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(255,255,255,.55);transform:rotate(1.5deg)}
 .guide .memo b,.memo b{display:block;background:none;color:#8a4a00;font-size:14px;margin-bottom:4px}
@@ -207,7 +211,12 @@ ul.pts li b{display:block;background:none;font-size:19px;color:#ffd166}ul.pts li
 @keyframes glow{50%{opacity:.45}}
 .xmas .wi,.is-mild .xmas .wi~svg,.wi>*{display:none}.is-mild .xmas .wi{display:block}
 .wx-clear .w-clear,.wx-cloud .w-cl,.wx-rain .w-cl,.wx-rain .w-rain,.wx-snow .w-cl,.wx-snow .w-snow,html:not([class*="wx-"]) .w-clear{display:inline}
-.is-mild .xmas::before,.is-mild:not(.wx-rain):not(.wx-snow) .snow{display:none!important}
+.ic-sun .xmas .wi~svg,.ic-moon .xmas .wi~svg,.ic-flower .xmas .wi~svg,.ic-heart .xmas .wi~svg,.ic-flag .xmas .wi~svg{display:none}
+html[class*="ic-"]:not(.ic-santa) .xmas .wi{display:block}html[class*="ic-"] .wi>*{display:none}
+html.ic-sun .wi .i-sun,html.ic-moon .wi .i-moon,html.ic-flower .wi .i-flower,html.ic-heart .wi .i-heart,html.ic-flag .wi .i-flag{display:inline!important}
+.fx-petal:not(.wx-rain):not(.wx-snow) .snow i,.fx-leaf:not(.wx-rain):not(.wx-snow) .snow i{font-size:0!important;width:11px;height:11px;border-radius:80% 0;background:#ffc2d4}
+.fx-leaf:not(.wx-rain):not(.wx-snow) .snow i{background:#e58a3c}
+.is-mild .xmas::before,.is-mild:not(.wx-rain):not(.wx-snow):not(.fx-petal):not(.fx-leaf) .snow{display:none!important}
 .wx-hot .xmas{background:#a8451a}.wx-rain.is-cold .xmas{background:#2b4a63}
 .wx-rain .snow i{font-size:0!important;width:2px;height:18px;border-radius:2px;background:#a9d4ff}
 .is-xmas .snow{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
@@ -302,7 +311,7 @@ footer p{margin:4px 0}
 <header id="top" class="hero">
   <script>{const c=document.documentElement.classList,d=new Date(Date.now()+324e5),m=d.getUTCMonth();c.add('is-xmas','is-cold');if(m!=11&&m!=0)c.add('is-mild')}</script>
   <div class="snow" aria-hidden="true"><i style="left:4%;font-size:13px;animation-duration:15s;animation-delay:-2s">❄</i><i style="left:16%;font-size:18px;animation-duration:19s;animation-delay:-9s">❄</i><i style="left:29%;font-size:11px;animation-duration:13s;animation-delay:-6s">❄</i><i style="left:42%;font-size:15px;animation-duration:17s;animation-delay:-14s">❄</i><i style="left:55%;font-size:12px;animation-duration:14s;animation-delay:-1s">❄</i><i style="left:67%;font-size:19px;animation-duration:20s;animation-delay:-11s">❄</i><i style="left:80%;font-size:13px;animation-duration:16s;animation-delay:-7s">❄</i><i style="left:93%;font-size:16px;animation-duration:18s;animation-delay:-4s">❄</i></div>
-  <div class="xmas"><svg class="wi" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="w-clear" stroke="#ffd166"><circle cx="32" cy="32" r="11" fill="#ffd166"/><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/></g><path class="w-cl" d="M19 42a10 10 0 0 1 1-20 14 14 0 0 1 27 3 9 9 0 0 1-1 17z"/><path class="w-rain" stroke="#9fd0ff" d="M23 49l-3 7M34 49l-3 7M45 49l-3 7"/><path class="w-snow" d="M22 52h.1M32 56h.1M42 52h.1" stroke-width="5"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="17" fill="#fff"/><circle cx="32" cy="34" r="12" fill="#ffd9c2"/><path d="M16 27C18 12 30 5 41 8c8 2 12 9 13 17l-5-4-1 6z" fill="#e8323c"/><rect x="13" y="23" width="38" height="8" rx="4" fill="#fff"/><circle cx="54" cy="27" r="5" fill="#fff"/><circle cx="27" cy="36" r="1.8" fill="#222"/><circle cx="37" cy="36" r="1.8" fill="#222"/><circle cx="23" cy="40" r="2.2" fill="#ff9d8f"/><circle cx="41" cy="40" r="2.2" fill="#ff9d8f"/><path d="M20 43c4-3 9-4 12-1 3-3 8-2 12 1-1 9-6 14-12 14s-11-5-12-14z" fill="#fff"/><circle cx="32" cy="39.500" r="2.300" fill="#f08a7a"/><path d="M29 46q3 3 6 0" fill="none" stroke="#c0392b" stroke-width="1.600" stroke-linecap="round"/></svg><div class="cd"><b id="wxT">오늘도 반가워요!</b><span id="wxS">건강한 하루 보내세요</span><small id="wxN"></small></div></div>
+  <div class="xmas"><svg class="wi" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="w-clear" stroke="#ffd166"><circle cx="32" cy="32" r="11" fill="#ffd166"/><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/></g><g class="i-sun" stroke="#ffd166"><path d="M20 42a12 12 0 0 1 24 0" fill="#ffd166"/><path d="M8 42h48M16 51h32M32 14v7M14 23l5 5M50 23l-5 5"/></g><g class="i-moon"><circle cx="32" cy="32" r="18" fill="#ffe08a" stroke="#ffe08a"/><path d="M8 48h16M40 52h16" stroke-opacity=".8"/></g><g class="i-flower"><path d="M32 36v20M32 50c-7 0-9-4-10-8M32 50c7 0 9-4 10-8" stroke="#8fd19e"/><g fill="#ff9db3" stroke="#ff9db3" stroke-width="1"><circle cx="32" cy="14" r="7"/><circle cx="41" cy="21" r="7"/><circle cx="38" cy="31" r="7"/><circle cx="26" cy="31" r="7"/><circle cx="23" cy="21" r="7"/></g><circle cx="32" cy="23" r="5" fill="#ffd166" stroke="none"/></g><path class="i-heart" d="M32 52C14 40 10 31 13 23c3-8 14-9 19 0 5-9 16-8 19 0 3 8-1 17-19 29z" fill="#ff8a7a" stroke="#ff8a7a"/><g class="i-flag"><path d="M14 10v46"/><rect x="14" y="12" width="40" height="27" rx="2" fill="#fff"/><path d="M26 25.500a8 8 0 0 1 16 0z" fill="#cd2e3a" stroke="none"/><path d="M26 25.500a8 8 0 0 0 16 0z" fill="#0047a0" stroke="none"/><circle cx="30" cy="25.500" r="4" fill="#cd2e3a" stroke="none"/><circle cx="38" cy="25.500" r="4" fill="#0047a0" stroke="none"/><g stroke="#222" stroke-width="1" stroke-linecap="butt"><path transform="translate(20.5 18) rotate(-56)" d="M-3 -1.7h6M-3 0h6M-3 1.7h6"/><path transform="translate(47.5 18) rotate(56)" d="M-3 -1.7h2.5M.5 -1.7h2.5M-3 0h6M-3 1.7h2.5M.5 1.7h2.5"/><path transform="translate(20.5 33) rotate(56)" d="M-3 -1.7h6M-3 0h2.5M.5 0h2.5M-3 1.7h6"/><path transform="translate(47.5 33) rotate(-56)" d="M-3 -1.7h2.5M.5 -1.7h2.5M-3 0h2.5M.5 0h2.5M-3 1.7h2.5M.5 1.7h2.5"/></g></g><path class="w-cl" d="M19 42a10 10 0 0 1 1-20 14 14 0 0 1 27 3 9 9 0 0 1-1 17z"/><path class="w-rain" stroke="#9fd0ff" d="M23 49l-3 7M34 49l-3 7M45 49l-3 7"/><path class="w-snow" d="M22 52h.1M32 56h.1M42 52h.1" stroke-width="5"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="17" fill="#fff"/><circle cx="32" cy="34" r="12" fill="#ffd9c2"/><path d="M16 27C18 12 30 5 41 8c8 2 12 9 13 17l-5-4-1 6z" fill="#e8323c"/><rect x="13" y="23" width="38" height="8" rx="4" fill="#fff"/><circle cx="54" cy="27" r="5" fill="#fff"/><circle cx="27" cy="36" r="1.8" fill="#222"/><circle cx="37" cy="36" r="1.8" fill="#222"/><circle cx="23" cy="40" r="2.2" fill="#ff9d8f"/><circle cx="41" cy="40" r="2.2" fill="#ff9d8f"/><path d="M20 43c4-3 9-4 12-1 3-3 8-2 12 1-1 9-6 14-12 14s-11-5-12-14z" fill="#fff"/><circle cx="32" cy="39.500" r="2.300" fill="#f08a7a"/><path d="M29 46q3 3 6 0" fill="none" stroke="#c0392b" stroke-width="1.600" stroke-linecap="round"/></svg><div class="cd"><b id="wxT">오늘도 반가워요!</b><span id="wxS">건강한 하루 보내세요</span><small id="wxN"></small></div></div>
   <div class="split">
     <div class="mv"><video src="magic.mp4" poster="magic.jpg" width="720" height="1280" muted loop playsinline preload="auto" aria-label="보험예술가 박상희 FC 소개 영상. 가슴에서 보험 카드를 꺼내고, 고객님이 보험으로 손해 보는 일 없도록 유익한 정보를 정리해 두었다고 인사합니다."></video><button type="button">소리 켜기</button></div>
     <div class="info">
@@ -1215,6 +1224,31 @@ footer p{margin:4px 0}
     <details class="sec"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h2>생명보험 가이드</h2><span class="kw">주요치료비 · 암 · 뇌·심장</span><span class="lead">신한라이프 · 제목을 누르면 내용이 펼쳐져요.</span></summary><div class="in">
     <div class="guide">
 
+      <details>
+        <summary><h3><i class="em" aria-hidden="true"></i> 생명보험과 손해보험, 뭐가 달라요?</h3><span>하나만 고르는 게 아니라, 둘이 짝꿍이에요</span></summary>
+        <div class="body">
+          <p class="key"><strong>생명보험은 큰 울타리, 손해보험은 촘촘한 그물이에요.</strong></p>
+          <table class="kt"><colgroup><col style="width:36%"><col></colgroup>
+            <tr><td>생명보험</td><td><b>사람의 삶과 죽음</b>을 크게 지켜요. 종신보험은 병이든 사고든 <b>사망 원인을 폭넓게, 평생</b> 보장해요</td></tr>
+            <tr><td>손해보험</td><td><b>살면서 생기는 손해</b>를 채워요. 운전자, 화재, 배상책임, 태아·어린이, 펫까지 <b>생활 속 위험</b>을 챙겨요</td></tr>
+            <tr><td>둘 다 있어요</td><td>암·뇌·심장, 수술, 입원, 실손은 양쪽에 다 있어요. 그래서 <b>비교해서 고르면</b> 돼요</td></tr>
+          </table>
+          <h4>사고를 부르는 말도 달라요</h4>
+          <table class="kt"><colgroup><col style="width:36%"><col></colgroup>
+            <tr><td>생명보험은 '재해'</td><td><b>우발적인 외래의 사고</b>예요. 약관의 재해분류표로 정하고, <b>제1급감염병도 재해에 들어가요</b></td></tr>
+            <tr><td>손해보험은 '상해'</td><td><b>급격하고도 우연한 외래의 사고</b>로 몸을 다친 것이에요. 갑자기, 뜻하지 않게, 밖에서 온 사고라는 뜻이에요</td></tr>
+          </table>
+          <h4>사망보장, 이름을 꼭 보세요</h4>
+          <ul>
+            <li><b>사망보험금(생명보험)</b>: 병과 사고를 나누지 않고 폭넓게 보장해요</li>
+            <li><b>질병사망(손해보험)</b>: 병으로 사망했을 때만 받아요. 보통 80세, 2억 원까지예요</li>
+            <li><b>상해사망(손해보험)</b>: 다쳐서 사망했을 때만 받아요</li>
+          </ul>
+          <div class="memo"><b>박상희 FC의 쪽지</b><strong>"그럼 저는 뭐가 필요해요?"</strong><p>큰 울타리는 생명보험으로 치고, 빈틈은 손해보험으로 메우세요.<br><br>저는 <u>신한라이프와 KB손해보험을 함께</u> 봐 드려요. 증권만 보여주세요.</p></div>
+          <p class="note">보장하지 않는 경우와 자세한 조건은 상품 약관마다 달라요.</p>
+        </div>
+      </details>
+
       <details class="pkc">
         <summary><em class="pk">박상희 FC가 꼭 챙기는 보장</em><h3>주요치료비, 치료받는 해마다 또 받아요</h3>
           <i class="vs"><b>진단비<strong>보통 1번</strong></b><b class="on">주요치료비<strong>해마다!</strong></b></i>
@@ -1850,54 +1884,92 @@ footer p{margin:4px 0}
             <li><b>미숙아·저체중아</b>: 일찍 태어나거나 몸무게가 적으면 인큐베이터 치료 등으로 큰 비용이 들 수 있어요.</li>
             <li><b>평생 이어지는 보장</b>: 태아보험은 태어난 뒤 어린이보험으로 이어져 성인이 되어서도 보장받을 수 있어요.</li>
           </ul>
-          <h4>언제 가입하나요? 하루 차이로 달라져요</h4>
-          <table class="kt">
-            <colgroup><col style="width:34%"><col></colgroup>
-            <tr><td><b>임신 11~14주</b><br>1차 기형아검사</td><td><b>이 전에 가입을 추천해요</b></td></tr>
-            <tr><td><b>임신 15~20주</b><br>2차 기형아검사</td><td>늦어도 이 전에</td></tr>
-            <tr><td><b>임신 22주 6일</b></td><td>태아특약 <b>가입 마감</b> (9가지 가입 가능)</td></tr>
-            <tr><td><b>임신 23주부터</b></td><td>태아특약 <b>가입 불가 (0가지)</b></td></tr>
-          </table>
-          <p>검사에서 이상 소견이 나오면 <b>가입이 제한될 수 있어서</b> 검사 전 가입을 추천해요. 22주 6일까지만 넣을 수 있는 태아특약 9가지: 선천이상 수술비, 질병 1~6종 수술비, 선천장해 출생, 저체중아 출생, 저체중아 입원일당, 신생아 질병입원일당, 뇌성마비 진단, 8대장애 진단, 어린이 심장시술.</p>
+          <div class="key duew">
+            <p class="kq">우리 아이, <b>얼마나 남았을까요?</b></p>
+            <label for="due">출산 예정일을 골라보세요</label>
+            <input type="date" id="due">
+            <div id="dueR" role="status" aria-live="polite"></div>
+            <small>고른 날짜는 어디에도 저장되지 않아요. 마감은 22주 6일로 계산했어요. 심사 날짜가 필요하니 여유 있게 준비하세요.</small>
+          </div>
 
-          <h4>먼저 챙길 필수 특약</h4>
-          <table class="kt">
-            <colgroup><col style="width:34%"><col></colgroup>
-            <tr><td><b>소아암</b></td><td>암진단(유사암 제외), 유사암, 특정암, 다발성소아암 진단</td></tr>
-            <tr><td><b>2대질병</b></td><td>뇌졸중, 뇌혈관질환, 허혈성심장질환 진단</td></tr>
-            <tr><td><b>입원일당</b></td><td>질병입원(1~30일, 1~180일), 종합·상급종합병원 1인실, 중환자실</td></tr>
-            <tr><td><b>신생아 입원</b></td><td>저체중아 입원일당(3~60일), 신생아 질병입원일당(1~120일)</td></tr>
-            <tr><td><b>선천성 보장</b></td><td>질병후유장해, 뇌성마비, 선천장해 출생, 8대장애 진단</td></tr>
-            <tr><td><b>수술·심장</b></td><td>질병수술비(선천 포함, <b>혀유착증 제외 여부 확인</b>), 질병 1~5종 수술, 다발성·특정 선천이상 수술, 어린이 개흉심장수술·심장시술</td></tr>
-          </table>
-          <p><b>빼도 되는 특약</b>: 발생 확률이 낮은 것, 보장 범위가 좁은 것(예: 5대골절·성장판골절 대신 범위가 넓은 골절진단비로), 보장은 적은데 보험료가 비싼 것(예: 아토피 진단 10만 원, 최초 1회만).</p>
+          <h4>태아보험 가이드라인, 이 순서대로만 하세요</h4>
+          <ol class="steps gl">
+            <li><em>임신 준비 중</em><b>엄마·아빠 보험부터 점검해요</b>5세대 실손은 <b>임신 전에 가입해 둬야</b> 임신·출산 급여 의료비를 보장받아요. 임신하면 엄마의 새 보험 가입이 어려워질 수 있어요</li>
+            <li><em>임신 확인 ~ 10주</em><b>상담받고 설계를 비교해요</b>병력과 검사 결과는 <b>물어보는 대로 사실대로</b> 알려주세요. 그래야 나중에 보험금을 제대로 받아요</li>
+            <li class="hot"><em>11 ~ 14주 · 1차 기형아검사</em><b>이 검사 전에 가입하세요. 가장 좋은 때예요</b>이상 소견이 나오면 가입이 제한될 수 있어요</li>
+            <li><em>15 ~ 20주 · 2차 기형아검사</em><b>늦어도 이 검사 전까지</b>아직이라면 서둘러 주세요</li>
+            <li class="hot"><em>임신 22주 이내</em><b>태아특약, 문 닫히기 전 마지막 기회</b>KB 약관에도 "임신 22주 이내의 태아"만 가입할 수 있다고 되어 있어요</li>
+            <li><em>출산 전까지</em><b>엄마 입원은 산모특약으로</b>조기진통, 제왕절개, 임신중독증으로 입원할 때를 준비해요</li>
+            <li><em>아이가 태어나면</em><b>출생신고 하고, 보험사에 아이를 등록해요</b>가족관계등록부나 주민등록등본을 <b>바로</b> 내주세요. 예정일과 실제 생일이 다르면 보험료를 다시 계산해요</li>
+            <li><em>퇴원한 뒤</em><b>보험금 청구하고, 나라 지원금도 챙겨요</b>미숙아·선천성이상아 의료비 지원은 <b>퇴원 후 6개월 안에</b> 신청해요</li>
+          </ol>
+          <p style="font-size:14px">아기는 <b>태어나는 것을 조건으로</b> 가입한 날로 거슬러 올라가 보장받는 사람이 돼요. 쌍둥이는 아기마다 정할 수 있어요.</p>
 
-          <h4>태아 실손, 태어나기 전에 넣는 이유</h4>
+          <h4>무엇을 넣고, 무엇을 뺄까요?</h4>
+          <table class="kt">
+            <colgroup><col style="width:27%"><col></colgroup>
+            <tr><td>꼭 넣기</td><td><b>선천이상 수술비 · 인큐베이터(저체중아) · 신생아 입원일당 · 암 진단비 · 심장 수술비</b></td></tr>
+            <tr><td>빼도 돼요</td><td>발생 확률이 낮은 것, 보장 범위가 좁은 것(5대골절·성장판골절 대신 <b>골절진단비</b>로), 보장은 적은데 비싼 것(딱 한 번, 적은 금액만 주는 진단비 등)</td></tr>
+            <tr><td>꼭 확인</td><td>수술비에서 <b>혀유착증이 빠지는지</b>, 입원일당이 <b>며칠째부터</b> 나오는지, <b>30세 뒤 100세로 바꿀 수 있는지</b></td></tr>
+          </table>
+          <details class="tb"><summary><strong>임신 22주 안에만 넣는 태아특약</strong><span>KB 금쪽같은 자녀보험Plus 기준</span></summary><div>
+          <table class="kt"><colgroup><col style="width:36%"><col></colgroup>
+            <tr><td>출생위험보장</td><td>2kg 이하로 태어나면 가입금액의 1%, 장해를 가지고 태어나면 10%, <b>심한 장해면 100%</b></td></tr>
+            <tr><td>저체중아 육아비용</td><td>2.5kg 이하로 태어나 <b>인큐베이터를 3일 이상</b> 쓰면 하루마다 (2일 넘는 날부터, 60일까지)</td></tr>
+            <tr><td>신생아 입원일당</td><td>태어날 무렵(생후 1주까지) 생긴 병으로 <b>4일 이상</b> 입원하면 하루마다 (3일 넘는 날부터, 120일까지)</td></tr>
+            <tr><td>선천이상 수술비</td><td>선천이상으로 수술하면 <b>수술할 때마다</b>. 혀유착증은 빠지는 특약이 있어요</td></tr>
+            <tr><td>선천이상 입원일당</td><td>선천이상 치료로 입원하면 <b>첫날부터</b> 하루마다 (한 번에 120일까지)</td></tr>
+            <tr><td>특정 선천이상·변형두상 진단비</td><td>약관에서 정한 진단을 받으면 처음 한 번</td></tr>
+          </table>
+          <p><b>가입할 때 이미 알고 있던 아기의 이상은 보장되지 않아요.</b> 그래서 검사 전에 준비하는 게 좋아요.</p><p style="font-size:14px">KB 금쪽같은 자녀보험Plus(26.07) 상품요약서와 약관 기준이에요. 받는 금액은 고른 가입금액에 따라 달라져요.</p>
+          </div></details>
+          <details class="tb"><summary><strong>태어난 뒤까지 이어지는 보장</strong><span>암 · 뇌 · 심장 · 입원 · 수술</span></summary><div>
+          <table class="kt"><colgroup><col style="width:36%"><col></colgroup>
+            <tr><td>암</td><td>암 진단비(유사암 제외), 유사암 진단비, 항암방사선 치료비</td></tr>
+            <tr><td>뇌·심장</td><td>뇌혈관질환, 뇌졸중, 허혈성심장질환 진단비</td></tr>
+            <tr><td>입원</td><td>질병 입원일당, 질병 중환자실 입원일당, 1인실 입원일당</td></tr>
+            <tr><td>수술</td><td>질병 수술비, 질병 1~5종 수술비, <b>어린이 개흉심장 수술비</b></td></tr>
+            <tr><td>장애</td><td>뇌성마비 진단비, 4대장애 진단비(시각·청각·언어·지체)</td></tr>
+          </table>
+          <p style="font-size:14px">특약마다 만기와 조건이 달라요. 우리 아이에게 필요한 것만 골라드릴게요.</p><p style="font-size:14px">KB 금쪽같은 자녀보험Plus(26.07) 상품요약서와 약관 기준이에요. 받는 금액은 고른 가입금액에 따라 달라져요.</p>
+          </div></details>
+          <details class="tb"><summary><strong>태아 실손, 태어나기 전에 넣는 이유</strong><span>회사마다 보험료가 달라요</span></summary><div>
           <ul>
+            <li>5세대 실손은 <b>태아 때 가입하면</b> 발달장애로 받는 급여 치료를 <b>18세까지</b> 보장해요</li>
             <li>태아 때 가입한 실손은 <b>선천성 질환도 보장</b>받을 수 있어요. 조산·선천성 질환을 가지고 태어나면 가입이 제한될 수 있어요</li>
-            <li>같은 5세대 실손이라도 <b>회사마다 보험료가 달라요</b>. 예시: A사 출생 후 28,330원 vs B사 19,623원. 아이가 자라면서 보험료가 내려가는 구조도 있어요 (예: 1년차 28,335원 → 6년차 5,977원)</li>
+            <li>같은 5세대 실손이라도 <b>회사마다 보험료가 달라요</b>. 여러 회사를 비교해 보세요</li>
           </ul>
-
-          <h4>엄마도 함께: 산모특약</h4>
-          <p>개인 실손이나 건강보험은 <b>임신·출산 질환을 보장하지 않을 수 있어요</b>. 제왕절개, 조기진통, 입덧, 맥도날드 수술 등으로 입원할 때를 대비해요. 예시: 임신·출산질환 입원일당 1일 1만 원, 수술비 10만 원, <b>태아 기간 동안 월 7,886원</b> (31세 산모, 사무직, 1년 만기). 임신중독증·태반조기박리 진단, 출산 전 특정 태아 이상 진단도 함께 볼 수 있어요.</p>
-
-          <h4>만기, 30세로 할까요 100세로 할까요?</h4>
+          </div></details>
+          <details class="tb"><summary><strong>엄마도 함께, 산모특약</strong><span>아이 보험에 하나는 꼭 같이 들어가요</span></summary><div>
+          <table class="kt"><colgroup><col style="width:36%"><col></colgroup>
+            <tr><td>임신·출산 질환 수술비</td><td>임신·출산 관련 병으로 수술하면 수술할 때마다</td></tr>
+            <tr><td>임신·출산 질환 입원일당</td><td><b>4일 이상</b> 입원하면 하루마다 (3일 넘는 날부터, 한 번에 120일까지)</td></tr>
+            <tr><td>임신중독증 진단비</td><td>진단받으면 처음 한 번</td></tr>
+            <tr><td>태반조기박리 진단비</td><td>진단받으면 처음 한 번 (임신 22주 이내 엄마만 가입)</td></tr>
+            <tr><td>유산 수술비·입원일당</td><td>유산으로 치료받을 때</td></tr>
+          </table>
+          <p>KB 자녀보험을 태아 때 들면 <b>부양자 특약을 하나 이상</b> 함께 넣어야 해요. 산모특약도 여기에 들어가요. 특약마다 엄마 나이와 보험기간 조건이 있어요.</p>
+          <p>개인 실손도 확인하세요. 5세대 실손은 <b>임신하기 전에 (분만예정일 280일 이전) 가입한 엄마</b>만 임신·출산 급여 의료비를 보장받아요.</p><p style="font-size:14px">KB 금쪽같은 자녀보험Plus(26.07) 상품요약서와 약관 기준이에요. 받는 금액은 고른 가입금액에 따라 달라져요.</p>
+          </div></details>
+          <details class="tb"><summary><strong>만기, 30세로 할까요 100세로 할까요?</strong><span>보험료 부담과 보장 기간을 비교해요</span></summary><div>
           <table class="kt raw">
             <colgroup><col style="width:50%"><col></colgroup>
             <tr><th>모든 특약 30세 만기</th><th>30세 + 100세 나누기</th></tr>
-            <tr><td>보험료 부담이 적어요. 요즘 많이 선택해요<br>출생 후 예시 <b>39,670원</b></td><td>어릴 때 필요한 건 30세, 평생 필요한 것만 100세로<br>출생 후 예시 <b>89,280원</b></td></tr>
+            <tr><td>보험료 부담이 적어요. 요즘 많이 선택해요</td><td>어릴 때 필요한 건 30세, 평생 필요한 것만 100세로<br>보험료는 더 올라가요</td></tr>
           </table>
-          <p style="font-size:14px">30세 만기 후 100세로 계약전환이 가능한 상품도 있어요.</p>
-
-          <h4>이렇게 준비하세요</h4>
-          <ol class="steps">
-            <li>임신을 확인하면 <b>엄마·아빠의 보장</b>부터 점검해요</li>
-            <li><b>1차 기형아검사(11~14주) 전</b>에 상담받고 가입해요</li>
-            <li>필수 특약과 태아 실손, 산모특약을 함께 확인해요</li>
-            <li>만기(30세·100세)와 보험료를 비교해 정해요</li>
-          </ol>
-
-          <h4>태아보험보다 부모님 보험이 먼저인 이유</h4>
+          <p style="font-size:14px">KB 자녀보험은 20세·30세 만기로 들고, 만기 때 <b>계약전환용 상품으로 바꿀 수 있어요</b>. 조건은 가입할 때 함께 확인해요. 만기는 20·30·80·90·100·110세 중에서 골라요.</p>
+          </div></details>
+          <details class="tb"><summary><strong>나라에서 주는 지원도 챙기세요</strong><span>보험과 따로, 소득과 관계없이</span></summary><div>
+          <table class="kt">
+            <colgroup><col style="width:38%"><col></colgroup>
+            <tr><td>신생아 입원</td><td>태어난 지 28일 미만이면 건강보험 입원진료비 <b>본인부담금 0원</b>. 37주 미만 조산아나 2.5kg 이하 아기도 돼요 (비급여는 따로)</td></tr>
+            <tr><td>미숙아 의료비</td><td>태어날 때 몸무게에 따라 <b>최대 400만~2,000만 원</b><br>24시간 안에 신생아중환자실에 입원한 아기</td></tr>
+            <tr><td>선천성이상아 의료비</td><td><b>최대 700만 원</b><br>2년 안에 진단받고 입원해서 수술한 아기</td></tr>
+            <tr><td>고위험 임산부</td><td><b>최대 300만 원</b><br>조기진통, 임신중독증 등으로 입원한 엄마</td></tr>
+          </table>
+          <p style="font-size:14px">신생아 입원진료비는 건강보험에서 면제돼요. 나머지는 관할 보건소나 e보건소, 아이마중 앱에서 신청해요. 2026년 12월에 확인한 보건복지부·생활법령정보 기준이고, 내년에는 바뀔 수 있어요.</p>
+          </div></details>
+          <details class="tb"><summary><strong>아이 보험보다 부모님 보험이 먼저인 이유</strong><span>아이에게 가장 큰 보험은 부모예요</span></summary><div>
           <div class="range">
             <div>1순위 — 아빠·엄마의 사망·진단 보장</div>
             <div>2순위 — 아빠·엄마의 실손보험</div>
@@ -1908,7 +1980,8 @@ footer p{margin:4px 0}
             <li><b>아이 보험만 꽉 채우고 부모 보장은 비어 있는 경우</b>가 생각보다 많아요. 부모의 보장을 먼저 확인해야 아이도 지킬 수 있어요.</li>
             <li><b>임신 중에는 엄마의 보험 가입이 제한될 수 있어요.</b> 그래서 임신 전이나 임신 초기에 부모님 보장을 먼저 점검하는 것이 좋아요.</li>
           </ul>
-          <div class="memo"><b>박상희 FC의 쪽지</b><strong>"태어나고 나서 들면 안 돼요?"</strong><p>어린이보험은 들 수 있어요. 그런데 <u>22주 6일이 지나면 닫히는 문</u>이 9개 있어요. 태아특약이에요.<br><br>아이의 첫 선물, 아직 고르고 계시면 이 보장부터 어떠세요?<br><br>지금 몇 주차인지만 알려주세요. 남은 시간부터 계산해 드릴게요.</p></div>
+          </div></details>
+          <div class="memo"><b>박상희 FC의 쪽지</b><strong>"태어나고 나서 들면 안 돼요?"</strong><p>어린이보험은 들 수 있어요. 그런데 <u>임신 22주가 지나면 닫히는 문</u>이 있어요. 태아특약이에요.<br><br>아이의 첫 선물, 아직 고르고 계시면 이 보장부터 어떠세요?<br><br>지금 몇 주차인지만 알려주세요. 남은 시간부터 계산해 드릴게요.</p></div>
           <p class="note">부모님 보험과 태아보험을 함께 보장분석해 드려요. 상품마다 가입 시기와 보장 내용이 다르니 약관과 상품설명서를 꼭 확인하세요.</p>
         </div>
       </details>
@@ -3111,8 +3184,44 @@ footer p{margin:4px 0}
 </script>
 <script>
 /* 매일 바뀌는 시장 숫자. 못 받아 오면 위에 적힌 날짜의 숫자가 그대로 보임 */
+/* 오늘의 인사: 기념일·명절·절기 → 연말·신년 → 날씨 → 계절. 음력·절기 날짜표는 2030년까지, 그 뒤엔 새로 계산해 넣기 */
+var DAYS='270105소한,270120대한,270204입춘,270207설날,270219우수,270221정월대보름,270306경칩,270321춘분,270405청명,270420곡우,270506입하,270513부처님오신날,270521소만,270606망종,270609단오,270621하지,270707소서,270720초복,270723대서,270730중복,270808칠석,270809말복,270823처서,270908백로,270915추석,270923추분,271008한로,271024상강,271108입동,271122소설,271207대설,271222동지,280106소한,280120대한,280127설날,280204입춘,280210정월대보름,280219우수,280305경칩,280320춘분,280404청명,280419곡우,280502부처님오신날,280505입하,280520소만,280528단오,280605망종,280621하지,280706소서,280714초복,280722대서,280724중복,280807입추,280813말복,280822처서,280826칠석,280907백로,280922추분,281003추석,281008한로,281023상강,281107입동,281122소설,281206대설,281221동지,290105소한,290120대한,290203입춘,290213설날,290218우수,290227정월대보름,290305경칩,290320춘분,290404청명,290420곡우,290505입하,290520부처님오신날,290521소만,290605망종,290616단오,290621하지,290707소서,290719초복,290722대서,290729중복,290807입추,290808말복,290816칠석,290823처서,290907백로,290922추석,290923추분,291008한로,291023상강,291107입동,291122소설,291207대설,291221동지,300105소한,300120대한,300203설날,300204입춘,300217정월대보름,300218우수,300305경칩,300320춘분,300405청명,300420곡우,300505입하,300509부처님오신날,300521소만,300605단오,300621하지,300707소서,300714초복,300723대서,300724중복,300805칠석,300807입추,300813말복,300823처서,300907백로,300912추석,300923추분,301008한로,301023상강,301107입동,301122소설,301207대설,301222동지',
+FIX={'0101':['새해 복 많이 받으세요!','새해에도 건강하고 좋은 일만 가득하세요','sun'],'0301':['오늘은 삼일절이에요','나라를 지켜낸 마음을 기억해요','flag'],'0407':['오늘은 보건의 날이에요','미뤄둔 건강검진, 이참에 챙겨보세요','heart'],'0501':['오늘은 노동절이에요','늘 애쓰시는 고객님, 오늘은 푹 쉬세요','heart'],'0505':['어린이날을 축하해요!','아이들과 웃음 가득한 하루 보내세요','flower'],'0508':['오늘은 어버이날이에요','부모님께 전화 한 통, 어떠세요?','flower'],'0515':['오늘은 스승의 날이에요','고마웠던 선생님께 안부 전해보세요','flower'],'0521':['오늘은 부부의 날이에요','"고마워" 한마디 건네보세요','heart'],'0606':['오늘은 현충일이에요','나라를 위해 희생하신 분들을 기억합니다','flag'],'0625':['오늘은 6·25입니다','지켜주신 분들께 깊이 감사드립니다','flag'],'0717':['오늘은 제헌절이에요','가족과 편안한 하루 보내세요','flag'],'0815':['오늘은 광복절이에요','되찾은 빛을 함께 기억해요','flag'],'1001':['오늘은 국군의 날이에요','나라를 지켜주셔서 고맙습니다','flag'],'1002':['오늘은 노인의 날이에요','부모님, 어르신께 안부 전해보세요','flower'],'1003':['오늘은 개천절이에요','가족과 여유로운 하루 보내세요','flag'],'1009':['오늘은 한글날이에요','고운 말 한마디로 하루를 열어요','flag'],'1021':['오늘은 경찰의 날이에요','우리 일상을 지켜주셔서 고맙습니다','flag'],'1109':['오늘은 소방의 날이에요','늘 달려와 주셔서 고맙습니다','flag'],'1224':['즐거운 크리스마스 이브예요!','소중한 분들과 따뜻한 저녁 보내세요','santa'],'1225':['메리 크리스마스!','고객님, 따뜻하고 행복한 하루 보내세요','santa']},
+NAME={'설날':['새해 복 많이 받으세요!','온 가족이 함께하는 행복한 설날 보내세요','sun'],'추석':['풍성한 한가위 보내세요!','보름달처럼 넉넉한 하루 되세요','moon'],'정월대보름':['오늘은 정월대보름이에요','보름달 보며 소원 하나 빌어보세요','moon'],'단오':['오늘은 단오예요','창포물에 머리 감고 건강을 빌던 날이에요','flower'],'칠석':['오늘은 칠석이에요','견우와 직녀처럼 보고 싶은 분께 연락해 보세요','heart'],'부처님오신날':['오늘은 부처님 오신 날이에요','마음 편안한 하루 보내세요','flower'],'초복':['오늘은 초복이에요!','든든한 한 끼로 기운 챙기세요'],'중복':['오늘은 중복이에요!','시원하게, 든든하게 드세요'],'말복':['오늘은 말복이에요!','마지막 더위도 건강하게 넘기세요'],
+'소한':['오늘은 소한이에요','작은 추위라지만 매서워요. 따뜻하게 입으세요'],'대한':['오늘은 대한이에요','큰 추위만 지나면 곧 봄이에요'],'입춘':['오늘은 입춘이에요!','봄처럼 좋은 일이 찾아오길 바라요','flower'],'우수':['오늘은 우수예요','눈이 녹아 비가 된다는 날이에요'],'경칩':['오늘은 경칩이에요','개구리도 깨어나요. 가볍게 걸어보세요'],'춘분':['오늘은 춘분이에요','낮과 밤이 같아지는 날, 봄이 왔어요','flower'],'청명':['오늘은 청명이에요','하늘이 맑아지는 때, 꽃구경 어떠세요?','flower'],'곡우':['오늘은 곡우예요','곡식을 깨우는 봄비가 내리는 때예요'],'입하':['오늘은 입하예요','여름의 문이 열렸어요'],'소만':['오늘은 소만이에요','초록이 가득 차오르는 때예요'],'망종':['오늘은 망종이에요','씨 뿌리는 때, 하시는 일 잘 자라길 바라요'],'하지':['오늘은 하지예요','일 년 중 낮이 가장 긴 날이에요'],'소서':['오늘은 소서예요','더위가 시작돼요. 물 자주 드세요'],'대서':['오늘은 대서예요','가장 더운 때예요. 한낮엔 쉬어 가세요'],'입추':['오늘은 입추예요','가을의 문턱이에요. 조금만 더 힘내세요'],'처서':['오늘은 처서예요','더위가 한풀 꺾이는 때예요'],'백로':['오늘은 백로예요','아침 이슬이 맺혀요. 겉옷 챙기세요'],'추분':['오늘은 추분이에요','낮과 밤이 같아지는 날, 가을이 깊어가요'],'한로':['오늘은 한로예요','찬 이슬 내리는 때, 감기 조심하세요'],'상강':['오늘은 상강이에요','서리 내리는 때, 단풍 구경 다녀오세요'],'입동':['오늘은 입동이에요','겨울의 시작이에요. 따뜻하게 지내세요'],'소설':['오늘은 소설이에요','첫눈 소식을 기다려봐요'],'대설':['오늘은 대설이에요','눈길 조심하고 포근하게 보내세요'],'동지':['오늘은 동지예요','팥죽 한 그릇으로 따뜻하게 보내세요']};
+function special(n){
+  var at=function(o){return new Date(n.getTime()+o*864e5).toISOString().slice(2,10).replace(/-/g,'')},nm=function(o){var m=DAYS.match(new RegExp(at(o)+'([^,]+)'));return m?m[1]:''},md=at(0).slice(2),t=nm(0);
+  if(t=='설날'||t=='추석')return NAME[t];
+  if(FIX[md])return FIX[md];
+  for(var o=-1;o<2;o+=2){if(nm(o)=='설날')return ['즐거운 설 연휴 보내세요!','오가는 길 안전 운전하세요','sun'];if(nm(o)=='추석')return ['즐거운 추석 연휴 보내세요!','오가는 길 안전 운전하세요','moon']}
+  if(t)return NAME[t];
+  if(md>='1226')return ['올 한 해 감사했습니다!','건강하고 따뜻한 연말 보내세요'];
+  if(md<='0107')return ['새해 복 많이 받으세요!','올해도 건강하고 좋은 일만 가득하세요','sun'];
+  return null;
+}
+function season(n){var m=n.getUTCMonth()+1;
+  return m>2&&m<6?['따뜻한 봄이에요!','꽃처럼 환한 하루 보내세요']:m>5&&m<9?['건강한 여름 보내세요!','물 자주 드시고 시원하게 지내세요']:m>8&&m<12?['선선한 가을이에요!','마음까지 넉넉한 하루 보내세요']:['따뜻한 겨울 보내세요!','건강 유의하시고 포근하게 지내세요'];
+}
+var NOW=new Date(Date.now()+324e5);
+function say(t){document.getElementById('wxT').textContent=t[0];document.getElementById('wxS').textContent=t[1];if(t[2])document.documentElement.classList.add('ic-'+t[2])}
+(function(){var c=document.documentElement.classList,k=NOW.toISOString().slice(5,10);if(k>='03-20'&&k<='04-30')c.add('fx-petal');if(k>='10-15'&&k<='11-20')c.add('fx-leaf');say(special(NOW)||season(NOW))})();
+/* 태아보험 주수 계산: 예정일 = 40주 0일, 태아특약 마감 = 22주 6일 */
+function dueText(due,today){
+  var D=864e5,t=Date.parse(today),d=280-Math.round((Date.parse(due)-t)/D);
+  if(!(d>=0))return ['아직 임신 전 날짜예요','엄마·아빠 보험을 먼저 점검하기 좋은 때예요'];
+  if(d>301)return ['예정일이 많이 지났어요','태어난 아이는 어린이보험으로 준비할 수 있어요'];
+  var f=function(n){var x=new Date(t+(n-d)*D);return (x.getUTCMonth()+1)+'월 '+x.getUTCDate()+'일'},w='지금 임신 '+Math.floor(d/7)+'주 '+d%7+'일';
+  if(d<77)return [w,'1차 기형아검사 시기('+f(77)+'부터)까지 '+(77-d)+'일 남았어요. 지금이 가장 좋은 때예요!','태아특약 마감은 '+f(160)+', '+(160-d)+'일 남았어요'];
+  if(d<160)return [w,'태아특약 마감 '+f(160)+'까지 '+(160-d)+'일 남았어요!',d<105?'1차 검사 전이라면 검사 전에 상담받아 보세요':d<147?'2차 검사 전이라면 검사 전에 서둘러 주세요':'이제 정말 얼마 안 남았어요'];
+  if(d==160)return [w,'오늘이 태아특약 마감일이에요!','지금 바로 하트를 눌러 물어보세요'];
+  return [w,'태아특약은 마감됐지만, 준비할 수 있는 보장이 있어요','하트를 눌러 물어보시면 남은 방법을 찾아드릴게요'];
+}
+document.getElementById('due').addEventListener('change',function(){
+  var r=document.getElementById('dueR');r.textContent='';if(!this.value)return;
+  dueText(this.value,new Date(Date.now()+324e5).toISOString().slice(0,10)).forEach(function(x,i){var e=document.createElement(i?'p':'b');e.textContent=x;r.appendChild(e)});
+});
 function wx(all){
-  var w=all[new Date(Date.now()+324e5).toISOString().slice(0,10)];if(!w)return;
+  var w=all[NOW.toISOString().slice(0,10)];if(!w)return;
   var lo=w.lo,hi=w.hi,has=function(v){return v!==null&&v!==undefined},t,c=document.documentElement.classList;
   if(w.kind=='snow')t=['오늘 눈 소식이 있어요!','길이 미끄러워요. 천천히 조심히 다니세요'];
   else if(w.kind=='rain')t=['오늘 비 소식이 있어요!','우산 챙기시고 빗길 조심하세요'];
@@ -3121,12 +3230,12 @@ function wx(all){
   else if(has(lo)&&lo<=0||has(hi)&&hi<=5)t=['오늘 추워요!','따뜻하게 입고 건강 유의하세요'];
   else if(has(hi)&&hi>=28)t=['오늘 더워요!','시원한 물 자주 챙겨 드세요'];
   else if(has(lo)&&has(hi)&&hi-lo>=12)t=['아침저녁 기온 차가 커요!','겉옷 하나 챙겨 나가세요'];
-  else if(has(lo)&&lo<=8)t=['오늘 쌀쌀해요!','겉옷 챙기시고 감기 조심하세요'];
-  else if(w.kind=='clear')t=['오늘 날씨 참 좋아요!','잠깐이라도 햇볕 쬐며 걸어보세요'];
-  else t=['오늘은 구름이 많아요!','마음만은 맑은 하루 보내세요'];
+  else if(has(hi)&&hi<=13)t=['오늘 쌀쌀해요!','겉옷 챙기시고 감기 조심하세요'];
+  else if(w.kind=='clear')t=['오늘 날씨 참 좋아요!',season(NOW)[1]];
+  else t=season(NOW);
   c.add('wx-'+w.kind);if(has(hi)&&hi>=28&&w.kind!='rain')c.add('wx-hot');
-  document.getElementById('wxT').textContent=t[0];document.getElementById('wxS').textContent=t[1];
-  document.getElementById('wxN').textContent='서울 '+(has(lo)?'최저 '+lo+'° · ':'')+(has(hi)?'최고 '+hi+'° · ':'')+'기상청 예보';
+  var sp=special(NOW);if(!sp)say(t);
+  document.getElementById('wxN').textContent=(sp&&w.kind=='snow'?'눈 소식 · ':sp&&w.kind=='rain'?'비 소식 · ':'')+'서울 '+(has(lo)?'최저 '+lo+'° · ':'')+(has(hi)?'최고 '+hi+'° · ':'')+'기상청';
 }
 fetch('https://raw.githubusercontent.com/dancer100432-creator/fc-card/main/weather.json').then(function(r){return r.json()}).then(wx).catch(function(){});
 fetch('https://raw.githubusercontent.com/dancer100432-creator/fc-card/main/market.json').then(function(r){return r.json()}).then(function(d){

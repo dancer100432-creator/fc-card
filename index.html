@@ -197,14 +197,19 @@ ul.pts li b{display:block;background:none;font-size:19px;color:#ffd166}ul.pts li
 .nar b,.nar span,.nar i{display:block;font-style:normal;line-height:1.45}.nar b{font-size:13px}.nar span{font-size:15.5px;font-weight:700}.nar i{font-size:13px}
 .hero .horn .tip{margin:0;padding-top:10px;border-top:1px solid #34557c}
 @media(prefers-reduced-motion:reduce){.horn h2 span{animation:none}}
-/* 산타 인사: 12월 1~25일은 크리스마스, 12월 26일~1월 31일은 한파 인사 */
+/* 맨 위 인사: 매일 기상청 예보로 바뀐다. 산타는 12~1월 */
 .xmas,.snow{display:none}
 .is-xmas .xmas{display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 14px 10px;background:#a8202b;color:#fff;position:relative;text-align:left}
 .xmas svg{width:62px;height:62px;flex:none}
 .xmas b{display:block;font-size:20px;line-height:1.3}.xmas span{font-size:14.5px}
-.xmas .cd,.is-cold .xmas .xm{display:none}.is-cold .xmas .cd{display:block}.is-cold .xmas{background:#1f4a7c;word-break:keep-all}
+.xmas small{display:block;margin-top:4px;font-size:13.5px;opacity:.92}.xmas small:empty{display:none}.is-cold .xmas{background:#1f4a7c;word-break:keep-all}
 .xmas::before{content:"";position:absolute;inset:4px 0 auto;height:10px;background:radial-gradient(circle at 12px 5px,#ffd166 4px,#0000 5px) 0 0/72px 10px,radial-gradient(circle at 36px 5px,#7be08f 4px,#0000 5px) 0 0/72px 10px,radial-gradient(circle at 60px 5px,#fff 4px,#0000 5px) 0 0/72px 10px;animation:glow 1.8s ease-in-out infinite}
 @keyframes glow{50%{opacity:.45}}
+.xmas .wi,.is-mild .xmas .wi~svg,.wi>*{display:none}.is-mild .xmas .wi{display:block}
+.wx-clear .w-clear,.wx-cloud .w-cl,.wx-rain .w-cl,.wx-rain .w-rain,.wx-snow .w-cl,.wx-snow .w-snow,html:not([class*="wx-"]) .w-clear{display:inline}
+.is-mild .xmas::before,.is-mild:not(.wx-rain):not(.wx-snow) .snow{display:none!important}
+.wx-hot .xmas{background:#a8451a}.wx-rain.is-cold .xmas{background:#2b4a63}
+.wx-rain .snow i{font-size:0!important;width:2px;height:18px;border-radius:2px;background:#a9d4ff}
 .is-xmas .snow{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .snow i{position:absolute;top:-20px;font-style:normal;color:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(24px,1100px) rotate(200deg)}}
@@ -295,9 +300,9 @@ footer p{margin:4px 0}
 <body>
 
 <header id="top" class="hero">
-  <script>{const d=new Date(Date.now()+324e5);const m=d.getUTCMonth(),x=m==11&&d.getUTCDate()<26;if(m==11||m==0)document.documentElement.classList.add('is-xmas');if(!x)document.documentElement.classList.add('is-cold')}</script>
+  <script>{const c=document.documentElement.classList,d=new Date(Date.now()+324e5),m=d.getUTCMonth();c.add('is-xmas','is-cold');if(m!=11&&m!=0)c.add('is-mild')}</script>
   <div class="snow" aria-hidden="true"><i style="left:4%;font-size:13px;animation-duration:15s;animation-delay:-2s">❄</i><i style="left:16%;font-size:18px;animation-duration:19s;animation-delay:-9s">❄</i><i style="left:29%;font-size:11px;animation-duration:13s;animation-delay:-6s">❄</i><i style="left:42%;font-size:15px;animation-duration:17s;animation-delay:-14s">❄</i><i style="left:55%;font-size:12px;animation-duration:14s;animation-delay:-1s">❄</i><i style="left:67%;font-size:19px;animation-duration:20s;animation-delay:-11s">❄</i><i style="left:80%;font-size:13px;animation-duration:16s;animation-delay:-7s">❄</i><i style="left:93%;font-size:16px;animation-duration:18s;animation-delay:-4s">❄</i></div>
-  <div class="xmas"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="17" fill="#fff"/><circle cx="32" cy="34" r="12" fill="#ffd9c2"/><path d="M16 27C18 12 30 5 41 8c8 2 12 9 13 17l-5-4-1 6z" fill="#e8323c"/><rect x="13" y="23" width="38" height="8" rx="4" fill="#fff"/><circle cx="54" cy="27" r="5" fill="#fff"/><circle cx="27" cy="36" r="1.8" fill="#222"/><circle cx="37" cy="36" r="1.8" fill="#222"/><circle cx="23" cy="40" r="2.2" fill="#ff9d8f"/><circle cx="41" cy="40" r="2.2" fill="#ff9d8f"/><path d="M20 43c4-3 9-4 12-1 3-3 8-2 12 1-1 9-6 14-12 14s-11-5-12-14z" fill="#fff"/><circle cx="32" cy="39.500" r="2.300" fill="#f08a7a"/><path d="M29 46q3 3 6 0" fill="none" stroke="#c0392b" stroke-width="1.600" stroke-linecap="round"/></svg><div class="xm"><b>메리 크리스마스!</b><span>고객님, 따뜻하고 건강한 연말 보내세요</span></div><div class="cd"><b>날씨가 너무 추워요! </b><span>따뜻하게 입고 건강 유의하세요 </span></div></div>
+  <div class="xmas"><svg class="wi" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="w-clear" stroke="#ffd166"><circle cx="32" cy="32" r="11" fill="#ffd166"/><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/></g><path class="w-cl" d="M19 42a10 10 0 0 1 1-20 14 14 0 0 1 27 3 9 9 0 0 1-1 17z"/><path class="w-rain" stroke="#9fd0ff" d="M23 49l-3 7M34 49l-3 7M45 49l-3 7"/><path class="w-snow" d="M22 52h.1M32 56h.1M42 52h.1" stroke-width="5"/></svg><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="17" fill="#fff"/><circle cx="32" cy="34" r="12" fill="#ffd9c2"/><path d="M16 27C18 12 30 5 41 8c8 2 12 9 13 17l-5-4-1 6z" fill="#e8323c"/><rect x="13" y="23" width="38" height="8" rx="4" fill="#fff"/><circle cx="54" cy="27" r="5" fill="#fff"/><circle cx="27" cy="36" r="1.8" fill="#222"/><circle cx="37" cy="36" r="1.8" fill="#222"/><circle cx="23" cy="40" r="2.2" fill="#ff9d8f"/><circle cx="41" cy="40" r="2.2" fill="#ff9d8f"/><path d="M20 43c4-3 9-4 12-1 3-3 8-2 12 1-1 9-6 14-12 14s-11-5-12-14z" fill="#fff"/><circle cx="32" cy="39.500" r="2.300" fill="#f08a7a"/><path d="M29 46q3 3 6 0" fill="none" stroke="#c0392b" stroke-width="1.600" stroke-linecap="round"/></svg><div class="cd"><b id="wxT">오늘도 반가워요!</b><span id="wxS">건강한 하루 보내세요</span><small id="wxN"></small></div></div>
   <div class="split">
     <div class="mv"><video src="magic.mp4" poster="magic.jpg" width="720" height="1280" muted loop playsinline preload="auto" aria-label="보험예술가 박상희 FC 소개 영상. 가슴에서 보험 카드를 꺼내고, 고객님이 보험으로 손해 보는 일 없도록 유익한 정보를 정리해 두었다고 인사합니다."></video><button type="button">소리 켜기</button></div>
     <div class="info">
@@ -3106,6 +3111,24 @@ footer p{margin:4px 0}
 </script>
 <script>
 /* 매일 바뀌는 시장 숫자. 못 받아 오면 위에 적힌 날짜의 숫자가 그대로 보임 */
+function wx(all){
+  var w=all[new Date(Date.now()+324e5).toISOString().slice(0,10)];if(!w)return;
+  var lo=w.lo,hi=w.hi,has=function(v){return v!==null&&v!==undefined},t,c=document.documentElement.classList;
+  if(w.kind=='snow')t=['오늘 눈 소식이 있어요!','길이 미끄러워요. 천천히 조심히 다니세요'];
+  else if(w.kind=='rain')t=['오늘 비 소식이 있어요!','우산 챙기시고 빗길 조심하세요'];
+  else if(has(hi)&&hi>=33)t=['오늘 정말 더워요!','물 자주 드시고 한낮에는 쉬어 가세요'];
+  else if(has(lo)&&lo<=-10)t=['오늘 정말 추워요!','따뜻하게 입고 빙판길 조심하세요'];
+  else if(has(lo)&&lo<=0||has(hi)&&hi<=5)t=['오늘 추워요!','따뜻하게 입고 건강 유의하세요'];
+  else if(has(hi)&&hi>=28)t=['오늘 더워요!','시원한 물 자주 챙겨 드세요'];
+  else if(has(lo)&&has(hi)&&hi-lo>=12)t=['아침저녁 기온 차가 커요!','겉옷 하나 챙겨 나가세요'];
+  else if(has(lo)&&lo<=8)t=['오늘 쌀쌀해요!','겉옷 챙기시고 감기 조심하세요'];
+  else if(w.kind=='clear')t=['오늘 날씨 참 좋아요!','잠깐이라도 햇볕 쬐며 걸어보세요'];
+  else t=['오늘은 구름이 많아요!','마음만은 맑은 하루 보내세요'];
+  c.add('wx-'+w.kind);if(has(hi)&&hi>=28&&w.kind!='rain')c.add('wx-hot');
+  document.getElementById('wxT').textContent=t[0];document.getElementById('wxS').textContent=t[1];
+  document.getElementById('wxN').textContent='서울 '+(has(lo)?'최저 '+lo+'° · ':'')+(has(hi)?'최고 '+hi+'° · ':'')+'기상청 예보';
+}
+fetch('https://raw.githubusercontent.com/dancer100432-creator/fc-card/main/weather.json').then(function(r){return r.json()}).then(wx).catch(function(){});
 fetch('https://raw.githubusercontent.com/dancer100432-creator/fc-card/main/market.json').then(function(r){return r.json()}).then(function(d){
   var c=document.getElementById('market'),k=d.kospi,q=d.kosdaq,u=d.usd;
   function n(x,f){return x.toLocaleString('ko-KR',{minimumFractionDigits:f,maximumFractionDigits:f})}

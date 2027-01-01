@@ -12,12 +12,13 @@ look:S('<path d="M5 3h9l3 3v4M5 3v18h6"/><circle cx="15" cy="15" r="3.500"/><pat
 const det=(sec,re)=>[...document.querySelectorAll('#'+sec+' details:not(.sec)')].find(d=>re.test(d.querySelector('summary').textContent));
 /* [이름, 묶음, 그림, 갈 곳, 한 줄 설명, 찾는 말, 첫 화면에 둘지] 갈 곳: 화면 이름 / 함수(그 화면 안의 칸) / 주소 */
 const A=[
+['추천 보험','ins',own('pick'),'pick','제 가족에게도 권하고 싶은 보험','추천 밸런스핏 리바운드 더블플랜 원더풀 종신',1],
+['종신 보험','ins',I.house,'whole','살아서도 쓰는 종신보험','종신 사망 연금전환 상속 생활비',1],
 ['연금 계산기','money',I.calc,'calc','내 연금, 매달 얼마인지 바로 계산','연금 노후 계산 원더라이프 적금',1],
+['함께 일해요','more',own('join'),'join','설계사 되는 방법','설계사 입사 취업 교육 지원금 일 채용',1],
 ['ONE더라이프 연금','money',I.pig,()=>$('#oneyk'),'20년간 해마다 7%씩, 그 뒤로 5%씩','연금 노후 원더라이프 적금 7%',1],
 ['보험 신문고','news',I.horn,'horn','곧 바뀌는 것 먼저 알려드려요','소식 뉴스 개정 변경 신문',1],
 ['오늘의 소식','news',I.news,'today','내 돈에 영향을 주는 소식','뉴스 코스피 환율 주식 시장 오늘',1],
-['추천 보험','ins',own('pick'),'pick','제 가족에게도 권하고 싶은 보험','추천 밸런스핏 리바운드 더블플랜 원더풀 종신',1],
-['종신 보험','ins',I.house,'whole','살아서도 쓰는 종신보험','종신 사망 연금전환 상속 생활비',1],
 ['상황별 종신','ins',own('fit'),'fit','부모님 · 가장 · 큰 병','종신 납입면제 가장 부모님',0],
 ['암·뇌·심장','ins',own('life'),'life','꼭 필요한 보장만 쉽게','암 뇌 심장 진단비 주요치료비 건강 생명보험 항암',1],
 ['실손·자동차','ins',own('nonlife'),'nonlife','실손 · 운전자 · 화재 · 펫','실손 실비 자동차 운전자 화재 펫 강아지 고양이 유병자 손해보험',1],
@@ -36,7 +37,6 @@ const A=[
 ['카톡 청구','claim',I.chat,()=>det('claim',/카톡으로/),'앱 없이 카카오톡에서','카톡 카카오톡 청구 병원비',0],
 ['가족이 떠났을 때','claim',own('family'),'family','기한별로 챙길 일','사망 상속 상속포기 사망신고 장례',0],
 ['헬스케어','more',own('health'),'health','병원 예약부터 간병인까지','헬스케어 건강 병원예약 명의 간병인 상담 검진 유전자',1],
-['함께 일해요','more',own('join'),'join','설계사 되는 방법','설계사 입사 취업 교육 지원금 일 채용',1],
 ['금융교육','more',I.book,()=>$('#edu'),'내 나이에 맞는 무료 강의','교육 강의 신용 대출 공부',0],
 ['박상희 FC 소개','more',I.me,'me','보험예술가의 인사 영상','박상희 소개 영상 설계사',0],
 ['카톡 상담','more',I.chat,KT,'편하게 물어보세요','상담 카톡 문의 전화 질문',0],
@@ -65,11 +65,13 @@ const apps=home.querySelector('.apps');A.forEach(a=>{a.e=tile(a);if(!a[6])a.e.cl
 /* 첫 화면 맨 위: 소개와 버튼 세 개. 원래 칸을 옮겨 오고, 소개 화면에는 같은 내용을 남김 */
 const info=$('.split .info');info.after(info.cloneNode(true));home.prepend(info);
 const who=mk('button',{type:'button',class:'who','aria-label':'인사 영상 보기'},'<img src="magic.jpg" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i>');who.onclick=()=>show('me');info.prepend(who);
-/* 첫 화면 소식 두 칸: 신문고와 오늘의 소식 제목이 차례로 바뀜. 제목은 본문에서 그때그때 읽음 */
+/* 첫 화면 소식 두 칸: 신문고와 오늘의 소식이 제목·요약째 번갈아 바뀜. 본문에서 그때그때 읽고, 누르면 그 소식이 열림 */
 const nw=mk('div',{id:'nw'});info.after(nw);
-const nws=[['horn','보험 신문고',I.horn,'.hornw summary strong'],['today','오늘의 소식',I.news,'#today h3']].map(([v,t,ic,q],i)=>{const b=mk('button',{type:'button'},'<span>'+ic+t+'</span><b></b>'),h=b.querySelector('b');b.onclick=()=>show(v);nw.append(b);let n=0;
-  return()=>{const L=[...document.querySelectorAll(q)].filter(e=>!e.closest('[hidden],#hornnews')).map(e=>e.innerHTML.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);if(!L.length)return;h.innerHTML=L[n++%L.length];h.style.animation='none';h.offsetWidth;h.style.animation=''}});
-nws.forEach(f=>f());if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(cur=='home'&&!document.hidden&&!B.classList.contains('find'))nws.forEach(f=>f())},5000);
+const nws=[['보험 신문고',I.horn,'.hornw details','summary strong','em'],['오늘의 소식',I.news,'#today .card','h3','.tag']].map(([t,ic,q,hq,tq],i)=>{const b=mk('button',{type:'button',class:i?'paper':'alarm'},'<span>'+ic+t+'<i></i></span><div><em></em><b></b><p></p></div>'),d=b.lastChild;nw.append(b);let n=0,now;b.onclick=()=>goTo(now);
+  const clean=e=>e?e.innerHTML.replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/ ([.,!?)])/g,'$1').trim():'';
+  return()=>{const L=[...document.querySelectorAll(q)].filter(e=>!e.closest('[hidden],#hornnews'));if(!L.length)return b.remove();now=L[n%L.length];b.querySelector('i').textContent=n%L.length+1+' / '+L.length;n++;
+    d.children[0].textContent=clean(now.querySelector(tq));d.children[1].innerHTML=clean(now.querySelector(hq));d.children[2].innerHTML=clean([...now.children].find(x=>x.tagName=='P'));b.classList.remove('sm');d.style.animation='none';if(d.getBoundingClientRect().bottom>b.getBoundingClientRect().bottom-8)b.classList.add('sm');d.style.animation=''}});
+nws.forEach(f=>f());if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let k=0;setInterval(()=>{if(cur=='home'&&!document.hidden&&!B.classList.contains('find'))nws[k++%2]()},4000)}
 const menu=mk('div',{id:'menu'});head.after(menu);for(const g in G){T['m-'+g]=G[g][1];put('m-'+g,menu)}
 const calc=mk('iframe',{id:'calc',title:'연금 계산기',allow:'web-share; clipboard-write'});menu.after(calc);put('calc',calc);
 calc.onload=()=>{try{calc.contentDocument.querySelectorAll('a[href^=http]').forEach(a=>{a.target='_blank';a.rel='noopener'})}catch(e){}};

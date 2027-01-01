@@ -12,10 +12,10 @@ look:S('<path d="M5 3h9l3 3v4M5 3v18h6"/><circle cx="15" cy="15" r="3.500"/><pat
 const det=(sec,re)=>[...document.querySelectorAll('#'+sec+' details:not(.sec)')].find(d=>re.test(d.querySelector('summary').textContent));
 /* [이름, 묶음, 그림, 갈 곳, 한 줄 설명, 찾는 말, 첫 화면에 둘지] 갈 곳: 화면 이름 / 함수(그 화면 안의 칸) / 주소 */
 const A=[
-['보험 신문고','news',I.horn,'horn','곧 바뀌는 것 먼저 알려드려요','소식 뉴스 개정 변경 신문',1],
-['오늘의 소식','news',I.news,'today','내 돈에 영향을 주는 소식','뉴스 코스피 환율 주식 시장 오늘',1],
 ['연금 계산기','money',I.calc,'calc','내 연금, 매달 얼마인지 바로 계산','연금 노후 계산 원더라이프 적금',1],
 ['ONE더라이프 연금','money',I.pig,()=>$('#oneyk'),'20년간 해마다 7%씩, 그 뒤로 5%씩','연금 노후 원더라이프 적금 7%',1],
+['보험 신문고','news',I.horn,'horn','곧 바뀌는 것 먼저 알려드려요','소식 뉴스 개정 변경 신문',1],
+['오늘의 소식','news',I.news,'today','내 돈에 영향을 주는 소식','뉴스 코스피 환율 주식 시장 오늘',1],
 ['추천 보험','ins',own('pick'),'pick','제 가족에게도 권하고 싶은 보험','추천 밸런스핏 리바운드 더블플랜 원더풀 종신',1],
 ['종신 보험','ins',I.house,'whole','살아서도 쓰는 종신보험','종신 사망 연금전환 상속 생활비',1],
 ['상황별 종신','ins',own('fit'),'fit','부모님 · 가장 · 큰 병','종신 납입면제 가장 부모님',0],
@@ -57,13 +57,14 @@ const head=$('#top');put('pen',$('.pen'));put('horn',$('.hornw'));put('me',$('.s
 const pen=$('.pen'),tx=(e,s)=>{const x=e&&e.querySelector(s);return x?x.innerHTML.replace(/<br>/g,' ').replace(/<[^>]+>/g,''):''};
 const tile=(a,big)=>{const url=typeof a[3]=='string'&&/[/:]/.test(a[3]);const e=mk(url?'a':'button',url?{class:'ap','data-g':a[1],href:a[3],...(/^https/.test(a[3])?{target:'_blank',rel:'noopener'}:{})}:{class:'ap','data-g':a[1],type:'button'},'<i>'+a[2]+'</i>'+(big?'<span><b>'+a[0]+'</b>'+a[4]+'</span>':'<span>'+a[0]+'</span>'));
   if(!url)e.onclick=()=>typeof a[3]=='function'?goTo(a[3]()):show(a[3]);return e};
-const home=mk('div',{id:'home'},'<div class="me"><button type="button" class="who"><img src="magic.jpg" alt=""><span>보험예술가<strong>박상희 FC</strong>인사 영상 보기</span></button><a href="'+KT+'">상담하기</a></div>'
- +(pen?'<button type="button" id="ban"><em>이번 달</em><b>'+tx(pen,'h2')+'</b>'+tx(pen,'p')+' <strong>'+tx(pen,'strong')+'</strong><small>40세 남성 예시, 세금 전 · 눌러서 자세히 보기</small></button>':'')
+const home=mk('div',{id:'home'},''
  +'<div id="q" role="search">'+I.find+'<input type="search" enterkeyhint="search" autocomplete="off" placeholder="무엇이 궁금하세요?" aria-label="명함에서 찾기"><button type="button" hidden>지우기</button></div><div id="chips"></div>'
  +'<div class="apps"></div><div id="res" aria-live="polite"></div>');
 ($('.xmas')||head.firstChild).after(home);put('home',home);
 const apps=home.querySelector('.apps');A.forEach(a=>{a.e=tile(a);if(!a[6])a.e.classList.add('off');apps.append(a.e)});
-home.querySelector('.who').onclick=()=>show('me');if(pen)$('#ban').onclick=()=>show('pen');
+/* 첫 화면 맨 위: 소개와 버튼 세 개. 원래 칸을 옮겨 오고, 소개 화면에는 같은 내용을 남김 */
+const info=$('.split .info');info.after(info.cloneNode(true));home.prepend(info);
+const who=mk('button',{type:'button',class:'who','aria-label':'인사 영상 보기'},'<img src="magic.jpg" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i>');who.onclick=()=>show('me');info.prepend(who);
 const menu=mk('div',{id:'menu'});head.after(menu);for(const g in G){T['m-'+g]=G[g][1];put('m-'+g,menu)}
 const calc=mk('iframe',{id:'calc',title:'연금 계산기',allow:'web-share; clipboard-write'});menu.after(calc);put('calc',calc);
 calc.onload=()=>{try{calc.contentDocument.querySelectorAll('a[href^=http]').forEach(a=>{a.target='_blank';a.rel='noopener'})}catch(e){}};

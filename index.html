@@ -310,7 +310,7 @@ footer p{margin:4px 0}
 <!-- 앱 모양: app.css, app.js. 아래 내용은 예전처럼 고치면 앱 화면과 검색에 저절로 반영됨 -->
 <script>document.body.style.visibility="hidden";setTimeout(function(){document.body.style.visibility=""},3000)</script>
 <style>
-#intro{position:fixed;inset:0;z-index:9990;visibility:visible;background:#04122e;transition:opacity .9s ease,transform .9s ease;touch-action:none}
+#intro{position:fixed;inset:0 0 auto;z-index:9990;visibility:visible;height:100vh;height:100dvh;background:#000b2a;transition:opacity .9s ease,transform .9s ease;touch-action:none}
 #intro.bye{opacity:0;transform:scale(1.06);pointer-events:none}
 #intro video{display:block;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
 #intro button{position:absolute;min-height:50px;padding:0 20px;border:1.5px solid #ffd98acc;border-radius:99px;background:#071a33d9;color:#ffd98a;font:700 16px/1 "Noto Sans KR",sans-serif;cursor:pointer}
@@ -318,6 +318,7 @@ footer p{margin:4px 0}
 #intro .go{left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);min-width:190px;background:#ffd166;border-color:#ffd166;color:#0c2240}
 #intro button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 html.intro,html.intro body{overflow:hidden}
+@media(max-aspect-ratio:1/1) and (max-height:720px){#intro video{width:auto;max-width:100%;margin:auto;aspect-ratio:9/16;height:calc(100% - 62px - env(safe-area-inset-bottom));-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}#intro .go{bottom:calc(8px + env(safe-area-inset-bottom));min-height:46px}}
 </style>
 <div id="intro" role="dialog" aria-label="박상희 FC 인사 영상"><video src="magic.mp4" poster="magic.jpg" muted autoplay playsinline preload="auto"></video><button type="button" class="snd">소리 켜기</button><button type="button" class="go">바로 들어가기</button></div>
 <script>

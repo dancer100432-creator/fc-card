@@ -306,7 +306,33 @@ footer p{margin:4px 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body class="app">
+<!-- 앱 모양: app.css, app.js. 아래 내용은 예전처럼 고치면 앱 화면과 검색에 저절로 반영됨 -->
+<script>document.body.style.visibility="hidden";setTimeout(function(){document.body.style.visibility=""},3000)</script>
+<style>
+#intro{position:fixed;inset:0;z-index:9990;visibility:visible;background:#04122e;transition:opacity .9s ease,transform .9s ease;touch-action:none}
+#intro.bye{opacity:0;transform:scale(1.06);pointer-events:none}
+#intro video{display:block;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+#intro button{position:absolute;min-height:50px;padding:0 20px;border:1.5px solid #ffd98acc;border-radius:99px;background:#071a33d9;color:#ffd98a;font:700 16px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+#intro .snd{right:14px;top:calc(14px + env(safe-area-inset-top))}
+#intro .go{left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);min-width:190px;background:#ffd166;border-color:#ffd166;color:#0c2240}
+#intro button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html.intro,html.intro body{overflow:hidden}
+</style>
+<div id="intro" role="dialog" aria-label="박상희 FC 인사 영상"><video src="magic.mp4" poster="magic.jpg" muted autoplay playsinline preload="auto"></video><button type="button" class="snd">소리 켜기</button><button type="button" class="go">바로 들어가기</button></div>
+<script>
+/* 링크를 처음 열면 인사 영상, 끝나면 앱 화면. 새로고침이나 특정 화면으로 바로 온 경우엔 생략 */
+(function(){var n=document.getElementById('intro'),v=n.querySelector('video'),s=n.querySelector('.snd'),R=document.documentElement,seen=0,done=0,h=location.hash.slice(1);
+try{seen=sessionStorage.getItem('intro')}catch(e){}
+function end(){if(done)return;done=1;try{sessionStorage.setItem('intro','1')}catch(e){}v.muted=true;R.classList.remove('intro');n.classList.add('bye');setTimeout(function(){v.pause();n.remove()},950)}
+if(seen||h&&h!='home'||matchMedia('(prefers-reduced-motion:reduce)').matches){done=1;v.pause();v.removeAttribute('src');n.remove();return}
+R.classList.add('intro');v.onended=end;v.onerror=end;n.querySelector('.go').onclick=end;
+s.onclick=function(){v.muted=!v.muted;s.textContent=v.muted?'소리 켜기':'소리 끄기';if(!v.muted&&v.currentTime<9)v.currentTime=0;v.play().catch(function(){})};
+var p=v.play();if(p)p.catch(function(){});
+/* 영상이 안 나오면 6초 뒤 앱 화면으로 */
+setTimeout(function(){if(v.currentTime<.2)end()},6000)})();
+</script>
+
 
 <header id="top" class="hero">
   <script>{const c=document.documentElement.classList,d=new Date(Date.now()+324e5),m=d.getUTCMonth();c.add('is-xmas','is-cold');if(m!=11&&m!=0)c.add('is-mild')}</script>
@@ -3793,5 +3819,7 @@ if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=
 b.onclick=v.onclick=t;v.onended=()=>{q();go()};
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(e=>{if(e[0].isIntersecting)go();else{v.pause();q()}},{threshold:.2}).observe(v)}}
 </script>
+<link rel="stylesheet" href="app.css?v=1">
+<script src="app.js?v=1"></script>
 </body>
 </html>

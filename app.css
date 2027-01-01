@@ -53,6 +53,12 @@
 .apps .ap.beat i{animation:beat 1.8s ease-in-out infinite}.ap.beat span{color:#dccfff;font-weight:700}
 @keyframes beat{0%,50%,100%{transform:none;box-shadow:0 0 5px 0 #b79bff66}12%{transform:scale(1.1);box-shadow:0 0 22px 6px #b79bffcc}24%{transform:none}36%{transform:scale(1.07);box-shadow:0 0 18px 4px #b79bffaa}}
 @media(prefers-reduced-motion:reduce){.apps .ap.vip i,.apps .ap.vip i:after,.apps .ap.beat i{animation:none}}
+.apps .ap.hot i{background:linear-gradient(135deg,#ff5a3c,#ff9a2e 50%,#ff5a8a,#ff5a3c);background-size:300% 300%;color:#fff;animation:hot 2s linear infinite}.ap.hot span{color:#ffc24d;font-weight:700}
+.ap.hot i u{right:auto;left:50%;top:-8px;height:20px;line-height:20px;padding:0 8px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 0 0 2px #0c2240;z-index:1}
+.ap.hot i:before,.ap.hot i:after{content:"";position:absolute;width:18px;height:18px;background:#fff6c9;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:twk 1.3s ease-in-out infinite}.ap.hot i:before{left:-9px;bottom:2px}.ap.hot i:after{right:-9px;bottom:20px;animation-delay:-.65s}
+@keyframes hot{0%,100%{background-position:0 0;box-shadow:0 0 10px 2px #ff8a3c99}25%{transform:scale(1.07)}50%{background-position:100% 100%;box-shadow:0 0 26px 8px #ffc24dcc;transform:none}75%{transform:scale(1.07)}}
+@keyframes twk{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.apps .ap.hot i,.ap.hot i:before,.ap.hot i:after{animation:none}}
 .find .ap.again{display:none}
 .ap i u{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:#e0314a;color:#fff;font:700 12px/22px sans-serif;text-decoration:none}
 .ap:active i{transform:scale(.92)}

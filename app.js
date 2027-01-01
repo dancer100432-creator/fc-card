@@ -64,7 +64,7 @@ const home=mk('div',{id:'home'},''
 const apps=home.querySelector('.apps');/* 첫 화면 아이콘 순서. 한 줄에 네 개, 줄마다 색이 다름. 헬스케어는 두 번 나옴 */
 const ROW=['추천 보험','가입 전 준비','보험금 청구','VIP 경영인','종신 보험','변액 보험','ONE더라이프 연금','헬스케어','암·뇌·심장','실손·자동차','태아·어린이','간병·치매','퇴직 가이드','ISA·IRP','직장인 세금','사장님 세금','헬스케어','연금 계산기','놓친 보험금','함께 일해요'];
 A.forEach(a=>{a.e=tile(a);a[6]=ROW.includes(a[0]);if(!a[6])a.e.classList.add('off')});
-ROW.forEach((n,i)=>{const a=A.find(a=>a[0]==n);if(!a)return;const again=ROW.lastIndexOf(n)!=i,e=again?tile(a):a.e;if(again)e.classList.add('again');e.dataset.r=(i>>2)+1;if(i==6)e.lastChild.textContent='ONE더라이프';if(i==3)e.classList.add('vip');if(i==16)e.classList.add('beat');apps.append(e)});
+ROW.forEach((n,i)=>{const a=A.find(a=>a[0]==n);if(!a)return;const again=ROW.lastIndexOf(n)!=i,e=again?tile(a):a.e;if(again)e.classList.add('again');e.dataset.r=(i>>2)+1;if(i==6){e.lastChild.textContent='ONE더라이프';/* 1월 추천: 2월 1일이 되면 저절로 사라짐 */if(Date.now()<Date.parse('2027-02-01T00:00+09:00')){e.classList.add('hot');e.firstChild.append(mk('u',{},'1월 추천'))}}if(i==3)e.classList.add('vip');if(i==16)e.classList.add('beat');apps.append(e)});
 A.forEach(a=>{if(!a[6])apps.append(a.e)});
 /* 첫 화면 맨 위: 소개와 버튼 세 개. 원래 칸을 옮겨 오고, 소개 화면에는 같은 내용을 남김 */
 const info=$('.split .info');info.after(info.cloneNode(true));home.prepend(info);

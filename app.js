@@ -65,6 +65,11 @@ const apps=home.querySelector('.apps');A.forEach(a=>{a.e=tile(a);if(!a[6])a.e.cl
 /* 첫 화면 맨 위: 소개와 버튼 세 개. 원래 칸을 옮겨 오고, 소개 화면에는 같은 내용을 남김 */
 const info=$('.split .info');info.after(info.cloneNode(true));home.prepend(info);
 const who=mk('button',{type:'button',class:'who','aria-label':'인사 영상 보기'},'<img src="magic.jpg" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i>');who.onclick=()=>show('me');info.prepend(who);
+/* 첫 화면 소식 두 칸: 신문고와 오늘의 소식 제목이 차례로 바뀜. 제목은 본문에서 그때그때 읽음 */
+const nw=mk('div',{id:'nw'});info.after(nw);
+const nws=[['horn','보험 신문고',I.horn,'.hornw summary strong'],['today','오늘의 소식',I.news,'#today h3']].map(([v,t,ic,q],i)=>{const b=mk('button',{type:'button'},'<span>'+ic+t+'</span><b></b>'),h=b.querySelector('b');b.onclick=()=>show(v);nw.append(b);let n=0;
+  return()=>{const L=[...document.querySelectorAll(q)].filter(e=>!e.closest('[hidden],#hornnews')).map(e=>e.innerHTML.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);if(!L.length)return;h.innerHTML=L[n++%L.length];h.style.animation='none';h.offsetWidth;h.style.animation=''}});
+nws.forEach(f=>f());if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(cur=='home'&&!document.hidden&&!B.classList.contains('find'))nws.forEach(f=>f())},5000);
 const menu=mk('div',{id:'menu'});head.after(menu);for(const g in G){T['m-'+g]=G[g][1];put('m-'+g,menu)}
 const calc=mk('iframe',{id:'calc',title:'연금 계산기',allow:'web-share; clipboard-write'});menu.after(calc);put('calc',calc);
 calc.onload=()=>{try{calc.contentDocument.querySelectorAll('a[href^=http]').forEach(a=>{a.target='_blank';a.rel='noopener'})}catch(e){}};

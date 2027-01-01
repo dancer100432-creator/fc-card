@@ -47,6 +47,13 @@
 .ap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;text-decoration:none;text-align:center;transition:opacity .25s;word-break:keep-all}
 .ap i{position:relative;display:block;width:60px;height:60px;padding:15px;border-radius:18px;background:#24507f;color:#fff;transition:background .25s,color .25s,transform .25s}
 .ap[data-g=news] i{background:#ff7a3d;color:#0c2240}.ap[data-g=money] i{background:#8a6414}.ap[data-g=claim] i{background:#0f6f83}.ap[data-g=more] i{background:#3c4a78}
+.apps .ap[data-r="1"] i{background:#c8502a;color:#fff}.apps .ap[data-r="2"] i{background:#2a63b0;color:#fff}.apps .ap[data-r="3"] i{background:#0d7a80;color:#fff}.apps .ap[data-r="4"] i{background:#94690f;color:#fff}.apps .ap[data-r="5"] i{background:#6c4fb5;color:#fff}
+.apps .ap.vip i{overflow:hidden;background:linear-gradient(135deg,#ffe9a8,#e2ac3c 55%,#fff0bd);color:#3a2600;animation:vip 2.6s ease-in-out infinite}.apps .ap.vip i:after{content:"";position:absolute;inset:-20% auto -20% -70%;width:45%;background:linear-gradient(90deg,#fff0,#fffd,#fff0);transform:skewX(-18deg);animation:shine 2.6s ease-in-out infinite}.ap.vip span{color:#ffd976;font-weight:700}
+@keyframes vip{0%,100%{box-shadow:0 0 6px 0 #ffd16677}50%{box-shadow:0 0 20px 5px #ffd166bb}}@keyframes shine{0%,25%{left:-70%}75%,100%{left:130%}}
+.apps .ap.beat i{animation:beat 1.8s ease-in-out infinite}.ap.beat span{color:#dccfff;font-weight:700}
+@keyframes beat{0%,50%,100%{transform:none;box-shadow:0 0 5px 0 #b79bff66}12%{transform:scale(1.1);box-shadow:0 0 22px 6px #b79bffcc}24%{transform:none}36%{transform:scale(1.07);box-shadow:0 0 18px 4px #b79bffaa}}
+@media(prefers-reduced-motion:reduce){.apps .ap.vip i,.apps .ap.vip i:after,.apps .ap.beat i{animation:none}}
+.find .ap.again{display:none}
 .ap i u{position:absolute;right:-6px;top:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:#e0314a;color:#fff;font:700 12px/22px sans-serif;text-decoration:none}
 .ap:active i{transform:scale(.92)}
 .app button:focus-visible,.ap:focus-visible,.who:focus-visible{outline:3px solid var(--gold);outline-offset:3px}

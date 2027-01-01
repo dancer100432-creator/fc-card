@@ -61,7 +61,11 @@ const home=mk('div',{id:'home'},''
  +'<div id="q" role="search">'+I.find+'<input type="search" enterkeyhint="search" autocomplete="off" placeholder="무엇이 궁금하세요?" aria-label="명함에서 찾기"><button type="button" hidden>지우기</button></div><div id="chips"></div>'
  +'<div class="apps"></div><div id="res" aria-live="polite"></div>');
 ($('.xmas')||head.firstChild).after(home);put('home',home);
-const apps=home.querySelector('.apps');A.forEach(a=>{a.e=tile(a);if(!a[6])a.e.classList.add('off');apps.append(a.e)});
+const apps=home.querySelector('.apps');/* 첫 화면 아이콘 순서. 한 줄에 네 개, 줄마다 색이 다름. 헬스케어는 두 번 나옴 */
+const ROW=['추천 보험','가입 전 준비','보험금 청구','VIP 경영인','종신 보험','변액 보험','ONE더라이프 연금','헬스케어','암·뇌·심장','실손·자동차','태아·어린이','간병·치매','퇴직 가이드','ISA·IRP','직장인 세금','사장님 세금','헬스케어','연금 계산기','놓친 보험금','함께 일해요'];
+A.forEach(a=>{a.e=tile(a);a[6]=ROW.includes(a[0]);if(!a[6])a.e.classList.add('off')});
+ROW.forEach((n,i)=>{const a=A.find(a=>a[0]==n);if(!a)return;const again=ROW.lastIndexOf(n)!=i,e=again?tile(a):a.e;if(again)e.classList.add('again');e.dataset.r=(i>>2)+1;if(i==6)e.lastChild.textContent='ONE더라이프';if(i==3)e.classList.add('vip');if(i==16)e.classList.add('beat');apps.append(e)});
+A.forEach(a=>{if(!a[6])apps.append(a.e)});
 /* 첫 화면 맨 위: 소개와 버튼 세 개. 원래 칸을 옮겨 오고, 소개 화면에는 같은 내용을 남김 */
 const info=$('.split .info');info.after(info.cloneNode(true));home.prepend(info);
 const who=mk('button',{type:'button',class:'who','aria-label':'인사 영상 보기'},'<img src="magic.jpg" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i>');who.onclick=()=>show('me');info.prepend(who);

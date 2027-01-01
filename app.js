@@ -89,9 +89,9 @@ function draw(v,y){if(!V[v])v='home';cur=v;B.dataset.v=v;const on=new Set(V[v]);
 function show(v,el){if(v==cur&&!el)return scrollTo({top:0,behavior:'smooth'});if(v!=cur){pos[cur]=scrollY;trail.push(cur);try{history.pushState({v,tr:trail},'','#'+v)}catch(e){}V[v].forEach(e=>e.querySelectorAll('details[open]').forEach(d=>d.open=false));draw(v)}if(el)light(el)}
 function light(el){for(let e=el;e;e=e.parentElement)if(e.tagName=='DETAILS')e.open=true;
   const to=()=>scrollTo({top:scrollY+el.getBoundingClientRect().top-(68),behavior:'instant'});to();setTimeout(to,60);el.classList.remove('here');void el.offsetWidth;el.classList.add('here');setTimeout(()=>el.classList.remove('here'),2700)}
-function goTo(el){if(!el)return;const v=Object.keys(V).find(k=>k!='home'&&k[1]!='-'&&V[k].some(e=>e.contains(el)));if(v)show(v,V[v].includes(el)?null:el)}
+function goTo(el){if(!el)return;const v=Object.keys(V).find(k=>k!='home'&&k[1]!='-'&&V[k].some(e=>e.contains(el)));if(!v)return;/* 같은 화면 안에서 옮겨 갈 때도 뒤로 누르면 보던 자리로 */if(v==cur){pos[v]=scrollY;try{history.replaceState({...history.state,y:scrollY},'');trail.push(v);history.pushState({v,tr:trail},'','#'+v)}catch(e){}}show(v,V[v].includes(el)?null:el)}
 try{history.scrollRestoration='manual';if(!history.state||!history.state.tr)history.replaceState({v:'home',tr:[]},'',location.href)}catch(e){}
-addEventListener('popstate',e=>{const s=e.state&&e.state.tr?e.state:{v:'home',tr:[]};trail=[...s.tr];pos[cur]=scrollY;draw(s.v,pos[s.v])});
+addEventListener('popstate',e=>{const s=e.state&&e.state.tr?e.state:{v:'home',tr:[]};trail=[...s.tr];if(s.v!=cur)pos[cur]=scrollY;draw(s.v,s.y!=null&&s.v==cur?s.y:pos[s.v])});
 /* 브라우저 기록이 막힌 곳(카톡 안 등)에서도 뒤로 가기가 되게, 잠깐 기다려 안 바뀌면 직접 옮김 */
 function back(){const was=cur,to=trail[trail.length-1]||'home';if(was=='home')return;let ok=0;const f=()=>{ok=1};addEventListener('popstate',f,{once:true});
   if(trail.length)try{history.back()}catch(e){}

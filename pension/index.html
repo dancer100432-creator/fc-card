@@ -43,7 +43,7 @@ label.t small{margin-left:4px;font-size:14px;font-weight:500;color:var(--gold)}
 .t10{margin-bottom:12px;padding:16px 14px 8px}.t10 h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:20px;color:var(--gold)}.t10 h3 small{font-size:14.5px;font-weight:500;color:#fff}
 table{width:100%;border-collapse:collapse;margin-top:8px}th,td{padding:10px 2px;text-align:right;border-top:1px solid #ffffff1f;font-size:16px;white-space:nowrap}th{font-size:13.5px;font-weight:500;color:var(--soft)}tr>:first-child{text-align:left}td b{font-size:17.5px;color:var(--hot)}td small{display:block;font-size:13px;color:var(--soft)}td.no{color:var(--soft);font-size:14.5px;white-space:normal}
 .how{margin:0;padding:4px 16px;list-style:none;border-radius:20px;background:var(--box)}.how li{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:13px 0;border-top:1px solid #ffffff1f;color:#fff;font-size:16px;line-height:1.45}.how li:first-child{border:0}.how small{display:block;color:var(--soft);font-size:13.5px}.how li>b{flex:none;font-size:18px;color:var(--gold)}.how .end>b{font-size:21px;color:var(--hot)}
-.e td{font-size:15.5px}.e td b{font-size:16.5px}.e th{line-height:1.35}
+.e td{font-size:15.5px}.e td b{font-size:16.5px}.e th{line-height:1.35}.w td,.w th{white-space:normal;word-break:keep-all}.w td{font-size:14.5px}.w td b{font-size:15px}
 .tip{padding:14px 16px;border-radius:16px;background:var(--ivory);color:#23364d;font-size:16px}.tip b{color:#c2410c}
 .back{margin-top:14px;font-size:18px;text-align:center}.back small{display:block;margin-top:6px;font-size:15px;color:#ffd9bf}.back b{display:block;font-size:30px;color:var(--hot)}
 ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}li{margin:5px 0}li b{color:#fff}
@@ -75,6 +75,11 @@ ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}li{margi
   <h2>한눈에 비교해 보세요</h2>
   <p id="cmpt"></p>
   <div id="cmp"></div>
+
+  <h2>일찍 받을까, 늦게 받을까?</h2>
+  <p id="whent"></p>
+  <div class="box t10" id="when"></div>
+  <div class="tip"><b>일찍 받으면</b> 건강할 때 먼저 쓰고, 낸 돈도 빨리 돌려받아요.<br><b>늦게 받으면</b> 매달 받는 돈이 커요. 그때도 일하고 있거나 오래 받을 생각이라면 좋아요.</div>
 
   <h2>받다가 사망하거나 해약하면?</h2>
   <p id="endt"></p>
@@ -114,6 +119,9 @@ ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}li{margi
 // 2027년 1월 상품설명서(심의필 202701-102)와 대조함: 10세 여 55세 651만, 40세 남 65세 5,068,066원 일치.
 const R={base:[[70,.0569,.0546],[65,.0497,.048],[60,.0446,.0432],[55,.0407,.0397]],
  add:[[40,.38],[30,.31],[25,.23],[20,.16]],LAST:99,now:.0252};
+// a세까지 받은 연금 합계와, 늦게 시작한 쪽이 앞서기 시작하는 나이(99세까지 안 앞서면 null)
+const got=(x,start,a)=>a<start?0:x.year*(a-start+1);
+function cross(x,s,y,t){for(let a=s;a<=R.LAST;a++)if(got(y,t,a)>got(x,s,a))return a;return null}
 // n번째 연금까지 받은 뒤: die=사망 시 최소 지급액(약관 2조 3호), none=적립액이 바닥났는지(낸 돈+1,000원에서 출발, 현재 공시이율, 수수료 미반영이라 넉넉한 쪽)
 function left(x,age,start,at){const n=at-start+1;let v=x.paid+1000;for(let i=0;i<n;i++)v=(i?v*(1+R.now):v)-x.year;return{got:x.year*n,die:Math.max(0,(age<15?x.paid:x.base)-x.year*n),none:v<=0}}
 function calc(age,sex,pay,term,start){ // pay: 원
@@ -144,6 +152,12 @@ function draw(){
   $('tl').hidden=pay<=150;
   $('cmpt').textContent=`${age}세 ${sex=='m'?'남자':'여자'}, 매달 ${pay.toLocaleString()}만 원 (표의 단위: 원)`;
   $('cmp').innerHTML=[10,20,30].map(t=>`<div class="box t10"><h3>${t}년 내면<small>낸 돈 모두 ${man(pay*1e4*t*12)}</small></h3><table><tr><th scope="col">받는 나이</th><th scope="col">매달</th><th scope="col">1년</th><th scope="col">99세까지</th></tr>${[...new Set([55,60,65,70,start])].sort((a,b)=>a-b).map(s=>{const x=calc(age,sex,pay*1e4,t,s);return`<tr><td>${s}세</td>`+(x?`<td><b>${mt(x.month)}</b></td><td>${mt(x.year)}</td><td>${mt(x.total)}<small>낸 돈의 ${(x.total/x.paid).toFixed(1)}배</small></td>`:'<td class="no" colspan="3">이 나이에는 가입할 수 없어요</td>')+'</tr>'}).join('')}</table></div>`).join('');
+  const ws=[55,60,65,70].map(s=>[s,calc(age,sex,pay*1e4,term,s)]).filter(x=>x[1]).slice(0,3);
+  if(ws.length>1){const[s0,x0]=ws[0],[s1,x1]=ws[ws.length-1],c=Math.min(...ws.slice(1).map(w=>cross(x0,s0,w[1],w[0])||999));
+    $('whent').innerHTML=`매달 많이 받는 건 <b>${s1}세</b> 시작이에요. `+(c<999?`그런데 <b>${c-1}세까지는 ${s0}세에 시작한 쪽</b>이 받은 돈이 가장 많아요.`:`그런데 99세까지 다 받아도 <b>${s0}세에 시작한 쪽</b>이 받은 돈이 가장 많아요.`);
+    const row=(n,v)=>{const m=Math.max(...v);return`<tr><td>${n}</td>${v.map(k=>`<td>${k==m?`<b>${mt(k)}</b>`:k?mt(k):'아직'}</td>`).join('')}</tr>`};
+    $('when').innerHTML=`<table class="e w"><tr><th scope="col">받은 돈</th>${ws.map(x=>`<th scope="col">${x[0]}세 시작</th>`).join('')}</tr>${row('매달',ws.map(x=>x[1].month))}${[70,80,90,99].map(a=>row(a+'세까지',ws.map(x=>got(x[1],x[0],a)))).join('')}</table>`}
+  else{$('whent').textContent='';$('when').innerHTML='<p>이 조건으로는 비교할 수 있는 나이가 하나뿐이거나 없어요. 내는 기간을 줄여 보세요.</p>'}
   $('endt').textContent=`${term}년 내고 ${start}세부터 받는 경우예요.`;
   $('end').innerHTML=r?`<table class="e"><tr><th scope="col">이 나이까지<br>받고</th><th scope="col">받은 연금</th><th scope="col">사망하면<br>남는 돈</th><th scope="col">해약하면</th></tr>${[70,75,80,85,90].filter(x=>x>start).map(x=>{const l=left(r,age,start,x);return`<tr><td>${x}세</td><td>${mt(l.got)}</td><td><b>${l.die<5e3?'0원':mt(l.die)}</b></td><td class="no">${l.none?'거의 없음':'적립액만'}</td></tr>`}).join('')}</table>`:`<p>${why}</p>`;
   const u=want&&calc(age,sex,1e4,term,start);

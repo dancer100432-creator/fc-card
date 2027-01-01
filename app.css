@@ -104,3 +104,4 @@ html:has(.app){scroll-padding-top:68px}
 .here{animation:here 2.6s ease-out}
 @media(max-width:350px){.ap{font-size:12.5px}.ap i{width:54px;height:54px;padding:13px}}
 @media(prefers-reduced-motion:reduce){.find .ap.lit i,.here{animation:none}.find .ap.lit i{box-shadow:0 0 14px 4px #ffd166aa}.here{outline:3px solid #ffd166}}
+#menu .ap{scroll-margin:80px 0 100px}

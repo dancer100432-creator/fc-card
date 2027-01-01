@@ -56,7 +56,7 @@ document.querySelectorAll('.app>.grp,.app>footer').forEach(e=>e.classList.add('o
 const head=$('#top');put('pen',$('.pen'));put('horn',$('.hornw'));put('me',$('.split'));put('me',$('.wait-no'));put('me',$('.plz'));put('home',$('.xmas'));put('home',$('.snow'));
 const pen=$('.pen'),tx=(e,s)=>{const x=e&&e.querySelector(s);return x?x.innerHTML.replace(/<br>/g,' ').replace(/<[^>]+>/g,''):''};
 const tile=(a,big)=>{const url=typeof a[3]=='string'&&/[/:]/.test(a[3]);const e=mk(url?'a':'button',url?{class:'ap','data-g':a[1],href:a[3],...(/^https/.test(a[3])?{target:'_blank',rel:'noopener'}:{})}:{class:'ap','data-g':a[1],type:'button'},'<i>'+a[2]+'</i>'+(big?'<span><b>'+a[0]+'</b>'+a[4]+'</span>':'<span>'+a[0]+'</span>'));
-  if(!url)e.onclick=()=>typeof a[3]=='function'?goTo(a[3]()):show(a[3]);return e};
+  if(!url)e.onclick=()=>{last=a;const g=!big&&cur=='home'&&!B.classList.contains('find')&&step('m-'+(G[a[1]]?a[1]:'more'));typeof a[3]=='function'?goTo(a[3]()):show(a[3]);if(g)pos[g]=0};return e};
 const home=mk('div',{id:'home'},''
  +'<div id="q" role="search">'+I.find+'<input type="search" enterkeyhint="search" autocomplete="off" placeholder="무엇이 궁금하세요?" aria-label="명함에서 찾기"><button type="button" hidden>지우기</button></div><div id="chips"></div>'
  +'<div class="apps"></div><div id="res" aria-live="polite"></div>');
@@ -80,12 +80,15 @@ const tabs=mk('nav',{id:'tabs','aria-label':'메뉴'});B.append(tabs);const bk=m
 [['home','홈',I.home],['m-ins','보험',I.umb],['m-money','세금·연금',I.won],['m-claim','청구',I.doc],['m-more','더보기',I.menu]].forEach(t=>{const b=mk('button',{type:'button','data-t':t[0]},t[2]+t[1]);b.onclick=()=>{if(t[0]=='home')clear();show(t[0])};tabs.append(b)});
 
 /* 화면 옮기기. 핸드폰 뒤로 가기도 됨 */
-let cur='home',trail=[];const pos={},all=new Set(Object.values(V).flat());
+let cur='home',trail=[],last;const pos={},all=new Set(Object.values(V).flat());
 function draw(v,y){if(!V[v])v='home';cur=v;B.dataset.v=v;const on=new Set(V[v]);all.forEach(e=>e.classList.toggle('off',!on.has(e)));
   head.classList.toggle('off',![...on].some(e=>head.contains(e)));bar.classList.toggle('off',v=='home');bk.classList.toggle('off',v=='home');if(v=='calc'&&!calc.getAttribute('src'))calc.src='pension/';bar.children[1].textContent=T[v]||'';
   let g=v=='home'?'home':v;if(v[1]=='-'){menu.replaceChildren(...A.filter(a=>a[1]==v.slice(2)||v=='m-more'&&a[1]=='news').map(a=>tile(a,1)))}else if(v!='home'){const a=A.find(a=>a[3]==v);g=a&&G[a[1]]?'m-'+a[1]:v=='pen'||v=='calc'?'m-money':v=='me'?'m-more':'home'}
   for(const b of tabs.children)b.dataset.t==g?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  scrollTo({top:y||0,behavior:'instant'})}
+  scrollTo({top:y||0,behavior:'instant'});
+  if(v[1]=='-'){const t=last&&[...menu.children].find(e=>e.querySelector('b').textContent==last[0]);if(t)t.scrollIntoView({block:'nearest',behavior:'instant'})}}
+/* 첫 화면 아이콘으로 들어가면 그 묶음 목록을 사이에 끼워, 뒤로 가면 목록이 나오게 함 */
+function step(g){pos.home=scrollY;trail.push('home');try{history.pushState({v:g,tr:trail},'','#'+g)}catch(e){}return cur=g}
 function show(v,el){if(v==cur&&!el)return scrollTo({top:0,behavior:'smooth'});if(v!=cur){pos[cur]=scrollY;trail.push(cur);try{history.pushState({v,tr:trail},'','#'+v)}catch(e){}V[v].forEach(e=>e.querySelectorAll('details[open]').forEach(d=>d.open=false));draw(v)}if(el)light(el)}
 function light(el){for(let e=el;e;e=e.parentElement)if(e.tagName=='DETAILS')e.open=true;
   const to=()=>scrollTo({top:scrollY+el.getBoundingClientRect().top-(68),behavior:'instant'});to();setTimeout(to,60);el.classList.remove('here');void el.offsetWidth;el.classList.add('here');setTimeout(()=>el.classList.remove('here'),2700)}

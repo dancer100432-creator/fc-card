@@ -316,22 +316,22 @@ footer p{margin:4px 0}
 #intro button{position:absolute;min-height:50px;padding:0 20px;border:1.5px solid #ffd98acc;border-radius:99px;background:#071a33d9;color:#ffd98a;font:700 16px/1 "Noto Sans KR",sans-serif;cursor:pointer}
 #intro .snd{right:14px;top:calc(14px + env(safe-area-inset-top))}
 #intro .go{left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);min-width:190px;background:#ffd166;border-color:#ffd166;color:#0c2240}
+#intro.fin .go{animation:gopulse 1.6s ease-in-out infinite}@keyframes gopulse{50%{box-shadow:0 0 0 10px #ffd16633,0 0 26px #ffd16699}}@media(prefers-reduced-motion:reduce){#intro.fin .go{animation:none}}
 #intro button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 html.intro,html.intro body{overflow:hidden}
 @media(max-aspect-ratio:1/1) and (max-height:720px){#intro video{width:auto;max-width:100%;margin:auto;aspect-ratio:9/16;height:calc(100% - 62px - env(safe-area-inset-bottom));-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}#intro .go{bottom:calc(8px + env(safe-area-inset-bottom));min-height:46px}}
 </style>
 <div id="intro" role="dialog" aria-label="박상희 FC 인사 영상"><video src="magic.mp4" poster="magic.jpg" muted autoplay playsinline preload="auto"></video><button type="button" class="snd">소리 켜기</button><button type="button" class="go">바로 들어가기</button></div>
 <script>
-/* 열 때마다 인사 영상 먼저, 끝나면 앱 화면. 다른 사이트에 갔다가 뒤로 돌아온 경우만 생략 */
+/* 열 때마다 인사 영상 먼저, 끝나면 마지막 장면에 머물고, 버튼을 눌러야만 앱 화면. 다른 사이트에 갔다가 뒤로 돌아온 경우만 생략 */
 (function(){var n=document.getElementById('intro'),v=n.querySelector('video'),s=n.querySelector('.snd'),R=document.documentElement,done=0,e=performance.getEntriesByType('navigation')[0];
 
 function end(){if(done)return;done=1;v.muted=true;R.classList.remove('intro');scrollTo(0,0);n.classList.add('bye');setTimeout(function(){v.pause();n.remove()},950)}
 if(e&&e.type=='back_forward'){done=1;v.pause();v.removeAttribute('src');n.remove();return}
-R.classList.add('intro');v.onended=end;v.onerror=end;n.querySelector('.go').onclick=end;
+R.classList.add('intro');v.onended=function(){n.classList.add('fin')};n.querySelector('.go').onclick=end;
 s.onclick=function(){v.muted=!v.muted;s.textContent=v.muted?'소리 켜기':'소리 끄기';if(!v.muted&&v.currentTime<9)v.currentTime=0;v.play().catch(function(){})};
 var p=v.play();if(p)p.catch(function(){});
-/* 영상이 안 나오면 6초 뒤 앱 화면으로 */
-setTimeout(function(){if(v.currentTime<.2)end()},6000)})();
+})();
 </script>
 
 

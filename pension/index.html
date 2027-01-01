@@ -31,7 +31,7 @@ label.t small{margin-left:4px;font-size:14px;font-weight:500;color:var(--gold)}
 .num button{flex:none;width:56px;height:56px;border:0;border-radius:14px;background:#24466f;color:#fff;font-size:26px;cursor:pointer}
 .num span{flex:none;font-weight:700}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg label{flex:1 1 0;cursor:pointer}.seg input{position:absolute;opacity:0}
+.terms{display:grid;grid-template-columns:repeat(4,1fr)}.seg label{flex:1 1 0;cursor:pointer}.seg input{position:absolute;opacity:0}
 .seg span{display:grid;place-items:center;min-height:48px;padding:0 6px;border:2px solid #ffffff2e;border-radius:14px;font-weight:700;white-space:nowrap}
 .seg input:checked+span{background:var(--gold);border-color:var(--gold);color:#0c2240}
 :focus-visible,.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
@@ -44,6 +44,7 @@ label.t small{margin-left:4px;font-size:14px;font-weight:500;color:var(--gold)}
 table{width:100%;border-collapse:collapse;margin-top:8px}th,td{padding:10px 2px;text-align:right;border-top:1px solid #ffffff1f;font-size:16px;white-space:nowrap}th{font-size:13.5px;font-weight:500;color:var(--soft)}tr>:first-child{text-align:left}td b{font-size:17.5px;color:var(--hot)}td small{display:block;font-size:13px;color:var(--soft)}td.no{color:var(--soft);font-size:14.5px;white-space:normal}
 .how{margin:0;padding:4px 16px;list-style:none;border-radius:20px;background:var(--box)}.how li{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:13px 0;border-top:1px solid #ffffff1f;color:#fff;font-size:16px;line-height:1.45}.how li:first-child{border:0}.how small{display:block;color:var(--soft);font-size:13.5px}.how li>b{flex:none;font-size:18px;color:var(--gold)}.how .end>b{font-size:21px;color:var(--hot)}
 .e td{font-size:15.5px}.e td b{font-size:16.5px}.e th{line-height:1.35}.w td,.w th{white-space:normal;word-break:keep-all}.w td{font-size:14.5px}.w td b{font-size:15px}
+.good{margin:0 0 12px;padding:4px 16px;list-style:none;border-radius:20px;background:var(--box);color:#fff;font-size:15.5px}.good li{margin:0;padding:13px 0;border-top:1px solid #ffffff1f}.good li:first-child{border:0}.good b{display:block;font-size:18px;color:var(--gold)}
 .tip{padding:14px 16px;border-radius:16px;background:var(--ivory);color:#23364d;font-size:16px}.tip b{color:#c2410c}
 .back{margin-top:14px;font-size:18px;text-align:center}.back small{display:block;margin-top:6px;font-size:15px;color:#ffd9bf}.back b{display:block;font-size:30px;color:var(--hot)}
 ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}li{margin:5px 0}li b{color:#fff}
@@ -61,12 +62,26 @@ ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}li{margi
   <div class="box">
     <fieldset><label class="t" for="age">가입하는 나이</label><div class="num"><button type="button" data-d="age,-1" aria-label="한 살 줄이기">−</button><input id="age" type="number" inputmode="numeric" min="0" max="60" value="40"><span>세</span><button type="button" data-d="age,1" aria-label="한 살 늘리기">+</button></div></fieldset>
     <fieldset><legend>성별</legend><div class="seg"><label><input type="radio" name="sex" value="m" checked><span>남자</span></label><label><input type="radio" name="sex" value="f"><span>여자</span></label></div></fieldset>
-    <fieldset><label class="t" for="pay">매달 내는 돈 <small>20세까지 10만, 40세까지 20만, 41세부터 30만 원 이상</small></label><div class="num"><button type="button" data-d="pay,-5" aria-label="5만 원 줄이기">−</button><input id="pay" type="number" inputmode="numeric" min="1" max="300" value="30"><span>만 원</span><button type="button" data-d="pay,5" aria-label="5만 원 늘리기">+</button></div><p class="warn" id="warn" role="status"></p><a class="tl" href="#tax" id="tl" hidden>왜 그런지 보기 →</a></fieldset>
-    <fieldset><legend>몇 년 낼까요?</legend><div class="seg"><label><input type="radio" name="term" value="10" checked><span>10년</span></label><label><input type="radio" name="term" value="20"><span>20년</span></label><label><input type="radio" name="term" value="30"><span>30년</span></label></div></fieldset>
+    <fieldset><label class="t" for="pay">매달 내는 돈 <small>20세까지는 10만 원부터</small></label><div class="num"><button type="button" data-d="pay,-5" aria-label="5만 원 줄이기">−</button><input id="pay" type="number" inputmode="numeric" min="1" max="300" value="30"><span>만 원</span><button type="button" data-d="pay,5" aria-label="5만 원 늘리기">+</button></div><p class="warn" id="warn" role="status"></p><a class="tl" href="#tax" id="tl" hidden>왜 그런지 보기 →</a></fieldset>
+    <fieldset><legend>몇 년 낼까요?</legend><div class="seg terms"><label><input type="radio" name="term" value="5"><span>5년</span></label><label><input type="radio" name="term" value="7"><span>7년</span></label><label><input type="radio" name="term" value="10" checked><span>10년</span></label><label><input type="radio" name="term" value="12"><span>12년</span></label><label><input type="radio" name="term" value="15"><span>15년</span></label><label><input type="radio" name="term" value="20"><span>20년</span></label><label><input type="radio" name="term" value="25"><span>25년</span></label><label><input type="radio" name="term" value="30"><span>30년</span></label></div></fieldset>
     <fieldset><label class="t" for="start">몇 살부터 받을까요? <small>55세부터 80세까지</small></label><div class="num"><button type="button" data-d="start,-1" aria-label="한 살 줄이기">−</button><input id="start" type="number" inputmode="numeric" min="55" max="80" value="65"><span>세</span><button type="button" data-d="start,1" aria-label="한 살 늘리기">+</button></div></fieldset>
   </div>
 
   <div class="res" id="res" aria-live="polite"></div>
+
+  <h2>이 연금이 좋은 이유</h2>
+  <p>2027년 1월에 더 좋아졌어요.</p>
+  <ul class="good">
+    <li><b>20년간 해마다 7%씩, 그 뒤로 5%씩</b>연금 기준금액이 이만큼 커지도록 정해져 있어요. 낸 돈에 붙는 단리예요.</li>
+    <li><b>금리가 떨어져도 연금은 그대로</b>처음 정해진 비율로 계산해서, 받을 연금을 미리 알 수 있어요.</li>
+    <li><b>오래 둘수록 덤이 최대 38%</b>연금 받을 때까지 20년이면 16%, 25년 23%, 30년 31%, 40년이면 38%를 더 얹어줘요.</li>
+    <li><b>살아 있으면 99세까지</b>낸 돈을 다 돌려받은 뒤에도 해마다 계속 나와요.</li>
+    <li><b>우리 아이에게 평생 연금을 선물하세요</b>20세까지는 월 10만 원부터 시작할 수 있어요.</li>
+    <li><b>5년, 7년만 내도 돼요</b>5·7·10·12·15·20·25·30년 중에 골라요.</li>
+    <li><b>헬스케어가 새로 생겼어요</b>가입 30일 뒤부터 의료진 건강상담, 대형병원 진료예약, 전화 심리상담을 받아요. 보험료를 내는 동안, 길게는 20년까지예요. (회사 제공 기준을 채운 계약)</li>
+    <li><b>힘들면 잠깐 쉬어도 돼요</b>10년납이면 5년을 낸 뒤, 조건이 맞을 때 납입을 잠시 멈출 수 있어요.</li>
+  </ul>
+  <div class="tip"><b>7% 적금 같은 건가요?</b><br>비율이 정해져 있는 건 닮았어요. 하지만 적금처럼 목돈으로 찾는 돈이 아니라, <b>평생 받을 연금을 계산할 때만</b> 쓰는 금액이에요. 중간에 해지하면 7%가 적용되지 않아요. 복리로 바꿔 보면 해마다 약 4.1~4.8%예요. (40세 가입 기준)</div>
 
   <h2>연금은 이렇게 계산해요</h2>
   <p>금리가 떨어져도 바뀌지 않는, 처음부터 정해진 비율이에요.</p>
@@ -100,18 +115,17 @@ ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}li{margi
     <p>암보험, 실손보험, 종신보험 같은 <b>보장성보험은 이 한도와 따로 봐요.</b> 다른 보험사의 저축성보험은 같이 더해요.</p>
     <p class="plus"><b>월 150만 원보다 더 준비하고 싶다면?</b><br>종신보험도 방법이에요. 사망을 보장하는 보장성보험이라 월 150만 원이 넘어도 가입할 수 있고, 10년납을 다 내면 <b>연금으로 바꿀 수 있는 상품</b>도 있어요.<small>연금으로 바꿀 때의 세금은 상품과 조건에 따라 달라서, 가입 전에 같이 확인해요.</small></p>
     <p><b>넘으면 어떻게 되나요?</b> 가입은 할 수 있어요. 하지만 넘은 만큼만이 아니라 <b>그 계약의 이자 전체</b>에 세금 15.4%가 붙어요. 1년 이자와 배당이 2,000만 원을 넘으면 세금이 더 늘 수도 있어요.</p>
-    <p>ONE더라이프는 매달 내는 연금이라 <b>월 150만 원</b>만 기억하세요. 5년 넘게 내고 10년 이상 유지하는 것도 잊지 마세요. 지금 세법 기준이에요.</p>
+    <p>ONE더라이프는 매달 내는 연금이라 <b>월 150만 원</b>만 기억하세요. 5년 이상 내고 10년 이상 유지하는 것도 잊지 마세요. 지금 세법 기준이에요.</p>
   </details>
 
   <h2>꼭 알아두세요</h2>
   <ul>
     <li><b>2027년 1월 상품설명서 기준</b>으로 계산했어요. 실제 금액은 가입할 때 받는 설명서로 확인해 주세요.</li>
     <li>7%와 5%는 연금 계산에만 쓰는 비율이에요. 해지할 때 돌려받는 돈에는 적용되지 않아요.</li>
-    <li>보험료를 끝까지 내고 중간에 빼지 않았을 때, 정해진 최저 연금기준금액으로 계산한 <b>세금 전 예상 금액</b>이에요. 최소 보험료는 10년 이상 낼 때 기준이에요. 실제 금액은 가입설계서로 확인해 주세요.</li>
+    <li>보험료를 끝까지 내고 중간에 빼지 않았을 때, 정해진 최저 연금기준금액으로 계산한 <b>세금 전 예상 금액</b>이에요. 최소 보험료는 20세까지 10만 원, 21~40세는 20만 원(10년 미만으로 내면 30만 원), 41세부터 30만 원이에요. 실제 금액은 가입설계서로 확인해 주세요.</li>
     <li>연금은 살아 계시는 동안 <b>99세까지</b> 나와요. 매달 받는 금액은 1년 연금을 12로 나눈 값이에요.</li>
     <li><b>연금 받기 전에 사망하면</b> 그날까지 쌓인 연금 기준금액을 돌려드려요. 가입할 때 15세 미만이면 낸 보험료를 돌려드려요.</li>
     <li>해약하면 받는 돈은 공시이율 2.52%로 어림했어요. 정확한 금액은 해약할 때 확인하세요.</li>
-    <li><b>헬스케어가 새로 생겼어요.</b> 가입하고 30일 뒤부터 의료진 건강상담, 대형병원 진료예약, 전화 심리상담을 받을 수 있어요. 보험료를 내는 동안, 길게는 20년까지예요. (회사 제공 기준을 채운 계약)</li>
     <li><b>중간에 해지하면 낸 돈보다 훨씬 적게 돌려받아요.</b> 끝까지 낼 수 있는 금액으로 정하는 게 좋아요.</li>
   </ul>
 </main>
@@ -142,8 +156,8 @@ function clamp(e){const v=Math.round(+e.value);return e.value===''||!isFinite(v)
 function draw(){
   const age=clamp($('age')),pay=clamp($('pay')),want=clamp($('want')),sex=val('sex'),term=+val('term'),start=clamp($('start'));
   if(age===null||pay===null||start===null)return;
-  const r=calc(age,sex,pay*1e4,term,start),min=age<=20?10:age<=40?20:30; // 10년납 이상 최소보험료
-  $('warn').textContent=pay>150?'월 150만 원을 넘으면 이자에 세금이 붙어요. 비과세로 받으려면 다른 보험사의 저축성보험까지 모두 더해 월 150만 원 이하로 맞추세요.':pay<min?`${age}세는 매달 ${min}만 원부터 가입할 수 있어요.`:'';
+  const r=calc(age,sex,pay*1e4,term,start),min=age<=20?10:age<=40&&term>=10?20:30;
+  $('warn').textContent=pay>150?'월 150만 원을 넘으면 이자에 세금이 붙어요. 비과세로 받으려면 다른 보험사의 저축성보험까지 모두 더해 월 150만 원 이하로 맞추세요.':pay<min?`${age}세가 ${term}년 내는 조건은 매달 ${min}만 원부터 가입할 수 있어요.`:'';
   const why=`${term}년 내고 ${age<50?5:7}년은 기다려야 해서, ${age+term+(age<50?5:7)}세부터 받을 수 있어요.`;
   $('res').innerHTML=r?`<p class="q">${age}세에 시작해 ${term}년 내면,<br>${start}세부터 매달</p><p class="m">약 ${man(r.month)}</p><p class="y">1년에 약 <b>${man(r.year)}</b></p><div class="trio"><div><span>내가 내는 돈 모두</span><b>${man(r.paid)}</b></div><div><span>99세까지 받는 돈 모두</span><b>약 ${man(r.total)}</b></div></div><p class="n">${r.even<=99?`<b>${r.even}세</b>까지 받으면 낸 돈을 다 돌려받고, 그 뒤로도 99세까지 계속 나와요.<br>`:''}연금을 받다가 일찍 떠나면 ${age<15?'<b>낸 보험료</b>':`<b>연금 기준금액(약 ${man(r.base)})</b>`}에서 아직 덜 받은 만큼 돌려드려요.</p>`
     :`<p class="q">이 조합은 가입할 수 없어요</p><p class="n">${why}</p>`;
@@ -151,7 +165,7 @@ function draw(){
   $('how').innerHTML=r?`<li><span>내가 낸 돈</span><b>${man(r.paid)}</b></li><li><span>해마다 7%씩${r.T>20?', 20년 뒤부터는 5%씩':''} 더해요<small>낸 돈에만 붙는 단리예요</small></span><b>+ ${man(r.base-r.paid)}</b></li><li><span>${start}세의 연금 기준금액</span><b>${man(r.base)}</b></li><li><span>해마다 연금으로 받는 비율<small>${sex=='m'?'남자':'여자'} ${start}세 기본 ${pc(r.b)}${r.a?` + 오래 유지한 덤 ${Math.round(r.a*100)}%`:''}</small></span><b>${pc(r.rate)}</b></li><li class="end"><span>1년에 받는 연금</span><b>약 ${man(r.year)}</b></li>`:`<li><span>${why}</span></li>`;
   $('tl').hidden=pay<=150;
   $('cmpt').textContent=`${age}세 ${sex=='m'?'남자':'여자'}, 매달 ${pay.toLocaleString()}만 원 (표의 단위: 원)`;
-  $('cmp').innerHTML=[10,20,30].map(t=>`<div class="box t10"><h3>${t}년 내면<small>낸 돈 모두 ${man(pay*1e4*t*12)}</small></h3><table><tr><th scope="col">받는 나이</th><th scope="col">매달</th><th scope="col">1년</th><th scope="col">99세까지</th></tr>${[...new Set([55,60,65,70,start])].sort((a,b)=>a-b).map(s=>{const x=calc(age,sex,pay*1e4,t,s);return`<tr><td>${s}세</td>`+(x?`<td><b>${mt(x.month)}</b></td><td>${mt(x.year)}</td><td>${mt(x.total)}<small>낸 돈의 ${(x.total/x.paid).toFixed(1)}배</small></td>`:'<td class="no" colspan="3">이 나이에는 가입할 수 없어요</td>')+'</tr>'}).join('')}</table></div>`).join('');
+  $('cmp').innerHTML=[...new Set([5,10,20,term])].sort((a,b)=>a-b).map(t=>`<div class="box t10"><h3>${t}년 내면<small>낸 돈 모두 ${man(pay*1e4*t*12)}</small></h3><table><tr><th scope="col">받는 나이</th><th scope="col">매달</th><th scope="col">1년</th><th scope="col">99세까지</th></tr>${[...new Set([55,60,65,70,start])].sort((a,b)=>a-b).map(s=>{const x=calc(age,sex,pay*1e4,t,s);return`<tr><td>${s}세</td>`+(x?`<td><b>${mt(x.month)}</b></td><td>${mt(x.year)}</td><td>${mt(x.total)}<small>낸 돈의 ${(x.total/x.paid).toFixed(1)}배</small></td>`:'<td class="no" colspan="3">이 나이에는 가입할 수 없어요</td>')+'</tr>'}).join('')}</table></div>`).join('');
   const ws=[55,60,65,70].map(s=>[s,calc(age,sex,pay*1e4,term,s)]).filter(x=>x[1]).slice(0,3);
   if(ws.length>1){const[s0,x0]=ws[0],[s1,x1]=ws[ws.length-1],c=Math.min(...ws.slice(1).map(w=>cross(x0,s0,w[1],w[0])||999));
     $('whent').innerHTML=`매달 많이 받는 건 <b>${s1}세</b> 시작이에요. `+(c<999?`그런데 <b>${c-1}세까지는 ${s0}세에 시작한 쪽</b>이 받은 돈이 가장 많아요.`:`그런데 99세까지 다 받아도 <b>${s0}세에 시작한 쪽</b>이 받은 돈이 가장 많아요.`);

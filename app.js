@@ -141,7 +141,7 @@ function find(more){const raw=inp.value.trim(),on=!!raw;xb.hidden=!on;B.classLis
     b.innerHTML='<em>'+esc(T[x.v]||'')+'</em><b>'+hi(x.t,fl)+'</b><span>'+hi(sn,fl)+'</span>';b.onclick=()=>show(x.v,x.el);res.append(b)});
   if(r.length>many){const b=mk('button',{type:'button',class:'more'},(r.length-many)+'개 더 보기');b.onclick=()=>{many=99;find(1)};res.append(b)}}
 function clear(){inp.value='';find()}
-inp.oninput=()=>find();inp.onfocus=()=>{X=0;B.classList.add('typing');$('#chips').before($('#q'))};inp.onblur=()=>setTimeout(()=>B.classList.remove('typing'),150);
+inp.oninput=()=>find();inp.onfocus=()=>{X=0;B.classList.add('typing')};inp.onblur=()=>setTimeout(()=>B.classList.remove('typing'),150);
 inp.onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){inp.blur()}if(e.key=='Escape')clear()};xb.onclick=()=>{clear();inp.focus()};
 const h0=decodeURIComponent(location.hash.slice(1)),st=history.state;
 if(st&&st.tr&&V[st.v]){trail=[...st.tr];draw(st.v)}else{draw('home');if(V[h0])show(h0);else{const t=h0&&document.getElementById(h0);if(t)goTo(t)}}

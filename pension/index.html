@@ -90,11 +90,11 @@ ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}li{margi
   <p>신한ONE더라이프 연금보험 계산기<br>나이와 금액만 넣어 보세요.<span class="ver">2027년 1월 상품설명서 기준</span></p>
 
   <div class="box">
-    <fieldset><label class="t" for="age">가입하는 나이</label><div class="num"><button type="button" data-d="age,-1" aria-label="한 살 줄이기">−</button><input id="age" type="number" inputmode="numeric" min="0" max="60" value="40"><span>세</span><button type="button" data-d="age,1" aria-label="한 살 늘리기">+</button></div></fieldset>
+    <fieldset><label class="t" for="age">가입하는 나이 <small>60세까지</small></label><div class="num"><button type="button" data-d="age,-1" aria-label="한 살 줄이기">−</button><input id="age" type="number" inputmode="numeric" min="0" max="60" value="40"><span>세</span><button type="button" data-d="age,1" aria-label="한 살 늘리기">+</button></div></fieldset>
     <fieldset><legend>성별</legend><div class="seg"><label><input type="radio" name="sex" value="m" checked><span>남자</span></label><label><input type="radio" name="sex" value="f"><span>여자</span></label></div></fieldset>
     <fieldset><label class="t" for="pay">매달 내는 돈 <small>20세까지는 10만 원부터</small></label><div class="num"><button type="button" data-d="pay,-5" aria-label="5만 원 줄이기">−</button><input id="pay" type="number" inputmode="numeric" min="1" max="300" value="30"><span>만 원</span><button type="button" data-d="pay,5" aria-label="5만 원 늘리기">+</button></div><p class="warn" id="warn" role="status"></p><a class="tl" href="#tax" id="tl" hidden>왜 그런지 보기 →</a></fieldset>
     <fieldset><legend>몇 년 낼까요?</legend><div class="seg terms"><label><input type="radio" name="term" value="5"><span>5년</span></label><label><input type="radio" name="term" value="7"><span>7년</span></label><label><input type="radio" name="term" value="10" checked><span>10년</span></label><label><input type="radio" name="term" value="12"><span>12년</span></label><label><input type="radio" name="term" value="15"><span>15년</span></label><label><input type="radio" name="term" value="20"><span>20년</span></label><label><input type="radio" name="term" value="25"><span>25년</span></label><label><input type="radio" name="term" value="30"><span>30년</span></label></div></fieldset>
-    <fieldset><label class="t" for="start">몇 살부터 받을까요? <small>55세부터 80세까지</small></label><div class="num"><button type="button" data-d="start,-1" aria-label="한 살 줄이기">−</button><input id="start" type="number" inputmode="numeric" min="55" max="80" value="65"><span>세</span><button type="button" data-d="start,1" aria-label="한 살 늘리기">+</button></div></fieldset>
+    <fieldset><label class="t" for="start">몇 살부터 받을까요? <small>55세부터 80세까지</small></label><div class="num"><button type="button" data-d="start,-1" aria-label="한 살 줄이기">−</button><input id="start" type="number" inputmode="numeric" min="55" max="80" value="65"><span>세</span><button type="button" data-d="start,1" aria-label="한 살 늘리기">+</button></div><p class="warn" id="warn2" aria-live="polite"></p></fieldset>
   </div>
 
   <div class="res" id="res" aria-live="polite"></div>
@@ -228,14 +228,19 @@ const h=new URLSearchParams(location.hash.slice(1));
 for(const k of['age','pay','want','start'])if(/^\d{1,4}$/.test(h.get(k)||''))$(k).value=h.get(k);
 for(const k of['sex','term']){const e=[...document.getElementsByName(k)].find(x=>x.value==h.get(k));if(e)e.checked=true}
 function clamp(e){const v=Math.round(+e.value);return e.value===''||!isFinite(v)?null:Math.min(+e.max,Math.max(+e.min,v))}
+// 받고 싶은 나이(wish)가 너무 이르면 가능한 가장 빠른 나이로 맞춰 보여줌. 나이를 되돌리면 wish로 돌아감
+let wish=clamp($('start'))||65;
 function draw(){
-  const age=clamp($('age')),pay=clamp($('pay')),want=clamp($('want')),sex=val('sex'),term=+val('term'),start=clamp($('start'));
-  if(age===null||pay===null||start===null)return;
+  const age=clamp($('age')),pay=clamp($('pay')),want=clamp($('want')),sex=val('sex'),term=+val('term'),first=age+term+(age<50?5:7),start=first>80?wish:Math.max(wish,first);
+  if(age===null||pay===null)return;
+  if(document.activeElement!=$('start'))$('start').value=start;
+  $('warn2').textContent=start>wish?`${age}세에 시작해 ${term}년 내면 ${start}세부터 받을 수 있어요. 그래서 ${start}세로 계산했어요.`:'';
+  const fit=[30,25,20,15,12,10,7,5].find(t=>calc(age,sex,1e4,t,80));
   const r=calc(age,sex,pay*1e4,term,start),min=age<=20?10:age<=40&&term>=10?20:30;
   $('warn').textContent=pay>150?'월 150만 원을 넘으면 이자에 세금이 붙어요. 비과세로 받으려면 다른 보험사의 저축성보험까지 모두 더해 월 150만 원 이하로 맞추세요.':pay<min?`${age}세가 ${term}년 내는 조건은 매달 ${min}만 원부터 가입할 수 있어요.`:'';
   const why=`${term}년 내고 ${age<50?5:7}년은 기다려야 해서, ${age+term+(age<50?5:7)}세부터 받을 수 있어요.`;
   $('res').innerHTML=r?`<p class="q">${age}세에 시작해 ${term}년 내면,<br>${start}세부터 매달</p><p class="m">약 ${man(r.month)}</p><p class="y">1년에 약 <b>${man(r.year)}</b></p><div class="trio"><div><span>내가 내는 돈 모두</span><b>${man(r.paid)}</b></div><div><span>99세까지 받는 돈 모두</span><b>약 ${man(r.total)}</b></div></div><p class="n">${r.even<=99?`<b>${r.even}세</b>까지 받으면 낸 돈을 다 돌려받고, 그 뒤로도 99세까지 계속 나와요.<br>`:''}연금을 받다가 일찍 떠나면 ${age<15?'<b>낸 보험료</b>':`<b>연금 기준금액(약 ${man(r.base)})</b>`}에서 아직 덜 받은 만큼 돌려드려요.</p>`
-    :`<p class="q">이 조합은 가입할 수 없어요</p><p class="n">${why}</p>`;
+    :`<p class="q">${age}세는 내는 기간을 줄여야 해요</p><p class="n">연금은 늦어도 80세에는 받기 시작해야 해요.<br>${fit}년으로 줄이면 바로 계산돼요.</p><button class="go" type="button" data-t="${fit}">${fit}년으로 계산하기</button>`;
   const pc=x=>+(x*100).toFixed(2)+'%';
   $('how').innerHTML=r?`<li><span>내가 낸 돈</span><b>${man(r.paid)}</b></li><li><span>해마다 7%씩${r.T>20?', 20년 뒤부터는 5%씩':''} 더해요<small>낸 돈에만 붙는 단리예요</small></span><b>+ ${man(r.base-r.paid)}</b></li><li><span>${start}세의 연금 기준금액</span><b>${man(r.base)}</b></li><li><span>해마다 연금으로 받는 비율<small>${sex=='m'?'남자':'여자'} ${start}세 기본 ${pc(r.b)}${r.a?` + 오래 유지한 덤 ${Math.round(r.a*100)}%`:''}</small></span><b>${pc(r.rate)}</b></li><li class="end"><span>1년에 받는 연금</span><b>약 ${man(r.year)}</b></li>`:`<li><span>${why}</span></li>`;
   const P=pay*1e4,N=r?Math.min(20,r.T):20;
@@ -259,11 +264,11 @@ function draw(){
   const u=want&&calc(age,sex,1e4,term,start);
   $('back').innerHTML=u?`${age}세부터 ${term}년 동안 매달<b>약 ${Math.ceil(want*1e4/u.month).toLocaleString()}만 원</b>내면 ${start}세부터 매달 ${want.toLocaleString()}만 원${want*1e4/u.month>150?'<small>월 150만 원을 넘어서 비과세가 안 돼요</small>':''}`:want?why:'';
 }
-document.addEventListener('input',draw);
-document.addEventListener('change',e=>{if(e.target.type=='number'){const v=clamp(e.target);e.target.value=v===null?e.target.defaultValue:v}draw()});
-document.addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;const[i,s]=d.split(',');const el=$(i);el.value=(+el.value||0)+ +s;el.value=clamp(el);draw()});
+document.addEventListener('input',e=>{if(e.target.id=='start')wish=clamp(e.target)||wish;draw()});
+document.addEventListener('change',e=>{if(e.target.type=='number'){const v=clamp(e.target);e.target.value=v===null?e.target.defaultValue:v;if(e.target.id=='start'){wish=+e.target.value;e.target.blur()}}draw()});
+document.addEventListener('click',e=>{const t=e.target.dataset.t;if(t){document.querySelector(`[name=term][value="${t}"]`).checked=true;return draw()}const d=e.target.dataset.d;if(!d)return;const[i,s]=d.split(',');const el=$(i);el.value=(+el.value||0)+ +s;el.value=clamp(el);if(i=='start')wish=+el.value;draw()});
 $('gift').innerHTML=[10,20,30].map((m,i)=>{const x=calc(10,'f',m*1e4,10,55);return`<div style="--n:${i}"><span>매달 <b>${m}만 원</b><small>10년 동안 모두 ${man(x.paid)}</small></span><span class="to">55세부터 매달<b>약 ${man(x.month)}</b><small>99세까지 모두 ${mt(x.total)}</small></span></div>`}).join('');
-$('kidgo').onclick=()=>{$('age').value=10;$('pay').value=10;$('start').value=55;document.querySelector('[name=sex][value=f]').checked=true;document.querySelector('[name=term][value="10"]').checked=true;draw();document.querySelector('h1').scrollIntoView({behavior:'smooth'})};
+$('kidgo').onclick=()=>{$('age').value=10;$('pay').value=10;$('start').value=wish=55;document.querySelector('[name=sex][value=f]').checked=true;document.querySelector('[name=term][value="10"]').checked=true;draw();document.querySelector('h1').scrollIntoView({behavior:'smooth'})};
 $('tl').onclick=e=>{e.preventDefault();$('tax').open=true;$('tax').scrollIntoView({behavior:'smooth'})};
 if(location.protocol=='file:')$('share').remove();else $('share').onclick=async()=>{
   const q=new URLSearchParams({age:$('age').value,sex:val('sex'),pay:$('pay').value,term:val('term'),start:$('start').value,want:$('want').value});
